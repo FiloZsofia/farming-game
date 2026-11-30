@@ -89,3 +89,5 @@
 - A farm telekhatára mentésenként a `farmBoundsFor(clearing.expansions)` közös függvényből származik. Mozgás, kamera, tárgylehelyezés, állatfuvar, térkép és mentésellenőrzés ne használjon helyette az eredeti telekre beégetett koordinátát. Az alap `farmBounds` változatlan; egyik mentés bővítése sem módosíthat globális telekhatárt.
 
 - Farmkameránál ne csak gyorsítótárazott régiót vagy vásárlási jelzőt ellenőrizz: a tényleges Phaser-kamerahatárt és követési célpontot is vizsgáld. A változást valódi betöltés utáni folyamatos sétával ellenőrizd az eredeti telekről a bővítés külső széléig, a szándékos kamerás jelenetek megtartásával.
+
+- Képkockánkénti rajzolásnál, takarási sorrendnél és mozgásnál ne hívj teljes `currentSnapshot()` / `host.read()` másolást csak helyadatokért. Élő, szűk adatlekérőt használj; a változatlan HUD-szöveget ne cseréld új szövegcsomópontra. Teljesítményváltozást normál sétával és futással is ellenőrizz.

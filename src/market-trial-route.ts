@@ -1,9 +1,9 @@
 import {FOREST_LEFT} from './forest';
-import {farmBounds} from './layout';
+import {farmBounds,FARM_EXPANSION_SIZE} from './layout';
 import type {PaintedPath} from './path-art';
 export type MarketPose={x:number;y:number;heading:number};
 export const marketRoadY=740;
-export const marketOffscreenX=FOREST_LEFT-160,marketExitX=farmBounds.right+160;
+export const marketOffscreenX=FOREST_LEFT-160,marketExitX=farmBounds.right+FARM_EXPANSION_SIZE+320;
 export const marketParking={x:-130,y:665};
 export const marketDoor={x:marketParking.x+58,y:marketParking.y+19};
 export const marketRoads:PaintedPath[]=[{width:64,points:[[marketOffscreenX,marketRoadY],[marketExitX,marketRoadY]]}];

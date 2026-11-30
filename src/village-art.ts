@@ -3,7 +3,7 @@ import {drawAnimalShopFront} from './animal-shop-exterior';
 import {drawShrubLeaf} from './foliage-leaf';
 import {drawMaraBay} from './nursery-art';
 import {drawVillageDetails} from './village-details';
-import {marketRoads} from './market-trial-route';
+import {marketRoads,marketExitX} from './market-trial-route';
 import {marketStand} from './market-site';
 import {worldText} from './world-text';
 import {forageReady} from './travel';
@@ -23,14 +23,14 @@ export function drawVillage(scene:Phaser.Scene){
  const line=(x:number,y:number,xx:number,yy:number,c:number,w=1,a=1)=>{g.lineStyle(w,c,a).lineBetween(x,y,xx,yy);};
  const poly=(p:number[],c:number,a=1)=>{g.fillStyle(c,a).fillPoints(Array.from({length:p.length/2},(_,i)=>new Phaser.Geom.Point(p[i*2],p[i*2+1])),true);};
  const label=(x:number,y:number,text:string,size=9)=>{const t=worldText(scene,x,y,text,{fontFamily:'Georgia, serif',fontSize:`${size}px`,color:'#fff1ce',backgroundColor:'#574f37',padding:{x:6,y:4},resolution:4}).setOrigin(.5).setDepth(5);labels.push(t);};
- rect(FOREST_LEFT,600,1200-FOREST_LEFT,WORLD_HEIGHT-600,0x759c48);rect(FOREST_LEFT,farmBounds.top,-400-FOREST_LEFT,600-farmBounds.top,0x759c48);
+ rect(FOREST_LEFT,600,marketExitX-FOREST_LEFT,WORLD_HEIGHT-600,0x759c48);rect(FOREST_LEFT,farmBounds.top,-400-FOREST_LEFT,600-farmBounds.top,0x759c48);
  // Layered hill shoulders: cool lower slopes and sunlit rounded crowns.
  for(const [x,y,w,h]of [[40,760,440,220],[110,965,470,280],[20,1160,450,210]]){
   oval(x+8,y+30,w,h,0x44683f,.55);oval(x-7,y+8,w*.98,h*.82,0x638743,.7);oval(x-35,y-8,w*.8,h*.56,0x8ba352,.5);
   g.lineStyle(2,0xa5b16c,.26).beginPath().arc(x-20,y-2,w*.31,Math.PI*1.12,Math.PI*1.84).strokePath();
  }
  oval(160,900,365,590,0x406846,.48);oval(570,1100,470,490,0x99ae60,.35);
- for(let i=0;i<9200;i++){const x=FOREST_LEFT+random()*(1200-FOREST_LEFT),y=600+random()*(WORLD_HEIGHT-600);rect(x,y,1+random()*2,1,[0x4f783f,0x9bb669,0xb1bf72][i%3],.6);}
+ for(let i=0;i<9200;i++){const x=FOREST_LEFT+random()*(marketExitX-FOREST_LEFT),y=600+random()*(WORLD_HEIGHT-600);rect(x,y,1+random()*2,1,[0x4f783f,0x9bb669,0xb1bf72][i%3],.6);}
  // Northern woodland backdrop continues beyond the farm's left edge, instead of blank green.
  for(let i=0;i<4700;i++){const x=FOREST_LEFT+random()*(-400-FOREST_LEFT),y=farmBounds.top+random()*(600-farmBounds.top);rect(x,y,1+random()*2,1,[0x4f783f,0x9bb669,0xb1bf72][i%3],.6);}
  paintForest(g,random,()=>drawPathNetwork(g,[...villagePaths,...marketRoads]),canopy,woodlandTreeClear);
@@ -93,8 +93,8 @@ export function drawVillage(scene:Phaser.Scene){
 
 
  // This scenery is static too; keep tree canopies and paving out of the per-frame geometry pass.
- const terrain=scene.add.renderTexture(FOREST_LEFT,farmBounds.top,1200-FOREST_LEFT,WORLD_HEIGHT-farmBounds.top).setOrigin(0).setDepth(-.5);terrain.draw(g,-FOREST_LEFT,-farmBounds.top);g.destroy();
- const crowns=scene.add.renderTexture(FOREST_LEFT,farmBounds.top,1200-FOREST_LEFT,WORLD_HEIGHT-farmBounds.top).setOrigin(0).setDepth(-.3);crowns.draw(canopy,-FOREST_LEFT,-farmBounds.top);canopy.destroy();
+ const terrain=scene.add.renderTexture(FOREST_LEFT,farmBounds.top,marketExitX-FOREST_LEFT,WORLD_HEIGHT-farmBounds.top).setOrigin(0).setDepth(-.5);terrain.draw(g,-FOREST_LEFT,-farmBounds.top);g.destroy();
+ const crowns=scene.add.renderTexture(FOREST_LEFT,farmBounds.top,marketExitX-FOREST_LEFT,WORLD_HEIGHT-farmBounds.top).setOrigin(0).setDepth(-.3);crowns.draw(canopy,-FOREST_LEFT,-farmBounds.top);canopy.destroy();
  drawVillageDetails(scene);
  drawForestBench(scene.add.graphics().setDepth(1));
  const farmMask=scene.make.graphics({x:0,y:0});const mask=farmMask.createGeometryMask();let clipped=false;

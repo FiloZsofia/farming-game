@@ -1845,3 +1845,11 @@ Ha egy korábban mentett pont az új liget egyik tárgyára esik, mindkét tenge
 Az előző, vásárlási jelzőt figyelő kamerajavítás helyett a Phaser tényleges kamerahatárát, határolásának állapotát és követési célpontját ellenőrizzük. A helyesnek tűnő „farm” régió vagy bővítési jelző önmagában nem bizonyítja, hogy a kamera követi Samet. Betöltéskor és Folytatáskor kifejezetten beállítjuk a kamerát; szabad játék közben a régi határra visszaállt vagy követését elvesztett kamera automatikusan helyreáll. A szándékos reggeli és átmeneti jeleneteket ez nem szakíthatja meg.
 
 Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékban kell végigsétálni az eredeti telekről a megvett rész külső határáig. A képkockánkénti kamerakövetést és Sam láthatóságát is vizsgáljuk, nem csak egy állóképet vagy kézzel meghívott kamerabeállítást.
+
+
+### Út, fertőzött rönkök és Tekergő uborkás – pontosítás (2026-11-30)
+
+- A déli út, a mellette lévő füves talaj és a falu három fafajtájából álló erdősáv a keleti bővítésen túlig folytatódik. A statikus terep- és lombtextúra kivágása ugyanazt a közös jobb szélt követi, mint az út és Mara ki-/visszaútja. Nem maradhat levágott út vagy kitöltetlen téglalap a bővített farm alatt. A nyomvonal és az útszélesség megmarad, a térkép a közös útadatból frissül.
+- Az északi, nyugati és keleti rönk egyaránt a régi erdei fertőzött fészek két nyílásából induló csöpögést és talajra érkező cseppgyűrűt használja. A statikus rönkrajz és az animáció közös helyből származik; a farmhatás a rönk saját mélységén látható, és nem függ attól, hogy Sam az erdőben áll-e. Képen kívüli rönknél nem rajzolunk cseppeket.
+- A Tekergő uborkás uborkáinak levelei, virágai és termései ugyanazon hajtáspontokhoz kapcsolódnak. Az uborkák a középső és felső hajtásokról lógnak, teljes hosszukkal a talaj fölött. Felül is vannak levelek, kacsok és sárga virágok; a kapor finomabb leveleket és ernyős virágzatot, a metélőhagyma részletesebb lilás virágfejeket kap. A növekedési, újraszedési és támrendszer-szabályok változatlanok.
+- Séta és futás közben a szereplők takarási sorrendjéhez csak az élő helyadatokat olvassuk, nem készítünk teljes mentésmásolatot. A HUD változatlan szövegét nem cseréljük ki minden képkockán.

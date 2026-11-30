@@ -2,6 +2,11 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A farm alatti út és füves-fás környezet a keleti bővítésen túl is folytatódik, megszűnt a levágott, üres képrész.
+- Mindhárom bővítés fertőzött rönkje megkapta a közös, földre csöpögő animációt.
+- Dúsabb, kidolgozottabb Tekergő uborkás: a termések a hajtásokhoz kapcsolva, a talaj fölött lógnak; részletesebb levelek, sárga virágok, kaporernyők és metélőhagyma-virágfejek.
+- Séta és futás közben megszűnt a takarási sorrendhez végzett képkockánkénti teljes mentésmásolás, és a változatlan HUD-szövegek felesleges újraírása.
+
 - A farmkamera betöltéskor és folytatáskor kifejezetten beáll, játék közben pedig a tényleges kamerahatár és követési cél alapján helyreállítja az elakadt követést. Az eredeti telekről a bővítésre séta nem viheti Samet a képen kívülre.
 
 - A bővített farm betöltésekor a kamera is átveszi az új telekhatárt: Sam nem marad a képen kívül a keleti/nyugati/északi új területen. A liget tárgyával mentett átfedésből oldalra is ki lehet lépni.

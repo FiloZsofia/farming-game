@@ -9,3 +9,9 @@ it('slows and waits before Sam, resumes after Sam leaves, and checks the swept t
  let elapsed=0;for(let i=0;i<500;i++){const p=marketDeparture(elapsed/marketDriveDurations.depart),dt=.05*marketTrafficSpeed(p,actor),next=marketDeparture((elapsed+dt)/marketDriveDurations.depart);if(!marketTruckMoveBlocked(p,next,actor))elapsed+=dt;expect(marketTruckContains(marketDeparture(elapsed/marketDriveDurations.depart),actor)).toBe(false);}const stopped=marketDeparture(elapsed/marketDriveDurations.depart);expect(stopped.x).toBeLessThan(actor.x-120);for(let i=0;i<200;i++)elapsed+=.05*marketTrafficSpeed(marketDeparture(elapsed/marketDriveDurations.depart),{x:600,y:850});expect(marketDeparture(elapsed/marketDriveDurations.depart).x).toBeGreaterThan(actor.x);
 });
 it('gives Mara a calm walking pace rather than timing every loading trip to a sprint',async()=>{const {marketWalkDuration,MARA_WALK_SPEED}=await import('./market-trial-route');expect(MARA_WALK_SPEED).toBeLessThan(95);expect(marketWalkDuration([{x:0,y:0},{x:55,y:0}])).toBe(1);expect(marketWalkDuration([{x:0,y:0},{x:55,y:0},{x:55,y:55}])).toBe(2);});
+
+it('continues the same road and wooded backdrop past the widest expanded farm',async()=>{
+ const {farmBoundsFor}=await import('./layout'),{marketExitX,marketRoadContains}=await import('./market-trial-route'),{marketEasternTrees,woodlandTreeClear}=await import('./village-layout');const right=farmBoundsFor(['east']).right;
+ expect(marketExitX).toBeGreaterThan(right+126);expect(marketRoads[0].points.at(-1)?.[0]).toBe(marketExitX);expect(marketRoadContains(right,marketRoadY)).toBe(true);expect(marketDeparture(1).x-126).toBeGreaterThan(right);
+ const trees=marketEasternTrees.filter(t=>t.x>1200);expect(trees.some(t=>t.x>right&&t.y<marketRoadY)).toBe(true);expect(trees.some(t=>t.x>right&&t.y>marketRoadY)).toBe(true);for(const t of trees)expect(woodlandTreeClear(t.x,t.y,t.scale??1,t.kind)).toBe(true);
+});

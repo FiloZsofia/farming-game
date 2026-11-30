@@ -3,7 +3,7 @@ import {brookClearForTree} from './brook-layout';
 import {nurseryTreeClear,nurserySolid,nurseryDoor} from './nursery-grounds';
 import {boundsOffPaths} from './path-clearance';
 import {quadraticPath,roundedPath} from './path-curves';
-import {marketRoads,marketRoadContains,marketTreeManeuverClear} from './market-trial-route';
+import {marketRoads,marketRoadContains,marketTreeManeuverClear,marketExitX} from './market-trial-route';
 import {noticeBoardBlocked} from './village-notice';
 import {natureSites,natureTreeClear} from './nature-resources';
 import {FOREST_LEFT,forestBlocked,forestPlants} from './forest';
@@ -95,7 +95,7 @@ for(let row=0;row<4;row++)for(let column=0;column<17;column++){
 }
 // Continue the woodland on both sides of Mara's eastern exit, preserving crossings.
 export const marketEasternTrees:WoodlandTree[]=[];
-for(let row=0;row<4;row++)for(let col=0;col<16;col++){
+for(let row=0;row<4;row++)for(let col=0;340+col*43<marketExitX;col++){
  const t={x:340+col*43+(row%2)*14,y:[650,680,900,935][row]+(col%3-1)*4,kind:(row+col)%3,scale:.8+((row+col)%3)*.08};
  if(!woodlandTreeClear(t.x,t.y,t.scale,t.kind)||[...villageTrees,...forestTrees].some(p=>Math.hypot(p.x-t.x,p.y-t.y)<32)||natureSites.some(p=>Math.hypot(p.x-t.x,p.y-t.y)<38)||forestPlants.some(p=>Math.hypot(p.x-t.x,p.y-t.y)<42))continue;
  forestTrees.push(t);marketEasternTrees.push(t);
