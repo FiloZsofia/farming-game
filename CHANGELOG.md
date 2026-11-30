@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A déli és oldalsó erdősáv találkozásánál az előrébb álló fák lombja helyesen takarja a hátrébb álló törzseket. Északon a fák a kerítés mögött állnak, nem nyúlnak át annak talajvonalán.
+
 - A normál kamera északon, keleten és nyugaton is mutat egy erdős sávot a farmhatáron kívül. Ezek az oldalak a délihez illő, oszlopos fakerítést kaptak, a használható terület csökkentése nélkül.
 
 - Mindhárom farmbővítés külön megvásárolható 4000 goldért; csak az elsőként megvett terület kap fertőzött fészket. A cél már az első vásárlással teljesül.

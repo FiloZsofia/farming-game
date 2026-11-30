@@ -1868,3 +1868,5 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - Északon, keleten és nyugaton a normál kamera 150 játékegységgel túllát a használható telekhatáron, így valóban látszik a sűrű erdős sáv. Ez az eredeti farmon, egy és több megvett bővítésnél, illetve a kisebb gondozási kameranézetben is érvényes.
 - Mindhárom oldalon a déli határkerítéshez illő faoszlopos, kétléces kerítés zárja a telket. A kerítés a telekhatáron kívül áll; a mozgási és lehelyezési határ nem változik. Bővítéskor a külső kerítés követi az új telekszélt, a korábbi helyen nem marad belső kerítés.
 - Vizuális ellenőrzéshez a tényleges játékbeli kamerakövetést kell használni, kézi kameraközépre állítás és határfeloldás nélkül.
+
+- Erdőszéli takarás: a déli erdő fái a talajtól külön gyorsítótárazott lombos rétegre kerülnek, az oldalsó határsáv elé, így a sarkoknál nem rajzolódik hátsó törzs az előrébb álló lomb fölé. Az északi fák töve a kerítés mögött, a használható telken kívül marad; a kerítés talajvonala előtt nincs kilógó erdei fatörzs. A famagasság változatlan, a felső gyorsítótár ehhez elegendő ráhagyást kap.

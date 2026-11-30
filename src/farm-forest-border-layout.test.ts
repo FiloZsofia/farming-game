@@ -9,6 +9,6 @@ it('keeps complete varied crowns in a padded cache for every original and expand
 });
 it('keeps forest trunks and visible crowns out of the usable lawn without changing its bounds',()=>{
  const land=farmBoundsFor(['west','north','east']),before={...land};for(const t of farmForestBorderTrees(land)){
-  if(t.edge==='west')expect(t.x+42*t.scale).toBeLessThan(land.left+24);else if(t.edge==='east')expect(t.x-42*t.scale).toBeGreaterThan(land.right-24);else expect(t.y+7*t.scale).toBeLessThan(land.top+24);
+  if(t.edge==='west')expect(t.x+42*t.scale).toBeLessThan(land.left+24);else if(t.edge==='east')expect(t.x-42*t.scale).toBeGreaterThan(land.right-24);else expect(t.y+7*t.scale).toBeLessThan(land.top-32);
  }expect(land).toEqual(before);
 });

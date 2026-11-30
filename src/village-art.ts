@@ -70,7 +70,7 @@ export function drawVillage(scene:Phaser.Scene){
  // A second village lantern frames the southern edge of the square.
 
  // Diverse forest silhouettes: broad oak, silver birch and fir.
- const tree=(x:number,y:number,kind:number,s=1)=>{if(x>170&&y===700&&!woodlandTreeClear(x,y,s,kind))y-=16;if(woodlandTreeClear(x,y,s,kind)){const inFront=y>=marketStand.bottom&&y-150*s<marketStand.bottom&&x+70*s>marketStand.left&&x-70*s<marketStand.right;drawWoodlandTree(inFront?foregroundTrees:g,random,x,y,kind,s);}};
+ const tree=(x:number,y:number,kind:number,s=1)=>{if(x>170&&y===700&&!woodlandTreeClear(x,y,s,kind))y-=16;if(woodlandTreeClear(x,y,s,kind)){const inFront=y>=marketStand.bottom&&y-150*s<marketStand.bottom&&x+70*s>marketStand.left&&x-70*s<marketStand.right;drawWoodlandTree(inFront?foregroundTrees:canopy,random,x,y,kind,s);}};
  for(let row=0;row<17;row++)for(let column=0;column<9;column++){const x=FOREST_LEFT+25+column*77+(row%2)*24,y=farmBounds.top+50+row*65;if(x< -445)tree(x,y,(row+column)%3,.85+(column%3)*.08);}
 
  // Backdrop foliage frames the route without filling its walking spaces.
