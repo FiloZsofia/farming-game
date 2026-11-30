@@ -7,5 +7,5 @@ export function buyFarmExpansion(source:Snapshot,direction:FarmExpansionDirectio
 
 // The next goal appears only after the existing experiment's final observation.
 export function farmExpansionGoal(story:import('./noah-story').NoahTestState|undefined,directions:readonly FarmExpansionDirection[]=[]):import('./quest-log').QuestEntry|null{
- return story?.complete?{id:'farm-expansion',title:'Bővítsd a farmodat',detail:'',done:directions.length>0}:null;
+ return story?.complete?{id:'farm-expansion',title:'Bővítsd a farmodat',detail:'A farmbővítést a tervrajzok között találod.',done:directions.length>0}:null;
 }

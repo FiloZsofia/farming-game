@@ -1827,7 +1827,14 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 ### Farmbővítés – sarokliget és új cél (2026-11-30, későbbi pontosítás)
 
 - A Tervrajzok Farmbővítés kártyájának teljes leírása: „Irányonként három ágyásszélességnyi új terület.” A kártya nem árulhatja el a ligetet vagy a fertőzött fészket.
-- Új cél: **Bővítsd a farmodat**. Csak a jelenlegi utolsó cél, a kísérlet eredményének mikroszkópos megvizsgálása (`noah.complete`) után válik láthatóvá, a Célok között és az aktív céljelzőn.
+- Új cél: **Bővítsd a farmodat** Alatta külön leírás: „A farmbővítést a tervrajzok között találod.” Csak a jelenlegi utolsó cél, a kísérlet eredményének mikroszkópos megvizsgálása (`noah.complete`) után válik láthatóvá, a Célok között és az aktív céljelzőn.
 - Egy tetszőleges irány megvásárlása teljesíti. A korábban megvett bővítés is számít; nem kérünk új vásárlást. A vásárlás korábbi elérhetőségét nem szűkítjük történeti feltétellel.
-- A cél nem árulja el a fészket és nem ad helyre vagy megoldásra utaló részleteket; az új fészek további történetét a felhasználó később dolgozza ki.
+- A cél alatt a külön jóváhagyott leírás a tervrajzokhoz irányít. A fészket nem árulja el; annak további történetét a felhasználó később dolgozza ki.
 - Az átrendezés nem érvénytelenítheti a korábbi mentést pusztán azért, mert Sam vagy egy mentett tárgy egy új dekoráció helyén van. A betöltött átfedésből Sam kifelé el tud sétálni.
+
+
+### Bővített telek kamerája betöltéskor (2026-11-30)
+
+A kamera gyorsítótárának a megvett bővítési irányokat is követnie kell, nem csak a „farm / falu / szoba” régiót. Az eredeti telekre beállított kamera a keleti bővítésen mentett Samet különben képen kívül hagyta, miközben a függőleges kameramozgás tovább működött. Betöltés és állapotváltás után változatlan farmrégiónál is új határokat állítunk be. Sam mentett helyét, a farmot és az erőforrásokat a javítás nem módosítja.
+
+Ha egy korábban mentett pont az új liget egyik tárgyára esik, mindkét tengelyen kifelé lehessen sétálni belőle; az akadályba kívülről továbbra sem lehet belépni.

@@ -22,6 +22,6 @@ export const retiredExpansionMaterial=(id:string)=>id.startsWith('land-')&&id.in
 export function expansionBlocksMove(next:{x:number;y:number},before:{x:number;y:number},directions:readonly FarmExpansionDirection[]=[]){return expansionObstacles(directions).some(b=>{
  const left=b.x-7,right=b.x+b.w+7,top=b.y-3,bottom=b.y+b.h+4;
  const inside=(p:{x:number;y:number})=>p.x>left&&p.x<right&&p.y>top&&p.y<bottom;
- const depth=(p:{x:number;y:number})=>Math.min(p.x-left,right-p.x,p.y-top,bottom-p.y);
- return inside(next)&&(!inside(before)||depth(next)>=depth(before));
+ const distance=(p:{x:number;y:number})=>((p.x-(left+right)/2)/(right-left))**2+((p.y-(top+bottom)/2)/(bottom-top))**2;
+ return inside(next)&&(!inside(before)||distance(next)<=distance(before));
 });}

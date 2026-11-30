@@ -198,6 +198,7 @@ class Farm extends Phaser.Scene {
  private actor!:Phaser.GameObjects.Container;
  private villageScenery:ReturnType<typeof drawVillage>|null=null;
  private cameraRegion:string|null=null;
+ private cameraExpansions='';
  private get farmArea(){return farmBoundsFor(this.clearing?.expansions);}
  private shopAnnie:ReturnType<typeof drawShop>|null=null;
  private shopLeo:ReturnType<typeof drawShop>|null=null;
@@ -978,6 +979,7 @@ class Farm extends Phaser.Scene {
   document.querySelector('#location-label')!.textContent=region==='home'?'AZ OTTHONOD':region==='workshop'?'MŰHELY':region==='farm'?'AZ OTTHONOD':region==='forest'?'ÖREGFÁK LIGETE':shop==='nursery'?'FAISKOLA':shop==='fishShop'?'KERTITÓ SZAKÜZLET':shop==='craftShop'?'MŰHELYBOLT':shop==='animalShop'?'GAZDAUDVAR':'A FALU';
  }
  private fitCamera(laboratory=this.noahChapter?.labActive??false){
+  this.cameraExpansions=(this.clearing.expansions??[]).join(',');
   this.cameras.main.setViewport(0,0,this.scale.width,this.scale.height);
   if((this.gardenController?.isOpen||document.querySelector<HTMLElement>('#animal-care-panel')?.hidden===false)&&this.scale.width<=700&&this.actor.y<600){const reserved=Math.min(this.scale.height-230,Math.ceil((document.querySelector(':is(#living-bed-panel,#animal-care-panel):not([hidden])')?.getBoundingClientRect().height??0)+(document.querySelector('#toolbar')?.getBoundingClientRect().height??0)+36)),height=this.scale.height-reserved;this.cameraRegion='farm';this.cameras.main.setViewport(0,0,this.scale.width,height).setZoom(Math.max(this.scale.width/800,height/430)).setBounds(this.farmArea.left,this.farmArea.top,this.farmArea.right-this.farmArea.left,this.farmArea.bottom-this.farmArea.top).startFollow(this.actor,true,1,1);return;}
   if(laboratory){this.cameraRegion='workshop';this.cameras.main.stopFollow().setZoom(Math.max(this.scale.width/620,this.scale.height/400)).setBounds(88,3138,624,388).centerOn(400,3332);return;}
@@ -1318,7 +1320,7 @@ class Farm extends Phaser.Scene {
   }
  }
  private updateResearchGoal(){
-  if(this.noahChapter){const el=document.querySelector<HTMLElement>('#quest-tracker')!,expansion=farmExpansionGoal(this.travel.noah,this.clearing.expansions),goal=this.noahChapter.goal||(expansion&&!expansion.done?expansion.title:''),text=goal?'• '+goal:'';el.hidden=this.choosingFarm||dialogue.open||!this.ready||!goal;if(el.textContent!==text)el.textContent=text;el.dataset.content='';return;}
+  if(this.noahChapter){const el=document.querySelector<HTMLElement>('#quest-tracker')!,expansion=farmExpansionGoal(this.travel.noah,this.clearing.expansions),goal=this.noahChapter.goal||(expansion&&!expansion.done?`${expansion.title}\n${expansion.detail}`:''),text=goal?'• '+goal:'';el.hidden=this.choosingFarm||dialogue.open||!this.ready||!goal;if(el.textContent!==text)el.textContent=text;el.dataset.content='';return;}
   const el=document.querySelector<HTMLElement>('#quest-tracker')!,r=this.travel.research;
   const active=questEntries(r,this.garden,this.clock.day,this.clock.elapsed,this.travel.forest,this.travel.homestead?.garden.beds).filter(q=>!q.done);
   el.hidden=this.choosingFarm||dialogue.open||!!this.gardenController?.isOpen||!this.ready||!active.length;
@@ -1740,7 +1742,7 @@ class Farm extends Phaser.Scene {
   if(this.noahChapter?.labActive){this.woodlandMushrooms?.hide();this.lastTick=performance.now();if(dialogue.open||document.hidden||!document.hasFocus()){this.noahChapter.pauseLab();return;}this.noahChapter.updateLab(Math.min(delta/1000,.05),this.lastTick);this.sinceSave+=delta/1000;if(this.sinceSave>=5){this.sinceSave=0;void this.persist();}return;}
   this.noticeBoard?.setDepth(this.actor.y<villageNotice.y?101:3);this.animalShopDisplays?.update(this.actor);
   if(dialogue.open||!inForest(this.actor.x,this.actor.y))document.querySelector<HTMLElement>('#forest-health')!.hidden=true;
-  if(this.cameraRegion!==(this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)?'south-forest':inHome(this.actor.y)?'home':inWorkshop(this.actor.y)?'workshop':shopAt(this.actor.y)??(this.actor.y<600?'farm':'outside')))this.fitCamera();
+  if(this.cameraRegion!==(this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)?'south-forest':inHome(this.actor.y)?'home':inWorkshop(this.actor.y)?'workshop':shopAt(this.actor.y)??(this.actor.y<600?'farm':'outside'))||this.cameraRegion==='farm'&&this.cameraExpansions!==(this.clearing.expansions??[]).join(','))this.fitCamera();
   this.actor.setAlpha(inWorkshop(this.actor.y)&&!this.travel.research.shutter&&!entranceShutterOpen(this.travel.research)?.3:1);this.updateLocation();this.updateResearchGoal();
   this.shopAnimals?.person.setVisible(shopsOpen(this.clock.elapsed)&&shopAt(this.actor.y)==='animalShop');this.shopAnimals?.background.setVisible(shopAt(this.actor.y)==='animalShop');this.shopAnimals?.front.setVisible(shopAt(this.actor.y)==='animalShop');
   this.shopMaker?.person.setVisible(shopsOpen(this.clock.elapsed)&&shopAt(this.actor.y)==='craftShop');this.shopMaker?.background.setVisible(shopAt(this.actor.y)==='craftShop');this.shopMaker?.front.setVisible(shopAt(this.actor.y)==='craftShop');

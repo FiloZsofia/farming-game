@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A bővített farm betöltésekor a kamera is átveszi az új telekhatárt: Sam nem marad a képen kívül a keleti/nyugati/északi új területen. A liget tárgyával mentett átfedésből oldalra is ki lehet lépni.
+- A farmbővítési cél külön címet és leírást kapott: „Bővítsd a farmodat” / „A farmbővítést a tervrajzok között találod.”
+
 - A farmbővítések közepe szabaddá vált: nincs elszórt vörösfenyő, fa- vagy kőrakás. A fertőzött rönk a kért sarokba került, a falu három fafajtájából kialakított kis ligettel. A Tervrajzok leírása nem árulja el a tartalmat.
 - A jelenlegi kísérleti történet végén új cél jelenik meg: „Bővítsd a farmodat”. A korábban megvett terület is teljesíti.
 

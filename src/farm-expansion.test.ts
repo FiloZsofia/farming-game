@@ -65,5 +65,10 @@ it('puts the three village tree kinds and nest in the requested corners, leaving
 
 it('introduces the expansion goal only after the last existing story goal and credits earlier purchases',async()=>{
  const {createNoahChapter}=await import('./noah-story');const story=createNoahChapter(1);expect(farmExpansionGoal(undefined)).toBeNull();expect(farmExpansionGoal(story,['east'])).toBeNull();story.mixtureMade=true;expect(farmExpansionGoal(story)).toBeNull();story.complete=true;
- expect(farmExpansionGoal(story)).toEqual({id:'farm-expansion',title:'Bővítsd a farmodat',detail:'',done:false});for(const d of farmExpansionDirections)expect(farmExpansionGoal(story,[d])?.done).toBe(true);
+ expect(farmExpansionGoal(story)).toEqual({id:'farm-expansion',title:'Bővítsd a farmodat',detail:'A farmbővítést a tervrajzok között találod.',done:false});for(const d of farmExpansionDirections)expect(farmExpansionGoal(story,[d])?.done).toBe(true);
+});
+
+it('allows escape on both axes from a saved overlap with the new nest',()=>{
+ const n=expansionSites.east.nest,before={x:n.x,y:n.y-14};for(const [dx,dy]of [[2,0],[-2,0],[0,2],[0,-2]])expect(expansionBlocksMove({x:before.x+dx,y:before.y+dy},before,['east'])).toBe(false);
+ expect(expansionBlocksMove(before,{x:before.x+2,y:before.y},['east'])).toBe(true);
 });
