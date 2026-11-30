@@ -1,3 +1,4 @@
+import {drawFarmBoundaryFence} from './farm-boundary-fence';
 import type Phaser from 'phaser';
 import type {FarmBounds} from './layout';
 import {drawWoodlandTree} from './woodland-tree';
@@ -14,6 +15,7 @@ export function drawFarmForestBorder(scene:Phaser.Scene,bounds:FarmBounds){
   for(let i=0;i<count;i++)g.fillStyle([0x658b3f,0xb0bf71,0x82a851][i%3],.55).fillRect(r.x+random()*r.w,r.y+random()*r.h,1+random()*2,1);
  }
  for(const t of trees)drawWoodlandTree(g,random,t.x,t.y,t.kind,t.scale);
+ drawFarmBoundaryFence(g,bounds);
  const texture=scene.add.renderTexture(area.left,area.top,area.right-area.left,area.bottom-area.top).setOrigin(0).setDepth(-.35);
  texture.draw(g,-area.left,-area.top);g.destroy();return texture;
 }

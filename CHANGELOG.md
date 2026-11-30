@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A normál kamera északon, keleten és nyugaton is mutat egy erdős sávot a farmhatáron kívül. Ezek az oldalak a délihez illő, oszlopos fakerítést kaptak, a használható terület csökkentése nélkül.
+
 - Mindhárom farmbővítés külön megvásárolható 4000 goldért; csak az elsőként megvett terület kap fertőzött fészket. A cél már az első vásárlással teljesül.
 - A nyugati, északi és keleti telekhatárt teljes lombkoronájú, sűrű erdő zárja; megszűnt a levágott külön fasor. Kívül is a farmmal egyező füves talaj folytatódik.
 - A Célok listájában csak a célcímek láthatók; a játék közbeni céljelző külön leírása megmarad.

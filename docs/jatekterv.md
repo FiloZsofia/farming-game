@@ -1861,3 +1861,10 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - A Célok listájának minden bejegyzése csak címet és teljesítési jelzést mutat. A játék közbeni aktuális céljelző leírása megmarad: „Bővítsd a farmodat” alatt „A farmbővítést a tervrajzok között találod.”
 
 - Mindhárom irány külön megvehető, irányonként 4000 goldért; az első vásárlás nem zárja le a másik kettőt. A cél már az első bővítés után teljesített. A mentett vásárlási sorrend első területe kapja az egyetlen fertőzött fészket (rajz, csöpögés, takarás, interakció, térkép és ütközés együtt); a további területeken nincs újabb fészek. Régi mentésben is a már megőrzött vásárlási sorrend érvényes.
+
+
+### Látható erdős telekhatár — 2026-11-30
+
+- Északon, keleten és nyugaton a normál kamera 150 játékegységgel túllát a használható telekhatáron, így valóban látszik a sűrű erdős sáv. Ez az eredeti farmon, egy és több megvett bővítésnél, illetve a kisebb gondozási kameranézetben is érvényes.
+- Mindhárom oldalon a déli határkerítéshez illő faoszlopos, kétléces kerítés zárja a telket. A kerítés a telekhatáron kívül áll; a mozgási és lehelyezési határ nem változik. Bővítéskor a külső kerítés követi az új telekszélt, a korábbi helyen nem marad belső kerítés.
+- Vizuális ellenőrzéshez a tényleges játékbeli kamerakövetést kell használni, kézi kameraközépre állítás és határfeloldás nélkül.
