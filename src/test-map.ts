@@ -1,9 +1,10 @@
+import {expansionSites} from './farm-expansion-sites';
 import {animalShopYard} from './animal-shop-site';
 import type {AnimalPen} from './livestock';
 import {pondOutline} from './pond-shape';
 import {brookSamples,brookSource,brookBridge} from './brook-layout';
 import {marketRoads} from './market-trial-route';
-import {farmBounds,farmLayout} from './layout';
+import {farmBoundsFor,farmLayout,type FarmExpansionDirection} from './layout';
 import {villageLayout,villagePaths,shopAt} from './village-layout';
 import {inWorkshop} from './research';
 import {inHome} from './home';
@@ -14,19 +15,21 @@ export function mapWorldPosition(p:{x:number;y:number}){
 }
 export const mapPoint=(p:{x:number;y:number})=>({x:52+(p.x+1120)*.34,y:45+(p.y+360)*.24});
 export const mapBrookPoints=brookSamples.map(mapPoint);
-export function createTestMap(player:{x:number;y:number},unlocked:boolean,farmName:string,beds:readonly {x:number;y:number;w:number;h:number}[]=farmLayout.beds,pens:readonly AnimalPen[]=[]){
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 900');svg.classList.add('test-world-map');svg.setAttribute('role','img');svg.setAttribute('aria-label','A farm, a falu és az erdők térképe, Sam helyével');
+export function createTestMap(player:{x:number;y:number},unlocked:boolean,farmName:string,beds:readonly {x:number;y:number;w:number;h:number}[]=farmLayout.beds,pens:readonly AnimalPen[]=[],expansions:readonly FarmExpansionDirection[]=[]){
+ const farmBounds=farmBoundsFor(expansions),mapTop=expansions.includes('north')?-110:0,mapWidth=expansions.includes('east')?1020:900,mapHeight=900-mapTop;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 ${mapTop} ${mapWidth} ${mapHeight}`);svg.classList.add('test-world-map');svg.setAttribute('role','img');svg.setAttribute('aria-label','A farm, a falu és az erdők térképe, Sam helyével');
  const element=(tag:string,attrs:Record<string,string|number>,parent:Element=svg)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,String(v));parent.append(e);return e;};
  const defs=element('defs',{}),paper=element('pattern',{id:'map-paper',width:17,height:19,patternUnits:'userSpaceOnUse'},defs);
  element('rect',{width:17,height:19,fill:'#e4d7ad'},paper);element('path',{d:'M2 4h2m7 9h1m-6 4h2',stroke:'#ad9461','stroke-width':.6,opacity:.25},paper);
- element('rect',{x:0,y:0,width:900,height:900,rx:10,fill:'url(#map-paper)'});
- for(const inset of [12,19])element('rect',{x:inset,y:inset,width:900-inset*2,height:900-inset*2,rx:4,fill:'none',stroke:'#8b744e','stroke-width':inset===12?2:1});
+ element('rect',{x:0,y:mapTop,width:mapWidth,height:mapHeight,rx:10,fill:'url(#map-paper)'});
+ for(const inset of [12,19])element('rect',{x:inset,y:mapTop+inset,width:mapWidth-inset*2,height:mapHeight-inset*2,rx:4,fill:'none',stroke:'#8b744e','stroke-width':inset===12?2:1});
  const tree=(x:number,y:number,scale=1)=>{const g=element('g',{transform:`translate(${x} ${y}) scale(${scale})`});element('ellipse',{cx:2,cy:6,rx:11,ry:4,fill:'#776e48',opacity:.2},g);element('path',{d:'M0 5v-17m0 13-6-8m6 5 5-9',fill:'none',stroke:'#715b3c','stroke-width':2},g);for(const [xx,yy,r,c]of [[-6,-11,8,'#657a49'],[6,-14,9,'#78884f'],[-1,-21,8,'#8c985a'],[0,-10,9,'#6a804b']])element('circle',{cx:xx,cy:yy,r,fill:c,stroke:'#526540','stroke-width':.6},g);element('path',{d:'M-8-13l4-2m3-9 4-1m1 12 4-2',stroke:'#b3b673','stroke-width':1.4},g);};
  // Region silhouettes summarize existing terrain; decorative symbols add no new locations.
  element('path',{d:'M55 303Q138 280 230 300T436 300L440 455Q396 492 306 484L240 863Q142 881 58 832Z',fill:'#9da575',stroke:'#849262','stroke-width':2});
- const f=mapPoint({x:farmBounds.left,y:farmBounds.top});element('rect',{x:f.x,y:f.y,width:544,height:230,rx:25,fill:'#c2c38a',stroke:'#aaa777','stroke-width':2});
+ const f=mapPoint({x:farmBounds.left,y:farmBounds.top});element('rect',{x:f.x,y:f.y,width:(farmBounds.right-farmBounds.left)*.34,height:(farmBounds.bottom-farmBounds.top)*.24,rx:25,fill:'#c2c38a',stroke:'#aaa777','stroke-width':2});
  element('path',{d:'M435 290Q608 273 785 309L808 469Q735 524 570 510L439 459Z',fill:'#c6bd8c',stroke:'#b0a779','stroke-width':2});
  let seed=7531;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(const d of expansions){const site=expansionSites[d];for(const p of site.trees){const q=mapPoint(p);tree(q.x,q.y,.85);}const n=mapPoint(site.nest);element('ellipse',{cx:n.x,cy:n.y,rx:10,ry:4,fill:'#837355',stroke:'#5d654a','stroke-width':1});}
  const mappedRoutes=[...farmLayout.paths,...villagePaths,...marketRoads].map(r=>r.points.map(([x,y])=>mapPoint({x,y})));mappedRoutes.push([mapPoint({x:-440,y:995}),mapPoint({x:-444,y:1231})]);if(unlocked)mappedRoutes.push(southPath.map(mapPoint));
  const onTrail=(x:number,y:number)=>mappedRoutes.some(points=>points.slice(1).some((b,i)=>{const a=points[i],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)<12;}));
  for(let i=0;i<650;i++){const south=i>=270,x=62+random()*(south?238:365),y=south?485+random()*342:328+random()*140;if(south&&!unlocked||south&&x>250-(y-620)*.2||south&&Math.hypot((x-270)/70,(y-650)/43)<1||onTrail(x,y))continue;tree(x,y,.64+random()*.45);}
@@ -45,7 +48,7 @@ export function createTestMap(player:{x:number;y:number},unlocked:boolean,farmNa
  const yardPoints=animalShopYard.boundary.map(mapPoint);element('path',{d:yardPoints.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ')+'Z',fill:'#b8b786',stroke:'#8b734b','stroke-width':1,'data-map-feature':'gazdaudvar-yard'});
  building(villageLayout.animalShop.x+villageLayout.animalShop.w/2,villageLayout.animalShop.y+30,'Gazdaudvar',818,455);
  building(villageLayout.nursery.x+villageLayout.nursery.w/2,villageLayout.nursery.y+35,'Faiskola',660,361);building(villageLayout.fishShop.x+villageLayout.fishShop.w/2,villageLayout.fishShop.y+40,'Kertitó Szaküzlet',714,420);building(villageLayout.craftShop.x+villageLayout.craftShop.w/2,villageLayout.craftShop.y+40,'Műhelybolt',694,491);
- label(farmName.length>27?farmName.slice(0,26)+'…':farmName,570,82,27,true);label('Falu',522,344,29,true);label(mapNames.north,235,307,27,true);
+ label(farmName.length>27?farmName.slice(0,26)+'…':farmName,(f.x+(farmBounds.right-farmBounds.left)*.34/2),f.y+37,27,true);label('Falu',522,344,29,true);label(mapNames.north,235,307,27,true);
  const brookPath=mapBrookPoints.map((p,i)=>`${i?'L':'M'}${p.x},${p.y}`).join(' ');element('path',{d:brookPath,'data-map-feature':'brook',stroke:'#91aa9d','stroke-width':8,fill:'none','stroke-linecap':'round'});element('path',{d:brookPath,stroke:'#d0dabe','stroke-width':1.2,fill:'none',opacity:.85});
  const spring=mapPoint(brookSource);element('ellipse',{cx:spring.x,cy:spring.y,rx:6,ry:4,fill:'#a8bfb0',stroke:'#657f70','data-map-feature':'spring'});for(const dx of [-5,0,5])element('ellipse',{cx:spring.x+dx,cy:spring.y-4-Math.abs(dx)*.2,rx:3,ry:2,fill:'#9b9c7e',stroke:'#707b61','stroke-width':.5});label('Forrás',spring.x-8,spring.y+22,14);
  const brook=mapPoint({x:(brookBridge.left+brookBridge.right)/2,y:(brookBridge.top+brookBridge.bottom)/2});element('rect',{x:brook.x-7,y:brook.y-12,width:14,height:23,fill:'#a28b59',stroke:'#66553d'});for(let i=0;i<5;i++)element('path',{d:`M${brook.x-7} ${brook.y-9+i*4}h14`,stroke:'#dbc08b','stroke-width':1});

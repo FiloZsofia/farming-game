@@ -1,3 +1,4 @@
+import {expansionAreaOccupied} from './farm-expansion-sites';
 import {createCrafting} from './crafting';
 import type {Snapshot} from './storage';
 import type {Clearing} from './cleanup';
@@ -41,4 +42,4 @@ export const junkBlocks=(c:Clearing,x:number,y:number)=>junkSites.some(s=>{const
 
 /** Visible solid artwork, without treating its ground shadow as an obstacle. */
 export function junkArtworkBounds(c:Clearing,id:JunkId){const p=junkPoint(c,id),scale=junkVisualScale(id),b=id==='trailer'?{x:-64,y:-38,w:148,h:68}:id==='vehicle'?{x:-64,y:-51,w:134,h:81}:{x:-64,y:-43,w:128,h:73};return {x:p.x+b.x*scale,y:p.y+b.y*scale,w:b.w*scale,h:b.h*scale};}
-export function junkAreaOccupied(c:Clearing,area:{x:number;y:number;w:number;h:number},pad=4){return junkSites.some(site=>{const b=junkArtworkBounds(c,site.id);return area.x<b.x+b.w+pad&&area.x+area.w>b.x-pad&&area.y<b.y+b.h+pad&&area.y+area.h>b.y-pad;});}
+export function junkAreaOccupied(c:Clearing,area:{x:number;y:number;w:number;h:number},pad=4){return expansionAreaOccupied(c.expansions,area)||junkSites.some(site=>{const b=junkArtworkBounds(c,site.id);return area.x<b.x+b.w+pad&&area.x+area.w>b.x-pad&&area.y<b.y+b.h+pad&&area.y+area.h>b.y-pad;});}

@@ -85,3 +85,5 @@
 - Kerítéstervezésnél a játékos mozgása és a kameramozgás nem változtatja meg a lezárt tervet vagy a kattintással kiválasztott kaput. Ne indíts teljes farmmásolást és útvonalkeresést változatlan tervre képkockánként. Az ellenőrzés gyorsítótára a terv és a tényleges építési akadályok változását kövesse; a változatlan előnézetet ne rajzold újra. A kész karám kapuja az Állatgondozóból, díjmentesen, a kerítés és az állatok megőrzésével áthelyezhető.
 
 - Új tárgy lehelyezése ne zárhassa tartósan ütközésbe Samet; a már mentett átfedésből kifelé lehessen sétálni, az akadályon áthaladás nélkül. Talajszinti ösvénynél a magasított ágyástábla helyett a tartóoszlop talajhelye számítson. Az anyaghiányt és a tényleges helyütközést eltérően jelezd, a szükséges/birtokolt mennyiség feltüntetésével.
+
+- A farm telekhatára mentésenként a `farmBoundsFor(clearing.expansions)` közös függvényből származik. Mozgás, kamera, tárgylehelyezés, állatfuvar, térkép és mentésellenőrzés ne használjon helyette az eredeti telekre beégetett koordinátát. Az alap `farmBounds` változatlan; egyik mentés bővítése sem módosíthat globális telekhatárt.

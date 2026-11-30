@@ -1,5 +1,6 @@
+import {expansionObstacles,expansionTrees} from './farm-expansion-sites';
 import {worldBlocked} from './village-layout';
-import {farmBounds,farmLayout} from './layout';
+import {farmBoundsFor,farmLayout} from './layout';
 import {farmBuildingArtwork} from './birdhouse-placement';
 import {pondOutline} from './pond-shape';
 import {placementDebris} from './cleanup';
@@ -22,10 +23,10 @@ export function animalPolygonsOverlap(a:readonly P[],b:readonly P[]){return a.so
 export function animalBoxOverlap(a:AnimalBox,b:AnimalBox,pad=3){return a.x<b.x+b.w+pad&&a.x+a.w>b.x-pad&&a.y<b.y+b.h+pad&&a.y+a.h>b.y-pad;}
 export function gatePoint(pen:Pick<AnimalPen,'boundary'|'gate'|'gateOffset'>){const a=pen.boundary[pen.gate],b=pen.boundary[(pen.gate+1)%pen.boundary.length];const t=pen.gateOffset??.5;return a&&b?{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}:null;}
 export function animalPolygonArea(p:readonly P[]){return Math.abs(p.reduce((n,a,i)=>{const b=p[(i+1)%p.length];return n+a.x*b.y-b.x*a.y;},0))/2;}
-function obstacles(s:Snapshot,forFence=false):AnimalBox[]{return [...farmBuildingArtwork,{x:marketStand.left,y:marketStand.top,w:marketStand.right-marketStand.left,h:marketStand.bottom-marketStand.top},farmLayout.dock,farmLayout.catalog,farmLayout.mailbox,...(forFence?[]:s.travel.estate.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12}))),...s.travel.estate.pond.map(p=>({x:p.x-27,y:p.y-40,w:54,h:48})),...s.travel.crafting?.machines.map(p=>({x:p.x-25,y:p.y-55,w:50,h:65}))??[],...s.skill.chests?.placed.map(p=>({x:p.x-22,y:p.y-28,w:44,h:36}))??[],...placementDebris(s.clearing,{seeds:s.seeds,produce:s.produce,plots:new Map(s.plots)}).map(p=>({x:p.x-12,y:p.y-14,w:24,h:25})),...s.travel.homestead?.garden.beds.map(b=>({x:b.area.x-5,y:b.area.y-4,w:b.area.w+10,h:b.area.h+12}))??[],...junkSites.map(j=>junkArtworkBounds(s.clearing,j.id)),...(s.story.birdhouse?[{x:s.story.birdhouse.x-15,y:s.story.birdhouse.y-45,w:30,h:52}]:[])];}
-const outsideFarm=(poly:P[])=>poly.some(p=>p.x<farmBounds.left+24||p.x>farmBounds.right-24||p.y<farmBounds.top+24||p.y>farmBounds.bottom-24);
-const fenceHitsTrunk=(s:Snapshot,poly:P[])=>s.travel.estate.trees.some(p=>{const trunk=boxCorners({x:p.x-8,y:p.y-7,w:16,h:14});return poly.some((a,i)=>animalPolygonsOverlap([a,poly[(i+1)%poly.length]],trunk));});
-function offStatic(s:Snapshot,poly:P[],forFence=false){if(outsideFarm(poly)||forFence&&fenceHitsTrunk(s,poly))return false;if(obstacles(s,forFence).some(b=>animalPolygonsOverlap(poly,boxCorners(b))))return false;if(animalPolygonsOverlap(poly,pondOutline(s.travel.estate.pondExpansion,12)))return false;
+function obstacles(s:Snapshot,forFence=false):AnimalBox[]{return [...expansionObstacles(s.clearing.expansions).filter(b=>!forFence||b.w>16),...farmBuildingArtwork,{x:marketStand.left,y:marketStand.top,w:marketStand.right-marketStand.left,h:marketStand.bottom-marketStand.top},farmLayout.dock,farmLayout.catalog,farmLayout.mailbox,...(forFence?[]:s.travel.estate.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12}))),...s.travel.estate.pond.map(p=>({x:p.x-27,y:p.y-40,w:54,h:48})),...s.travel.crafting?.machines.map(p=>({x:p.x-25,y:p.y-55,w:50,h:65}))??[],...s.skill.chests?.placed.map(p=>({x:p.x-22,y:p.y-28,w:44,h:36}))??[],...placementDebris(s.clearing,{seeds:s.seeds,produce:s.produce,plots:new Map(s.plots)}).map(p=>({x:p.x-12,y:p.y-14,w:24,h:25})),...s.travel.homestead?.garden.beds.map(b=>({x:b.area.x-5,y:b.area.y-4,w:b.area.w+10,h:b.area.h+12}))??[],...junkSites.map(j=>junkArtworkBounds(s.clearing,j.id)),...(s.story.birdhouse?[{x:s.story.birdhouse.x-15,y:s.story.birdhouse.y-45,w:30,h:52}]:[])];}
+const outsideFarm=(s:Snapshot,poly:P[])=>{const farmBounds=farmBoundsFor(s.clearing.expansions);return poly.some(p=>p.x<farmBounds.left+24||p.x>farmBounds.right-24||p.y<farmBounds.top+24||p.y>farmBounds.bottom-24);};
+const fenceHitsTrunk=(s:Snapshot,poly:P[])=>[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)].some(p=>{const trunk=boxCorners({x:p.x-8,y:p.y-7,w:16,h:14});return poly.some((a,i)=>animalPolygonsOverlap([a,poly[(i+1)%poly.length]],trunk));});
+function offStatic(s:Snapshot,poly:P[],forFence=false){if(outsideFarm(s,poly)||forFence&&fenceHitsTrunk(s,poly))return false;if(obstacles(s,forFence).some(b=>animalPolygonsOverlap(poly,boxCorners(b))))return false;if(animalPolygonsOverlap(poly,pondOutline(s.travel.estate.pondExpansion,12)))return false;
  for(const path of farmLayout.paths)for(let i=1;i<path.points.length;i++){const a=path.points[i-1],b=path.points[i],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),nx=-dy/length*(path.width/2+4),ny=dx/length*(path.width/2+4);if(animalPolygonsOverlap(poly,[{x:a[0]+nx,y:a[1]+ny},{x:b[0]+nx,y:b[1]+ny},{x:b[0]-nx,y:b[1]-ny},{x:a[0]-nx,y:a[1]-ny}]))return false;}
  return !(s.travel.homestead?.garden.paths??[]).some(p=>animalPolygonsOverlap(poly,pathFootprint(p)));
 }
@@ -36,7 +37,7 @@ export function paddockShapeIssue(s:Snapshot,pen:AnimalPen,poly:P[]):string|null
  for(let i=0;i<poly.length;i++)for(let j=i+2;j<poly.length;j++){if(i===0&&j===poly.length-1)continue;if(segmentsCross(poly[i],poly[(i+1)%poly.length],poly[j],poly[(j+1)%poly.length])||onSegment(poly[i],poly[j],poly[(j+1)%poly.length])||onSegment(poly[j],poly[i],poly[(i+1)%poly.length]))return 'A kerítésvonal keresztezi vagy visszahajtja önmagát.';}
  const area=animalPolygonArea(poly);if(area<1)return 'A kerítés még nem határol körbe területet.';
  if(coopWallForBoundary(pen.coop,poly)===null&&!boxCorners(movedAnimalBox('coop',pen.coop)).every(p=>inAnimalPolygon(p,poly)))return 'Az ól kívül maradna. Csatlakoztasd a kerítést az ól két első sarkához, vagy vedd teljesen körbe az ólat.';
- if(outsideFarm(poly))return 'A kerítés a telekhatárhoz túl közel vagy azon kívülre ér.';
+ if(outsideFarm(s,poly))return 'A kerítés a telekhatárhoz túl közel vagy azon kívülre ér.';
  if(fenceHitsTrunk(s,poly))return 'A kerítés egy fa törzsén halad át. A lomb mögött szabadon vezetheted.';
  if(!offStatic(s,poly,true))return 'A kifutó útba, vízbe vagy egy meglévő tárgy helyére ér. Válassz szabad területet.';
  if((s.travel.livestock?.pens??[]).some(other=>other.id!==pen.id&&(other.boundary.length?animalPolygonsOverlap(poly,other.boundary):animalPolygonsOverlap(poly,boxCorners(movedAnimalBox('coop',other.coop))))))return 'A kifutó egy másik ól vagy kifutó helyére ér.';
@@ -49,7 +50,7 @@ export function animalApproach(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0
 export function canPlaceAnimalFixture(s:Snapshot,pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0){
  const box=movedAnimalBox(kind,p,rotation);if(!pen.boundary.length||!boxCorners(box).every(q=>inAnimalPolygon(q,pen.boundary))||!inAnimalPolygon(animalApproach(kind,p,rotation),pen.boundary)||animalBoxOverlap(box,movedAnimalBox('coop',pen.coop),8))return false;
  if(Object.entries(pen.fixtures).some(([k,q])=>animalBoxOverlap(box,movedAnimalBox(k as AnimalFixture,q!,pen.rotations?.[k as AnimalFixture]),7)))return false;
- const next={...pen,fixtures:{...pen.fixtures,[kind]:p},rotations:{...pen.rotations,...(rotation?{[kind]:rotation as 1}:{})}};const gate=gatePoint(next);return !!gate&&[animalApproach('coop',pen.coop),...Object.entries(next.fixtures).map(([k,q])=>animalApproach(k as AnimalFixture,q!,next.rotations?.[k as AnimalFixture]))].every(q=>!!penWalkRoute(next,gate,q,s.travel.estate.trees));
+ const next={...pen,fixtures:{...pen.fixtures,[kind]:p},rotations:{...pen.rotations,...(rotation?{[kind]:rotation as 1}:{})}};const gate=gatePoint(next);return !!gate&&[animalApproach('coop',pen.coop),...Object.entries(next.fixtures).map(([k,q])=>animalApproach(k as AnimalFixture,q!,next.rotations?.[k as AnimalFixture]))].every(q=>!!penWalkRoute(next,gate,q,[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)]));
 }
 export function penWalkRoute(pen:AnimalPen,start:P,end:P,trees:readonly P[]=[]):P[]|null{
  const step=8,minX=Math.floor(Math.min(...pen.boundary.map(p=>p.x))/step)*step,minY=Math.floor(Math.min(...pen.boundary.map(p=>p.y))/step)*step;
@@ -70,7 +71,7 @@ export function paddockPlacementIssue(source:Snapshot,id:number,poly:P[],gate:nu
  const coopWall=coopWallForBoundary(old.coop,poly);if(gate===coopWall)return 'A kaput egy szabad kerítésszakaszra tedd, az ól fala mellé.';
  const pen={...old,boundary:poly,gate,gateOffset,coopWall:coopWall??undefined},livestock=source.travel.livestock!,next={...source,travel:{...source.travel,livestock:{...livestock,pens:livestock.pens.map(p=>p.id===id?pen:p)}}};
  if(!penWalkRoute(pen,gatePoint(pen)!,animalApproach('coop',pen.coop),source.travel.estate.trees))return 'A kaputól nem lehet eljutni az ólhoz. Válassz másik kapuoldalt.';
- if(!farmAnimalWalk(next,{x:170,y:620},gatePoint(pen)!,(x,y)=>worldBlocked(x,y,next.travel.estate.pondExpansion),pen))return 'A kapu kívülről nem közelíthető meg. Hagyj szabad átjárót a farm felől.';
+ if(!farmAnimalWalk(next,{x:170,y:620},gatePoint(pen)!,(x,y)=>worldBlocked(x,y,next.travel.estate.pondExpansion,farmBoundsFor(next.clearing.expansions)),pen))return 'A kapu kívülről nem közelíthető meg. Hagyj szabad átjárót a farm felől.';
  return null;
 }
 export function placePaddock(source:Snapshot,id:number,poly:P[],gate:number,gateOffset=.5):Snapshot|null{if(paddockPlacementIssue(source,id,poly,gate,gateOffset))return null;const next=structuredClone(source),s=next.travel.livestock!,pen=s.pens.find(p=>p.id===id)!;if(!pen.boundary.length)s.packed.paddock--;pen.boundary=structuredClone(poly);pen.gate=gate;pen.gateOffset=gateOffset;const wall=coopWallForBoundary(pen.coop,poly);if(wall===null)delete pen.coopWall;else pen.coopWall=wall;return next;}
@@ -78,7 +79,7 @@ export function placeAnimalFixture(source:Snapshot,id:number,kind:AnimalFixture,
 export function animalAreaOccupied(s:Snapshot,box:AnimalBox){const poly=boxCorners(box);return (s.travel.livestock?.pens??[]).some(pen=>animalBoxOverlap(box,movedAnimalBox('coop',pen.coop))||pen.boundary.length&&animalPolygonsOverlap(poly,pen.boundary));}
 // A real route through the farm gate, around existing beds and furniture.
 export function farmAnimalWalk(s:Snapshot,start:P,end:P,blockedWorld:(x:number,y:number)=>boolean,targetPen?:AnimalPen):P[]|null{
- const step=12,minX=-384,minY=-336,maxX=1188,maxY=708;
+ const bounds=farmBoundsFor(s.clearing.expansions),step=12,minX=bounds.left+16,minY=bounds.top+24,maxX=bounds.right-12,maxY=708;
  const pens=s.travel.livestock?.pens??[];
  const free=(p:P)=>{
   if(p.x<minX||p.x>maxX||p.y<minY||p.y>maxY||blockedWorld(p.x,p.y))return false;

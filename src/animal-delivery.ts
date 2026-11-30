@@ -1,3 +1,5 @@
+import {expansionTrees} from './farm-expansion-sites';
+import {farmBoundsFor} from './layout';
 import Phaser from 'phaser';
 import {MaraArt} from './mara-art';
 import {drawHen} from './livestock-art';
@@ -16,7 +18,7 @@ export class AnimalDelivery{
  step(mara:MaraArt,dt:number):boolean{
   this.animation+=dt;if(this.saving)return false;
   if(!this.orders.length){const s=this.host.read(),order=s.travel.livestock?.orders.find(o=>o.dueDay<=s.clock.day);if(!order){this.clear();return true;}const pen=s.travel.livestock!.pens.find(p=>p.id===order.penId),gate=pen&&gatePoint(pen);if(!pen||!gate)return true;
-   const outside=farmAnimalWalk(s,{x:mara.root.x,y:mara.root.y},gate,(x,y)=>worldBlocked(x,y,s.travel.estate.pondExpansion)||(this.host.blocked?.({x,y})??false),pen),inside=penWalkRoute(pen,gate,animalApproach('coop',pen.coop),s.travel.estate.trees);
+   const outside=farmAnimalWalk(s,{x:mara.root.x,y:mara.root.y},gate,(x,y)=>worldBlocked(x,y,s.travel.estate.pondExpansion,farmBoundsFor(s.clearing.expansions))||(this.host.blocked?.({x,y})??false),pen),inside=penWalkRoute(pen,gate,animalApproach('coop',pen.coop),[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)]);
    if(!outside||!inside){if(this.previousOrder!==order.id){this.previousOrder=order.id;this.host.notice('Mara nem fér a kifutó kapujához. A megrendelt tyúk biztonságban vár a következő fuvarig.');}return true;}
    this.orders=s.travel.livestock!.orders.filter(o=>o.penId===order.penId&&o.dueDay<=s.clock.day);this.route=outside;this.returnRoute=[...outside].reverse();this.inside=inside;this.phase='walk';this.elapsed=0;this.release=0;this.previousOrder=order.id;
    this.basket=this.scene.add.container(0,-15);this.weave=this.scene.add.graphics();this.basket.add(this.weave);mara.root.add(this.basket);this.paintBasket(false);

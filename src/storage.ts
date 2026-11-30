@@ -20,7 +20,7 @@ import {createStory,validStory,type FarmStory} from './story-events';
 import {createClearing,validClearing,type Clearing} from './cleanup';
 import {createGardenSkill,migrateGardenSkill,validGardenSkill,gardeningLevel,rewardFruits,type GardenSkill} from './gardening-skill';
 import {blocked} from './movement';
-import { farmLayout,farmBounds } from './layout';
+import { farmLayout,farmBounds,farmBoundsFor,validFarmExpansions } from './layout';
 export const DB_NAME='erdoszeli-birtok';
 export type Snapshot={version:18|19;travel:Travel;skill:GardenSkill;story:FarmStory;clearing:Clearing;farmName:string|null;farmerName:string|null;orders:Orders;economy:Economy;produce:Garden['produce'];player:{x:number;y:number};clock:Clock;seeds:Garden['seeds'];plots:[string,Plot][]};
 export function snapshot(player:{x:number;y:number},clock:Clock,garden:Garden,economy:Economy=createEconomy(),orders:Orders=createOrders(),farmName:string|null=null,clearing:Clearing=createClearing(),story:FarmStory=createStory(),skill:GardenSkill=createGardenSkill(),farmerName:string|null=null,travel:Travel=createTravel()):Snapshot{
@@ -31,7 +31,8 @@ export function validSnapshot(value:unknown):value is Snapshot{return validSnaps
 function validSnapshotRecord(value:unknown,legacy=false):value is Snapshot{
  if(!value||typeof value!=='object')return false;
  const v=value as Snapshot;
- if(v.version!==(legacy?17:v.travel?.homestead?19:18)||v.travel?.homestead!==undefined&&!validHomestead(v.travel.homestead,v.clock?.day)||!validTravel(v.travel,v.clock?.day,legacy)||!validGardenSkill(v.skill)||!validStory(v.story)||!validClearing(v.clearing)||!v.player||!finite(v.player.x)||!finite(v.player.y)||(v.travel.noah?.upgraded&&inNoahSouth(v.player.x,v.player.y)?southBlocked(v.player.x,v.player.y,v.travel.noah):worldBlocked(v.player.x,v.player.y,v.travel.estate.pondExpansion??[])))return false;
+ if(v.clearing?.expansions!==undefined&&!validFarmExpansions(v.clearing.expansions))return false;const bounds=farmBoundsFor(v.clearing?.expansions);
+ if(v.version!==(legacy?17:v.travel?.homestead?19:18)||v.travel?.homestead!==undefined&&!validHomestead(v.travel.homestead,v.clock?.day,bounds)||!validTravel(v.travel,v.clock?.day,legacy,bounds)||!validGardenSkill(v.skill,bounds)||!validStory(v.story,bounds)||!validClearing(v.clearing)||!v.player||!finite(v.player.x)||!finite(v.player.y)||(v.travel.noah?.upgraded&&inNoahSouth(v.player.x,v.player.y)?southBlocked(v.player.x,v.player.y,v.travel.noah):worldBlocked(v.player.x,v.player.y,v.travel.estate.pondExpansion??[],bounds)))return false;
  if(!validEconomy(v.economy)||v.economy.lastSale&&v.economy.lastSale.day>=v.clock?.day)return false;
  if(!validOrders(v.orders)||crops.some(k=>{const c=k as keyof Garden['seeds'];return !v.seeds||!Number.isSafeInteger(v.seeds[c])||v.seeds[c]+v.orders.pending[c]+v.orders.mailbox[c]>999999;}))return false;
  if(v.farmName!==null&&(typeof v.farmName!=='string'||normalizeFarmName(v.farmName)!==v.farmName))return false;

@@ -1,3 +1,7 @@
+import {expansionSites} from './farm-expansion-sites';
+import {drawInfectedNest} from './forest-art';
+import {drawOldLarch} from './larch-glade';
+import {farmBoundsFor} from './layout';
 import {drawMailbox} from './mailbox-art';
 import {drawNaturalPond} from './pond-art';
 import {drawPathNetwork} from './path-art';
@@ -5,7 +9,7 @@ import {studyColor,drawStudyGrass,drawStudyTree,drawStudyBorders} from './art-st
 import Phaser from 'phaser';
 import {activeDebris,createClearing,type Clearing} from './cleanup';
 import {createGarden,type Garden} from './gardening';
-import {farmLayout as layout,farmBounds} from './layout';
+import {farmLayout as layout} from './layout';
 
 // Original procedural artwork. World anchors stay shared with interaction/collision.
 export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),garden:Garden=createGarden(),birdhouse:{x:number;y:number}|null=null,study=false,starterBeds=true,fenceGap?:{from:number;to:number},shipping=true){
@@ -39,7 +43,7 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
    for(let j=0;j<13;j++){const fx=xx+(random()-.5)*rr*1.35,fy=yy+(random()-.6)*rr;rect(fx,fy,3+random()*3,2,[0x6f8751,0x819559,0x405e3e][j%3]);}
   }
  };
- const {left,top,right,bottom}=farmBounds,width=right-left,height=bottom-top;
+ const {left,top,right,bottom}=farmBoundsFor(clearing.expansions),width=right-left,height=bottom-top;
  if(study)drawStudyGrass(g,left,top,width,height,random);else{
  rect(left,top,width,height,0x759c48);
  for(let i=0;i<480;i++)oval(left+random()*width,top+random()*height,35+random()*70,15+random()*35,i%2?0x5b873c:0x9eb45c,.13);
@@ -54,6 +58,10 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
  for(let i=0;i<50;i++){const x=left+random()*width,y=top+random()*height;if(y<top+35||x<left+30||x>right-30)tree(x,y,.8+random()*.35);}
  for(let x=left+20;x<right;x+=48)tree(x,top+10,.85+random()*.2);
  for(let y=top+50;y<bottom-20;y+=58){tree(left+7,y,.9);tree(right-6,y,.9);}
+ const addedArt:Phaser.GameObjects.Graphics[]=[];
+ for(const direction of clearing.expansions??[]){const site=expansionSites[direction];const nest=scene.add.graphics().setDepth(300+site.nest.y*.01);drawInfectedNest(nest,site.nest);addedArt.push(nest);
+  for(const p of site.trees){const art=scene.add.graphics().setPosition(p.x,p.y).setScale(.62).setDepth(300+p.y*.01);drawOldLarch(art,{x:0,y:0});addedArt.push(art);}
+ }
  const fixtures=scene.add.graphics().setDepth(-.7);g=fixtures;
  // Porch journal: a real open book on a small writing desk, with a ribbon and pen.
  const j=layout.journal;
@@ -123,7 +131,7 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
   const posts:number[]=[];for(let x=from;x<=to;x+=40)posts.push(x);if(posts.at(-1)!==to)posts.push(to);
   for(const x of posts){poly([x-4,597,x-4,563,x-1,558,x+5,562,x+5,597],0x493021);rect(x-3,565,3,29,0x875a35);line(x+4,565,x+4,595,0x30241a,2);rect(x-5,559,11,5,0x65452c);line(x-4,559,x+5,559,0xa57a4a);for(const y of [573,587]){oval(x+1,y,2,2,0x262a23);}}
  };
- const gate=layout.southGate;if(fenceGap){fence(farmBounds.left,fenceGap.from);fence(fenceGap.to,gate.x-6);}else fence(farmBounds.left,gate.x-6);fence(gate.x+gate.w+6,farmBounds.right);
+ const gate=layout.southGate;if(fenceGap){fence(left,fenceGap.from);fence(fenceGap.to,gate.x-6);}else fence(left,gate.x-6);fence(gate.x+gate.w+6,right);
  for(const x of [gate.x-6,gate.x+gate.w+6]){rect(x-6,554,12,44,0x493020);rect(x-4,557,4,38,0x8b603a);rect(x-8,551,16,6,0x67472d);line(x-7,551,x+7,551,0xac8050);for(const y of [570,584])rect(x-6,y,12,3,0x35382d);}
  for(let i=0;i<(study?0:110);i++){const x=45+random()*710,y=275+random()*265;if(Math.abs(x-215)<65||x>480&&y>340||x>325&&x<495&&y<380)continue;random();if(i%4===0){line(x,y-3,x,y-9,0x4e7149);oval(x,y-10,4,3,i%2?0xd9cfac:0xb5a5bd);}}
  if(study)drawStudyBorders(g);
@@ -167,5 +175,5 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
   landscape.clear().draw(terrain,0,0).draw(clutter,-left,-top);clutter.clear();
  };
  redraw(clearing,garden,birdhouse);
- return {redraw,birdhouseArt,destroy(){birdhouseArt.destroy();landscape.destroy();terrain.destroy();clutter.destroy();fixtures.destroy();}};
+ return {redraw,birdhouseArt,destroy(){for(const art of addedArt)art.destroy();birdhouseArt.destroy();landscape.destroy();terrain.destroy();clutter.destroy();fixtures.destroy();}};
 }

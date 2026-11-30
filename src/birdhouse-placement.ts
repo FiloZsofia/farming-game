@@ -1,4 +1,4 @@
-import {farmBounds,farmLayout} from './layout';
+import {farmBoundsFor,farmLayout} from './layout';
 import {junkSites,junkPoint,junkVisualScale,junkScale} from './junk-sites';
 import type {Snapshot} from './storage';
 type Point={x:number;y:number};
@@ -11,7 +11,7 @@ export const farmBuildingArtwork:VisualBox[]=[{x:72,y:-14,w:338,h:249},{x:528,y:
 export const treeArtwork=(p:Point):VisualBox=>({x:p.x-38,y:p.y-84,w:76,h:91});
 export const machineArtwork=(p:Point):VisualBox=>({x:p.x-25,y:p.y-69,w:50,h:78});
 export const chestArtwork=(p:Point):VisualBox=>({x:p.x-20,y:p.y-28,w:40,h:36});
-export function birdhouseVisible(p:Point,s:World){
+export function birdhouseVisible(p:Point,s:World){const farmBounds=farmBoundsFor(s.clearing.expansions);
  // The farm's permanent border crowns and south fence must not cover the sprite.
  if(p.x<farmBounds.left+100||p.x>farmBounds.right-100||p.y<farmBounds.top+110||p.y>550)return false;
  const f=farmLayout;

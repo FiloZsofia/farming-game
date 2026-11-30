@@ -46,8 +46,8 @@ export function drawLarchHollow(g:Phaser.GameObjects.Graphics){
  for(const [dx,dy]of [[-156,59],[139,-24],[99,96]]){const xx=x+dx,yy=y+dy;g.fillStyle(0x66705b).fillPoints([{x:xx-12,y:yy},{x:xx-8,y:yy-9},{x:xx+4,y:yy-10},{x:xx+13,y:yy-1},{x:xx+8,y:yy+4}],true);g.fillStyle(0x84935b).fillEllipse(xx-4,yy+1,23,7);}
  for(const [dx,dy]of [[-148,-11],[-47,107],[115,76],[144,-38]]){const xx=x+dx,yy=y+dy;for(let i=-2;i<=2;i++){g.lineStyle(1,0x47683a).strokePoints([{x:xx,y:yy},{x:xx+i*5,y:yy-15-Math.abs(i)*2},{x:xx+i*10,y:yy-12}]);for(let j=1;j<4;j++){const fx=xx+i*j*2.4,fy=yy-j*4;g.lineStyle(1,0x91a86b).lineBetween(fx-3,fy-2,fx+3,fy+1);}}}
 }
-export function drawOldLarch(g:Phaser.GameObjects.Graphics){
- const {x,y}=resinTree;
+export function drawOldLarch(g:Phaser.GameObjects.Graphics,point=resinTree){
+ const {x,y}=point;
  g.fillStyle(0x304734,.18).fillPoints([{x:x-19,y:y-5},{x:x+24,y:y-12},{x:x+94,y:y+22},{x:x+45,y:y+30},{x:x-26,y:y+13}],true);
  // Only short, broken sections of roots emerge from the soil, then vanish under moss.
  g.fillStyle(0x715139).fillPoints([{x:x-11,y:y-10},{x:x-23,y:y+1},{x:x-31,y:y+4},{x:x-38,y:y+12},{x:x-27,y:y+9},{x:x-17,y:y+8},{x:x-6,y:y+2}],true);

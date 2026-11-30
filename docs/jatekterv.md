@@ -1803,3 +1803,14 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 - Jóváhagyott magár / eladási ár goldban: uborka **15 / 28**, kapor **5 / 12**, metélőhagyma **5 / 14**. Az uborka ehető, 1 szívet tölt vissza. Mindhárom termény a közös eladóláda-, készlet-, rendelési, posta- és mentési útvonalat használja.
 - Felismerhető saját növényrajzok: kapaszkodó indák és látható bordázott uborkák; finom, szeldelt kaporlevél és sárgás ernyővirágzat; csöves, világos metszésű metélőhagymalevelek és lilás virágok. A termény- és vetőmagikonok is a saját faj rajzát használják.
 - Gazszedésnél a kapormag csak a 6. szint feloldása után kerülhet a találati listába. Az újraszedhető uborka és metélőhagyma magja nem található gazszedéssel. Az uborka mostantól játékban használható faj, ezért a korábban megőrzött uborkamagok nem esnek a használhatatlan magok egyszeri visszaváltása alá; a régebben már kifizetett jóváírás nem változik.
+
+
+### Farmbővítés – elfogadott megvalósítás (2026-11-30)
+
+- A Tervrajzok között a Farmbővítés kártyán észak, kelet és nyugat külön-külön vásárolható meg, irányonként egyszer.
+- Egy irány ára **4000 gold**, nincs alapanyagköltség. Ez a jelenlegi legdrágább egyszeri vásárlás.
+- Az új sáv **480 játékegység**, azaz három normál ágyás szélessége. A déli kijárat és a meglévő farm összes tárgya a helyén marad. Több irány megvásárlásával a telek közös külső határa nő, a csatlakozó sarokrészek is használhatók.
+- Minden új részen három vörösfenyő, egy gombafertőzött fészket tartalmazó fatörzs, gazok, fa- és kőrakások vannak. A fészek az Öregfák ligetének meglévő rajzolását használja; megvizsgálható. Ez önmagában nem új történeti küldetés vagy gyógymód.
+- A gaz a közös gyűjtéssel, a fa- és kőrakások a közös rendbetétellel szedhetők fel. A helyük és eltakarításuk mentésben megmarad. A vörösfenyők álló tájelemek, csak a törzsük talajhelye akadály; lombjuk alatt haladhat kerítés.
+- A megvett földön az ágyás, jelölő, ösvény, gyümölcsfa, gép, tároló és állattartás ugyanazokkal az építési szabályokkal működik. A mozgás, kamera, lehelyezési ellenőrzés, mentésellenőrzés és térkép ugyanabból a mentéshez tartozó telekhatárból dolgozik. Másik farm bővítése nem változtathatja meg egy mentés érvényességét.
+- Régi mentés bővítési mező nélkül az eredeti telekkel indul; vásárlás és fizetés egy mentési művelet, sikertelen mentéskor nincs levonás.

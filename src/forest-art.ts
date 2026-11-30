@@ -26,7 +26,47 @@ export function paintForest(g:Phaser.GameObjects.Graphics,random:()=>number,pain
   }
  }
  for(const [x,y]of [[-300,826],[-487,850],[-740,1130],[-1010,950]]){oval(x,y,40,22,0x737d6c);oval(x-5,y-5,27,12,0xa1aa8a);oval(x+7,y+5,23,9,0x50734a);}
- const n=forestNest;
+ drawInfectedNest(g,forestNest);
+ drawBrookMouth(canopy);
+}
+export function drawForestObjects(scene:Phaser.Scene,f:Forest,day:number,weatherSeed=0){
+ const g=scene.add.graphics().setDepth(1);
+ for(const p of forestPlants){if(f.picked[p.id]!==undefined&&day-f.picked[p.id]<3)continue;drawForestHerb(g,p);}
+ for(const p of natureSites){if(p.kind==='wood'||!natureReady(f,p,day,weatherSeed))continue;if(p.kind==='clay'){g.fillStyle(0x8e674b,.65).fillEllipse(p.x,p.y,36,19);g.fillStyle(0xb67e59).fillEllipse(p.x-3,p.y-3,27,13);g.lineStyle(1,0xd09d72).lineBetween(p.x-11,p.y-5,p.x+4,p.y-2).lineBetween(p.x+3,p.y+2,p.x+11,p.y+5);g.lineStyle(1,0x795c43).lineBetween(p.x-5,p.y-5,p.x-2,p.y+4);continue;}
+  g.fillStyle(0x314a34,.28).fillEllipse(p.x+2,p.y+5,34,12);
+  {for(const [dx,dy,w,h,c]of [[-8,2,17,10,0xa7a99b],[7,0,14,11,0x89998e],[0,-5,12,8,0xc4c5b2]]){g.fillStyle(c).fillEllipse(p.x+dx,p.y+dy,w,h);g.lineStyle(.8,0xd9d4b9).lineBetween(p.x+dx-w*.25,p.y+dy-2,p.x+dx+2,p.y+dy-3);}g.lineStyle(1.2,0x67949a,.7).lineBetween(p.x-12,p.y+5,p.x-6,p.y+5).lineBetween(p.x+5,p.y+5,p.x+12,p.y+5);}
+ }
+ if(!f.stick){g.lineStyle(4,0x715238).strokePoints([{x:walkingStick.x-20,y:walkingStick.y+4},{x:walkingStick.x+12,y:walkingStick.y-4},{x:walkingStick.x+22,y:walkingStick.y-13}]);g.lineStyle(1,0xc6aa78).lineBetween(walkingStick.x-18,walkingStick.y+2,walkingStick.x+12,walkingStick.y-6);}
+ return g;
+}
+
+export function drawForestHerb(g:Phaser.GameObjects.Graphics,p:{x:number;y:number;kind:Herb}){
+ g.fillStyle(0x2f4f32,.22).fillEllipse(p.x,p.y+2,27,9);
+  if(p.kind==='thyme'){for(let i=0;i<9;i++){const x=p.x+(i%3-1)*6,y=p.y-Math.floor(i/3)*4;g.lineStyle(1.5,0x527449).lineBetween(x,y+3,x,y-7);g.fillStyle(i%2?0xa789b5:0xc3a4c4).fillCircle(x,y-7,2);}}
+  else if(p.kind==='plantain'){
+   // Basal rosette of long narrow ribbed leaves, with upright brown flower spikes.
+   for(let i=0;i<7;i++){const angle=-Math.PI+i*Math.PI/6,dx=Math.cos(angle)*20,dy=Math.sin(angle)*10;const bx=p.x,by=p.y-2,tx=bx+dx,ty=by+dy;g.fillStyle(i%2?0x75964d:0x527d40).fillPoints([{x:bx,y:by},{x:bx+dx*.35-dy*.23,y:by+dy*.35+dx*.13},{x:tx,y:ty},{x:bx+dx*.45+dy*.2,y:by+dy*.45-dx*.13}],true);g.lineStyle(.7,0xadbd75).lineBetween(bx,by,tx,ty);}
+   for(const [dx,h]of [[-5,25],[2,32],[8,23]]){g.lineStyle(1.3,0x6f8650).lineBetween(p.x+dx,p.y-3,p.x+dx-2,p.y-h);g.fillStyle(0x967a50).fillRoundedRect(p.x+dx-3,p.y-h-7,3,9,1);g.lineStyle(.8,0xd5c69a).lineBetween(p.x+dx-3,p.y-h-5,p.x+dx,p.y-h-5);}
+  }else{
+   // Upright nettle stems and opposite pairs of toothed leaves.
+   for(const [dx,h]of [[-9,30],[0,39],[10,28]]){const x=p.x+dx;g.lineStyle(1.8,0x53753f).lineBetween(x,p.y,x-1,p.y-h);
+    for(let level=0;level<3;level++)for(const side of [-1,1]){const y=p.y-9-level*8,w=9-level*1.3;g.fillStyle(level%2?0x6f9a4d:0x4e7c3d).fillPoints([{x,y},{x:x+side*3,y:y-5},{x:x+side*5,y:y-3},{x:x+side*7,y:y-7},{x:x+side*8,y:y-5},{x:x+side*w,y:y-10},{x:x+side*(w+3),y:y-5},{x:x+side*w,y:y-3},{x:x+side*(w+1),y:y-1},{x:x+side*5,y:y+1}],true);g.lineStyle(.6,0x9fb56b).lineBetween(x,y,x+side*w,y-7);}
+    g.fillStyle(0x8caa60).fillTriangle(x-3,p.y-h+5,x,p.y-h-3,x+3,p.y-h+5);
+   }
+  }
+}
+
+export function drawForestBench(g:Phaser.GameObjects.Graphics){
+ const oval=(x:number,y:number,w:number,h:number,c:number,a=1)=>g.fillStyle(c,a).fillEllipse(x,y,w,h);
+ // A complete wooden resting bench: back slats, supports, seat and four clear legs.
+ oval(-461,977,76,16,0x344a30,.25);g.fillStyle(0x655035).fillRect(-489,933,5,43).fillRect(-437,933,5,43).fillRect(-486,960,5,21).fillRect(-440,960,5,21);
+ g.fillStyle(0xa88a57).fillRoundedRect(-494,928,64,9,2).fillRoundedRect(-494,939,64,8,2);g.lineStyle(1,0xd4b577).lineBetween(-491,930,-433,930).lineBetween(-491,941,-433,941);
+ g.fillStyle(0xb69a65).fillPoints([{x:-493,y:950},{x:-434,y:950},{x:-427,y:961},{x:-499,y:961}],true);g.fillStyle(0x7e6240).fillRect(-499,961,72,5);g.lineStyle(1,0xd0b47b).lineBetween(-492,954,-432,954).lineBetween(-495,958,-430,958);for(const x of [-486,-438])g.fillStyle(0x66543a).fillCircle(x,933,1).fillCircle(x,943,1);
+}
+
+export function drawInfectedNest(g:Phaser.GameObjects.Graphics,n:{x:number;y:number}){
+ const oval=(x:number,y:number,w:number,h:number,c:number,a=1)=>g.fillStyle(c,a).fillEllipse(x,y,w,h);
+
  // Irregular pockets of exhausted undergrowth blend into the living forest floor.
  // Keep the walking path clear: this change stays beside and behind the log.
  for(let i=0;i<16;i++){
@@ -68,39 +108,4 @@ export function paintForest(g:Phaser.GameObjects.Graphics,random:()=>number,pain
   }
  }
  oval(n.x-9,n.y-34,46,9,0x62804a);for(let i=0;i<9;i++)oval(n.x-30+i*5,n.y-36+(i%2)*3,5,3,0x8fa057);
- drawBrookMouth(canopy);
-}
-export function drawForestObjects(scene:Phaser.Scene,f:Forest,day:number,weatherSeed=0){
- const g=scene.add.graphics().setDepth(1);
- for(const p of forestPlants){if(f.picked[p.id]!==undefined&&day-f.picked[p.id]<3)continue;drawForestHerb(g,p);}
- for(const p of natureSites){if(p.kind==='wood'||!natureReady(f,p,day,weatherSeed))continue;if(p.kind==='clay'){g.fillStyle(0x8e674b,.65).fillEllipse(p.x,p.y,36,19);g.fillStyle(0xb67e59).fillEllipse(p.x-3,p.y-3,27,13);g.lineStyle(1,0xd09d72).lineBetween(p.x-11,p.y-5,p.x+4,p.y-2).lineBetween(p.x+3,p.y+2,p.x+11,p.y+5);g.lineStyle(1,0x795c43).lineBetween(p.x-5,p.y-5,p.x-2,p.y+4);continue;}
-  g.fillStyle(0x314a34,.28).fillEllipse(p.x+2,p.y+5,34,12);
-  {for(const [dx,dy,w,h,c]of [[-8,2,17,10,0xa7a99b],[7,0,14,11,0x89998e],[0,-5,12,8,0xc4c5b2]]){g.fillStyle(c).fillEllipse(p.x+dx,p.y+dy,w,h);g.lineStyle(.8,0xd9d4b9).lineBetween(p.x+dx-w*.25,p.y+dy-2,p.x+dx+2,p.y+dy-3);}g.lineStyle(1.2,0x67949a,.7).lineBetween(p.x-12,p.y+5,p.x-6,p.y+5).lineBetween(p.x+5,p.y+5,p.x+12,p.y+5);}
- }
- if(!f.stick){g.lineStyle(4,0x715238).strokePoints([{x:walkingStick.x-20,y:walkingStick.y+4},{x:walkingStick.x+12,y:walkingStick.y-4},{x:walkingStick.x+22,y:walkingStick.y-13}]);g.lineStyle(1,0xc6aa78).lineBetween(walkingStick.x-18,walkingStick.y+2,walkingStick.x+12,walkingStick.y-6);}
- return g;
-}
-
-export function drawForestHerb(g:Phaser.GameObjects.Graphics,p:{x:number;y:number;kind:Herb}){
- g.fillStyle(0x2f4f32,.22).fillEllipse(p.x,p.y+2,27,9);
-  if(p.kind==='thyme'){for(let i=0;i<9;i++){const x=p.x+(i%3-1)*6,y=p.y-Math.floor(i/3)*4;g.lineStyle(1.5,0x527449).lineBetween(x,y+3,x,y-7);g.fillStyle(i%2?0xa789b5:0xc3a4c4).fillCircle(x,y-7,2);}}
-  else if(p.kind==='plantain'){
-   // Basal rosette of long narrow ribbed leaves, with upright brown flower spikes.
-   for(let i=0;i<7;i++){const angle=-Math.PI+i*Math.PI/6,dx=Math.cos(angle)*20,dy=Math.sin(angle)*10;const bx=p.x,by=p.y-2,tx=bx+dx,ty=by+dy;g.fillStyle(i%2?0x75964d:0x527d40).fillPoints([{x:bx,y:by},{x:bx+dx*.35-dy*.23,y:by+dy*.35+dx*.13},{x:tx,y:ty},{x:bx+dx*.45+dy*.2,y:by+dy*.45-dx*.13}],true);g.lineStyle(.7,0xadbd75).lineBetween(bx,by,tx,ty);}
-   for(const [dx,h]of [[-5,25],[2,32],[8,23]]){g.lineStyle(1.3,0x6f8650).lineBetween(p.x+dx,p.y-3,p.x+dx-2,p.y-h);g.fillStyle(0x967a50).fillRoundedRect(p.x+dx-3,p.y-h-7,3,9,1);g.lineStyle(.8,0xd5c69a).lineBetween(p.x+dx-3,p.y-h-5,p.x+dx,p.y-h-5);}
-  }else{
-   // Upright nettle stems and opposite pairs of toothed leaves.
-   for(const [dx,h]of [[-9,30],[0,39],[10,28]]){const x=p.x+dx;g.lineStyle(1.8,0x53753f).lineBetween(x,p.y,x-1,p.y-h);
-    for(let level=0;level<3;level++)for(const side of [-1,1]){const y=p.y-9-level*8,w=9-level*1.3;g.fillStyle(level%2?0x6f9a4d:0x4e7c3d).fillPoints([{x,y},{x:x+side*3,y:y-5},{x:x+side*5,y:y-3},{x:x+side*7,y:y-7},{x:x+side*8,y:y-5},{x:x+side*w,y:y-10},{x:x+side*(w+3),y:y-5},{x:x+side*w,y:y-3},{x:x+side*(w+1),y:y-1},{x:x+side*5,y:y+1}],true);g.lineStyle(.6,0x9fb56b).lineBetween(x,y,x+side*w,y-7);}
-    g.fillStyle(0x8caa60).fillTriangle(x-3,p.y-h+5,x,p.y-h-3,x+3,p.y-h+5);
-   }
-  }
-}
-
-export function drawForestBench(g:Phaser.GameObjects.Graphics){
- const oval=(x:number,y:number,w:number,h:number,c:number,a=1)=>g.fillStyle(c,a).fillEllipse(x,y,w,h);
- // A complete wooden resting bench: back slats, supports, seat and four clear legs.
- oval(-461,977,76,16,0x344a30,.25);g.fillStyle(0x655035).fillRect(-489,933,5,43).fillRect(-437,933,5,43).fillRect(-486,960,5,21).fillRect(-440,960,5,21);
- g.fillStyle(0xa88a57).fillRoundedRect(-494,928,64,9,2).fillRoundedRect(-494,939,64,8,2);g.lineStyle(1,0xd4b577).lineBetween(-491,930,-433,930).lineBetween(-491,941,-433,941);
- g.fillStyle(0xb69a65).fillPoints([{x:-493,y:950},{x:-434,y:950},{x:-427,y:961},{x:-499,y:961}],true);g.fillStyle(0x7e6240).fillRect(-499,961,72,5);g.lineStyle(1,0xd0b47b).lineBetween(-492,954,-432,954).lineBetween(-495,958,-430,958);for(const x of [-486,-438])g.fillStyle(0x66543a).fillCircle(x,933,1).fillCircle(x,943,1);
 }

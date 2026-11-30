@@ -33,3 +33,16 @@ export function porchInteraction(x:number,y:number):'house'|'journal'|''{
  const door=Math.hypot(x-farmLayout.houseDoor.x,y-farmLayout.houseDoor.y),journal=Math.hypot(x-farmLayout.journal.x-9,y-farmLayout.journal.y-7);
  return journal<=40&&journal<door?'journal':door<=40?'house':'';
 }
+
+export type FarmExpansionDirection='north'|'east'|'west';
+export type FarmBounds={left:number;top:number;right:number;bottom:number};
+export const FARM_EXPANSION_SIZE=480;
+export const FARM_EXPANSION_PRICE=4000;
+export const farmExpansionDirections=['north','east','west'] as const;
+export const farmExpansionNames={north:'Észak',east:'Kelet',west:'Nyugat'} as const;
+export function farmBoundsFor(directions:readonly FarmExpansionDirection[]=[]):FarmBounds{return {
+ left:farmBounds.left-(directions.includes('west')?FARM_EXPANSION_SIZE:0),
+ right:farmBounds.right+(directions.includes('east')?FARM_EXPANSION_SIZE:0),
+ top:farmBounds.top-(directions.includes('north')?FARM_EXPANSION_SIZE:0),bottom:farmBounds.bottom,
+};}
+export function validFarmExpansions(v:unknown):v is FarmExpansionDirection[]{return Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(d=>farmExpansionDirections.includes(d));}

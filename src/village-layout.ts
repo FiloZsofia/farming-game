@@ -140,13 +140,13 @@ export function villageBlocked(x:number,y:number){
 }
 export const outsideFarm=(y:number)=>y>=600&&!inWorkshop(y)&&!inHome(y);
 
-export function worldBlocked(x:number,y:number,expansion?:readonly number[]){
+export function worldBlocked(x:number,y:number,expansion?:readonly number[],bounds?:import('./layout').FarmBounds){
  if(inHome(y))return homeBlocked(x,y);
  if(inWorkshop(y))return x<108||x>692||y<WORKSHOP_ORIGIN+198||y>WORKSHOP_ORIGIN+510||(x>282&&x<567&&y>WORKSHOP_ORIGIN+250&&y<WORKSHOP_ORIGIN+357);
  if(y>=1600)return shopBlocked(x,y);
  if(y>=600)return villageBlocked(x,y);
  if(y>=farmLayout.southGate.y&&x>=farmLayout.southGate.x&&x<=farmLayout.southGate.x+farmLayout.southGate.w)return false;
- return blocked(x,y,expansion);
+ return blocked(x,y,expansion,bounds);
 }
 
 export type Shop='nursery'|'fishShop'|'craftShop'|'animalShop';
