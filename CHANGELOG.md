@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Gazdaudvar: a kecskék és juhok közös felszerelései, saját berendezései és rendelései külön lenyitható csoportban. A kiválasztott otthonhoz tartozó felszereléseken lehelyezett, Készletben lévő vagy még szükséges állapotjelzés.
+- Kérésre az Erdőszéli birtokon egyszer megismétlődik Mara Terményátadó-fejlesztési látogatása, a megvett fejlesztések és minden készlet megtartásával.
+
 - Rövidebb, pontosított Szénarács, Nagy itató és Árnyékoló leírások. A nagyállatos berendezések külön, felismerhető tárgyikonokat kaptak a korábbi hasonló rajzok helyett.
 
 - Mara odasétál Samhez a fejlesztési beszélgetés előtt. Az ott megvett fejlesztés után a beszélgetés saját kínálata marad, a Terményátadó részletesebb saját ikont kapott.

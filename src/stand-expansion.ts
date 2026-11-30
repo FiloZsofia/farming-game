@@ -5,7 +5,10 @@ export const STAND_UPGRADE_GOLD=260,STAND_UPGRADE_WOOD=14;
 export type StandDirection='upper'|'left';
 export function standOfferDue(s:SavedStand|undefined,day:number){return !!s&&!s.upgradeSeen&&s.offerDay!==undefined&&s.offerDay<=day;}
 /** Runs once when the existing farm first receives this feature. New farms wait for an actual busy trip. */
-export function introduceStandUpgrade(s:Snapshot){const stand=s.travel.homestead?.stand;if(!stand||stand.introductionChecked)return;stand.introductionChecked=true;if(s.clock.day>1&&stand.metMara&&(s.travel.homestead!.garden.rewardedLevel>=2||s.travel.noah?.complete))stand.offerDay??=s.clock.day+1;}
+export function introduceStandUpgrade(s:Snapshot){const stand=s.travel.homestead?.stand;if(!stand)return;
+ // One requested replay on the owner's farm; retain purchases, stock and resources.
+ if(s.farmName?.normalize('NFC').trim().toLocaleLowerCase('hu')==='erdőszéli birtok'&&stand.maraVisitReplay!==1){stand.maraVisitReplay=1;if(stand.upgradeSeen){stand.upgradeSeen=false;stand.offerDay=s.clock.day;}}
+ if(stand.introductionChecked)return;stand.introductionChecked=true;if(s.clock.day>1&&stand.metMara&&(s.travel.homestead!.garden.rewardedLevel>=2||s.travel.noah?.complete))stand.offerDay??=s.clock.day+1;}
 export function buyStandExpansion(source:Snapshot,direction:StandDirection):Snapshot|null{
  const old=source.travel.homestead?.stand;if(!old||!old.upgradeSeen||!['upper','left'].includes(direction)||old[direction]||old.pendingDay!==null||source.economy.gold<STAND_UPGRADE_GOLD||source.clearing.wood<STAND_UPGRADE_WOOD||standExpansionIssue(source,direction))return null;
  const next=structuredClone(source),s=next.travel.homestead!.stand,slots=marketCrateLayout(old);s[direction]=true;s.crates=marketCrateLayout(s).map(p=>{const i=slots.findIndex(q=>q.x===p.x&&q.y===p.y);return i<0?null:old.crates[i];});next.economy.gold-=STAND_UPGRADE_GOLD;next.clearing.wood-=STAND_UPGRADE_WOOD;return next;

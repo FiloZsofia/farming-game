@@ -1917,3 +1917,9 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - Nagy itató: „Közös itató kecskéknek és juhoknak. Naponta friss vízzel töltsd fel.”
 - Árnyékoló: „Fedett pihenőhely. Karámonként vásárolandó.”
 - A berendezések ne közös helykitöltő ikont kapjanak: a szénarács szénával töltött rács, a nagy itató alacsony vízzel teli vályú, a mászóemelvény rámpás dobogó, a kefe széles sörtés eszköz, a dörgölőző oszlop kötéllel tekert oszlop, a nyíróhely ollóval jelölt munkapad. Az istálló a tyúkóltól eltérő, szélesebb kapus épületet ábrázol. A közös ikonkészlet a boltban, Készletben és gondozásban is ugyanazt mutassa.
+
+### Gazdaudvar kínálatának csoportosítása — 2026-11-30
+
+A Tyúkok, Kecskék és Juhok fülek megmaradnak. Kecskék és juhok alatt három, egymástól függetlenül lenyitható csoport: Közös felszerelések; Kecskék/Juhok berendezései; Kecskék/Juhok rendelése. A közös tárgyak készlete és ára változatlanul azonos, nem kell fajonként megvenni őket. A széna a közös csoportban szerepel. A csoportok nyitottsága vásárláskor és otthonváltáskor megmarad.
+
+A felszereléskártya az előre kiválasztott otthonhoz képest mutatja: Már lehelyezve; N db a Készletben van; Még szükséges. Másik otthonban lehelyezett tárgy nem számít. Új otthon kialakítása külön választható; ilyenkor csak a Készlet számít.

@@ -16,3 +16,15 @@ it('sells all sixteen crates once, retains expanded capacity and loads each from
 it('rejects forged capacity or flags and keeps ordinary nine-slot saves valid',()=>{const s=fresh();expect(validSnapshot(s)).toBe(true);s.travel.homestead!.stand.crates.push(null);expect(validSnapshot(s)).toBe(false);});
 
 it('keeps decorative woodland crowns outside the full expanded stand without deleting the relocated trees',async()=>{const {relocatedMarketTrees}=await import('./village-layout');expect(relocatedMarketTrees.length).toBeGreaterThan(0);const b=marketStandFor({left:true,upper:true});for(const {from,to}of relocatedMarketTrees){expect(to.kind).toBe(from.kind);expect(to.scale??1).toBe(from.scale??1);const s=to.scale??1;expect(to.x+42*s<=b.left-30||to.x-42*s>=b.right+22||to.y+7*s<=b.top-90||to.y-105*s>=b.bottom+4).toBe(true);}});
+
+it('replays Mara once on the requested farm without changing purchases, stock or resources',()=>{
+ const s=buyStandExpansion(buyStandExpansion(fresh(),'left')!,'upper')!;s.farmName='Erdőszéli birtok';const stand=s.travel.homestead!.stand;stand.introductionChecked=true;stand.crates[0]={product:'henEgg',count:12};const before=structuredClone(s);
+ introduceStandUpgrade(s);expect(standOfferDue(stand,s.clock.day)).toBe(true);expect(s).toEqual({...before,travel:{...before.travel,homestead:{...before.travel.homestead!,stand:{...before.travel.homestead!.stand,upgradeSeen:false,offerDay:s.clock.day,maraVisitReplay:1}}}});
+ expect(validSnapshot(s)).toBe(true);const loaded=decodeSnapshot(JSON.parse(JSON.stringify(s)))!;loaded.travel.homestead!.stand.upgradeSeen=true;introduceStandUpgrade(loaded);expect(standOfferDue(loaded.travel.homestead!.stand,loaded.clock.day)).toBe(false);
+ (loaded.travel.homestead!.stand as {maraVisitReplay:number}).maraVisitReplay=2;expect(validSnapshot(loaded)).toBe(false);
+});
+it('does not replay on other farms or prematurely introduce Mara to new farms',()=>{
+ const other=fresh();other.farmName='Másik farm';other.travel.homestead!.stand.introductionChecked=true;const before=structuredClone(other);introduceStandUpgrade(other);expect(other).toEqual(before);
+ const starting=fresh();starting.farmName='Erdőszéli birtok';delete starting.travel.homestead!.stand.upgradeSeen;introduceStandUpgrade(starting);expect(starting.travel.homestead!.stand.maraVisitReplay).toBe(1);expect(standOfferDue(starting.travel.homestead!.stand,starting.clock.day)).toBe(false);
+ starting.travel.homestead!.stand.upgradeSeen=true;introduceStandUpgrade(starting);expect(starting.travel.homestead!.stand.upgradeSeen).toBe(true);
+});

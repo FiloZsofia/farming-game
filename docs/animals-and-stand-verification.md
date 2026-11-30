@@ -51,3 +51,10 @@ A bolt tényleges kártyaszövegei alapján ellenőrizve: Szénarács „Közös
 Az istálló, szénarács, itató, mászóemelvény, kefe, dörgölőző oszlop és nyíróhely külön sziluettet kapott a közös ikonkészletben. A hét ikon összehasonlító böngészős képe: `concepts/gazdaudvar-equipment-icon-comparison.png` (az ellenőrzéshez egy lapon bemutatott valódi ikonok); normál bolt: `concepts/gazdaudvar-distinct-equipment-icons.png`.
 
 A leírás- és ikonjavítás után: 106 tesztfájlban 704 sikeres teszt, sikeres production build. A bolt kategóriáinak Állatok / Felszerelések / Takarmány átszervezése külön, még egyeztetés alatt álló javaslat; ez a változtatás a jelenlegi böngészési szerkezetet nem módosítja.
+
+## Gazdaudvar-csoportok és kért Mara-ismétlés
+
+- Elkülönített böngészőben a három kecskés csoport neve és a lehelyezett/hiányzó/Készletben lévő állapotok ellenőrizve. Másik istállóra váltva a jelzések az új otthont követik, a lenyitott csoportok megmaradnak.
+- Asztali és 390 px széles nézet képe: `gazdaudvar-three-equipment-groups.png`, `gazdaudvar-grouped-goat-equipment.png`, `gazdaudvar-grouped-equipment-mobile.png`.
+- Az Erdőszéli birtok kért egyszeri Mara-ismétlése a normál betöltés során élesedik. Automatikus teszt ellenőrzi a megvett két fejlesztés, rekesztartalom, gold és fa változatlanságát, a mentés JSON-visszatöltését és az újraismétlés kizárását. Más farmon és új játékban nincs korai új látogatás. A valódi böngészős mentés közvetlenül nem lett módosítva.
+- Kötelező végső ellenőrzés: 706 teszt / 106 fájl; production build.
