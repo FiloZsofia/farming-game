@@ -1853,3 +1853,11 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - Az északi, nyugati és keleti rönk egyaránt a régi erdei fertőzött fészek két nyílásából induló csöpögést és talajra érkező cseppgyűrűt használja. A statikus rönkrajz és az animáció közös helyből származik; a farmhatás a rönk saját mélységén látható, és nem függ attól, hogy Sam az erdőben áll-e. Képen kívüli rönknél nem rajzolunk cseppeket.
 - A Tekergő uborkás uborkáinak levelei, virágai és termései ugyanazon hajtáspontokhoz kapcsolódnak. Az uborkák a középső és felső hajtásokról lógnak, teljes hosszukkal a talaj fölött. Felül is vannak levelek, kacsok és sárga virágok; a kapor finomabb leveleket és ernyős virágzatot, a metélőhagyma részletesebb lilás virágfejeket kap. A növekedési, újraszedési és támrendszer-szabályok változatlanok.
 - Séta és futás közben a szereplők takarási sorrendjéhez csak az élő helyadatokat olvassuk, nem készítünk teljes mentésmásolatot. A HUD változatlan szövegét nem cseréljük ki minden képkockán.
+
+
+### Telekhatár és célmegjelenítés — 2026-11-30
+
+- Az eredeti és bővített farm nyugati, északi és keleti határát sűrű, teljes lombkoronájú erdő jelöli; nincs külön levágott lombú határfasor. A lomb és árnyék gyorsítótára kellő ráhagyást kap, a fák nem vesznek el az építhető területből. A külső talaj alapszíne és fűmintája a farméval egyezik; nincs eltérő színű külső téglalap.
+- A Célok listájának minden bejegyzése csak címet és teljesítési jelzést mutat. A játék közbeni aktuális céljelző leírása megmarad: „Bővítsd a farmodat” alatt „A farmbővítést a tervrajzok között találod.”
+
+- Mindhárom irány külön megvehető, irányonként 4000 goldért; az első vásárlás nem zárja le a másik kettőt. A cél már az első bővítés után teljesített. A mentett vásárlási sorrend első területe kapja az egyetlen fertőzött fészket (rajz, csöpögés, takarás, interakció, térkép és ütközés együtt); a további területeken nincs újabb fészek. Régi mentésben is a már megőrzött vásárlási sorrend érvényes.

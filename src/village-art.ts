@@ -99,7 +99,7 @@ export function drawVillage(scene:Phaser.Scene){
  drawForestBench(scene.add.graphics().setDepth(1));
  const farmMask=scene.make.graphics({x:0,y:0});const mask=farmMask.createGeometryMask();let clipped=false;
  const clipFarm=(directions:readonly FarmExpansionDirection[]|undefined)=>{const bounds=farmBoundsFor(directions);if(bounds.left===farmBounds.left){if(clipped){terrain.clearMask();crowns.clearMask();foregroundTrees.clearMask();clipped=false;}return;}
-  farmMask.clear().fillStyle(0xffffff).fillRect(FOREST_LEFT-200,farmBounds.top-200,bounds.left-FOREST_LEFT+200,600-farmBounds.top+200).fillRect(FOREST_LEFT-200,600,4000,WORLD_HEIGHT);
+  farmMask.clear().fillStyle(0xffffff).fillRect(FOREST_LEFT-200,farmBounds.top-200,bounds.left-62-FOREST_LEFT+200,600-farmBounds.top+200).fillRect(FOREST_LEFT-200,600,4000,WORLD_HEIGHT);
   terrain.setMask(mask);crowns.setMask(mask);foregroundTrees.setMask(mask);clipped=true;
  };
  return {graphics:terrain,labels,clipFarm};

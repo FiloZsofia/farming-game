@@ -1,3 +1,4 @@
+import {drawFarmForestBorder} from './farm-forest-border';
 import {expansionSites} from './farm-expansion-sites';
 import {drawInfectedNest} from './forest-art';
 import {drawWoodlandTree} from './woodland-tree';
@@ -43,7 +44,8 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
    for(let j=0;j<13;j++){const fx=xx+(random()-.5)*rr*1.35,fy=yy+(random()-.6)*rr;rect(fx,fy,3+random()*3,2,[0x6f8751,0x819559,0x405e3e][j%3]);}
   }
  };
- const {left,top,right,bottom}=farmBoundsFor(clearing.expansions),width=right-left,height=bottom-top;
+ const bounds=farmBoundsFor(clearing.expansions),{left,top,right,bottom}=bounds,width=right-left,height=bottom-top;
+ const forestBorder=study?null:drawFarmForestBorder(scene,bounds);
  if(study)drawStudyGrass(g,left,top,width,height,random);else{
  rect(left,top,width,height,0x759c48);
  for(let i=0;i<480;i++)oval(left+random()*width,top+random()*height,35+random()*70,15+random()*35,i%2?0x5b873c:0x9eb45c,.13);
@@ -54,10 +56,13 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
  for(const path of layout.paths)for(let i=1;i<path.points.length;i++){
   const a=path.points[i-1],b=path.points[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=0;d<length;d+=3)random();
  }
+ // The normal farm edge is dense woodland with complete crowns, cached separately.
+ if(study){
  // Boundary trees leave the usable centre and paths open.
  for(let i=0;i<50;i++){const x=left+random()*width,y=top+random()*height;if(y<top+35||x<left+30||x>right-30)tree(x,y,.8+random()*.35);}
  for(let x=left+20;x<right;x+=48)tree(x,top+10,.85+random()*.2);
  for(let y=top+50;y<bottom-20;y+=58){tree(left+7,y,.9);tree(right-6,y,.9);}
+ }
  const addedArt:Phaser.GameObjects.Graphics[]=[];
  for(const direction of clearing.expansions??[]){const site=expansionSites[direction];
   const undergrowth=scene.add.graphics().setDepth(.6);addedArt.push(undergrowth);
@@ -65,7 +70,7 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
    for(let i=-2;i<=2;i++){undergrowth.lineStyle(1,0x4f753f).lineBetween(x,y,x+i*3,y-5-Math.abs(i));undergrowth.fillStyle(i%2?0x8da559:0x78984e).fillEllipse(x+i*3,y-5-Math.abs(i),5,2);}
    if(dx>0){undergrowth.lineStyle(.7,0x6c8547).lineBetween(x+9,y,x+10,y-9);undergrowth.fillStyle(0xede1b8).fillCircle(x+10,y-10,2);undergrowth.fillStyle(0xd6bd68).fillCircle(x+10,y-10,.8);}
   }
-  const nest=scene.add.graphics().setDepth(300+site.nest.y*.01);drawInfectedNest(nest,site.nest);addedArt.push(nest);
+  if(direction===clearing.expansions?.[0]){const nest=scene.add.graphics().setDepth(300+site.nest.y*.01);drawInfectedNest(nest,site.nest);addedArt.push(nest);}
   for(const p of site.trees){const art=scene.add.graphics().setDepth(300+p.y*.01);let seed=571+p.kind;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};drawWoodlandTree(art,random,p.x,p.y,p.kind,.95);addedArt.push(art);}
  }
  const fixtures=scene.add.graphics().setDepth(-.7);g=fixtures;
@@ -181,5 +186,5 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
   landscape.clear().draw(terrain,0,0).draw(clutter,-left,-top);clutter.clear();
  };
  redraw(clearing,garden,birdhouse);
- return {redraw,birdhouseArt,destroy(){for(const art of addedArt)art.destroy();birdhouseArt.destroy();landscape.destroy();terrain.destroy();clutter.destroy();fixtures.destroy();}};
+ return {redraw,birdhouseArt,destroy(){forestBorder?.destroy();for(const art of addedArt)art.destroy();birdhouseArt.destroy();landscape.destroy();terrain.destroy();clutter.destroy();fixtures.destroy();}};
 }

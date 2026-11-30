@@ -1,4 +1,4 @@
-import {farmBounds,farmBoundsFor,type FarmBounds,type FarmExpansionDirection} from './layout';
+import {farmBounds,farmBoundsFor,farmExpansionOrderForBounds,type FarmBounds,type FarmExpansionDirection} from './layout';
 // Shared corner groves leave the useful centre of every expansion open.
 // Legacy material IDs remain registered so old saves and collected rewards survive.
 type Site={nest:{x:number;y:number};trees:readonly {x:number;y:number;kind:number}[];clutter:readonly {x:number;y:number}[]};
@@ -7,8 +7,10 @@ export const expansionSites:Record<FarmExpansionDirection,Site>={
  east:{nest:{x:1550,y:495},trees:[{x:1485,y:425,kind:2},{x:1575,y:405,kind:1},{x:1640,y:510,kind:0}],clutter:[{x:1310,y:115},{x:1515,y:-240},{x:1350,y:335},{x:1540,y:490}]},
  west:{nest:{x:-750,y:495},trees:[{x:-685,y:425,kind:2},{x:-775,y:405,kind:1},{x:-840,y:510,kind:0}],clutter:[{x:-525,y:-240},{x:-740,y:195},{x:-675,y:390},{x:-520,y:495}]},
 } as const;
-export function expansionDirectionsForBounds(b:FarmBounds):FarmExpansionDirection[]{return [...(b.top<farmBounds.top?['north' as const]:[]),...(b.right>farmBounds.right?['east' as const]:[]),...(b.left<farmBounds.left?['west' as const]:[])];}
-export function expansionObstacles(directions:readonly FarmExpansionDirection[]=[]){return directions.flatMap(d=>{const s=expansionSites[d];return [{x:s.nest.x-62,y:s.nest.y-38,w:124,h:47},...s.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12}))];});}
+export function expansionDirectionsForBounds(b:FarmBounds):FarmExpansionDirection[]{return [...(farmExpansionOrderForBounds(b)??[...(b.top<farmBounds.top?['north' as const]:[]),...(b.right>farmBounds.right?['east' as const]:[]),...(b.left<farmBounds.left?['west' as const]:[])])];}
+export const expansionNestDirections=(directions:readonly FarmExpansionDirection[]=[]):FarmExpansionDirection[]=>directions.slice(0,1);
+export const expansionNests=(directions:readonly FarmExpansionDirection[]=[])=>(expansionNestDirections(directions)).map(d=>expansionSites[d].nest);
+export function expansionObstacles(directions:readonly FarmExpansionDirection[]=[]){return directions.flatMap(d=>{const s=expansionSites[d];return [...(d===directions[0]?[{x:s.nest.x-62,y:s.nest.y-38,w:124,h:47}]:[]),...s.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12}))];});}
 export function expansionAreaOccupied(directions:readonly FarmExpansionDirection[]|undefined,a:{x:number;y:number;w:number;h:number}){return expansionObstacles(directions).some(b=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y);}
 export const expansionTrees=(directions:readonly FarmExpansionDirection[]=[]):{x:number;y:number}[]=>directions.flatMap(d=>expansionSites[d].trees);
 export const expansionDebrisItems=(Object.keys(expansionSites) as FarmExpansionDirection[]).flatMap(direction=>{

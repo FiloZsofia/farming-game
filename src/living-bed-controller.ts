@@ -201,7 +201,7 @@ export class LivingBedController{
   if(this.mode==='plans'||this.mode==='simon')this.renderPlans(content,this.mode==='simon');
   if(this.mode==='skills')this.appendSkills(content);
 
-  if(this.mode==='goals'){const goals=this.host.goals();if(!goals.length)this.text(content,'Jelenleg nincs történeti cél.');for(const goal of goals){const entry=document.createElement('article');entry.className='quest-card';this.text(entry,`${goal.done?'✓ ':''}${goal.title}`);if(goal.detail)this.text(entry,goal.detail);content.append(entry);}}
+  if(this.mode==='goals'){const goals=this.host.goals();if(!goals.length)this.text(content,'Jelenleg nincs történeti cél.');for(const goal of goals){const entry=document.createElement('article');entry.className='quest-card';this.text(entry,`${goal.done?'✓ ':''}${goal.title}`);content.append(entry);}}
   if(this.mode==='people'){for(const [known,name]of [[this.garden.snapshot.travel.metAnnie,'Annie'],[this.garden.snapshot.travel.metLeo,'Leo'],[this.garden.snapshot.travel.metSimon,'Simon']] as const)if(known){const card=document.createElement('article');card.className='person-card';this.text(card,name);content.append(card);}}
   if(this.mode==='bed'){const footer=document.createElement('footer');footer.className='bed-time';if(this.mixDraft&&!this.state.mix)this.button(footer,'Vissza','change-mix',()=>{this.mixDraft=null;this.render();},false);this.button(footer,'Tovább','close',()=>this.closePanel(),false);this.panel.append(footer);}
   this.renderLearningHelp(content);

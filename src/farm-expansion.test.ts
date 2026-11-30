@@ -72,3 +72,11 @@ it('allows escape on both axes from a saved overlap with the new nest',()=>{
  const n=expansionSites.east.nest,before={x:n.x,y:n.y-14};for(const [dx,dy]of [[2,0],[-2,0],[0,2],[0,-2]])expect(expansionBlocksMove({x:before.x+dx,y:before.y+dy},before,['east'])).toBe(false);
  expect(expansionBlocksMove(before,{x:before.x+2,y:before.y},['east'])).toBe(true);
 });
+
+it('keeps all remaining directions purchasable and only the first nest solid after save reload',()=>{
+ let s=buyFarmExpansion(fresh(),'east')!;s=buyFarmExpansion(s,'west')!;s=buyFarmExpansion(s,'north')!;
+ const loaded=decodeSnapshot(JSON.parse(JSON.stringify(s)))!;expect(loaded.clearing.expansions).toEqual(['east','west','north']);
+ expect(expansionObstacles(loaded.clearing.expansions).filter(b=>b.w===124)).toEqual([{x:1488,y:457,w:124,h:47}]);
+ for(const d of ['west','north'] as const){const p=expansionSites[d].nest;expect(worldBlocked(p.x,p.y,undefined,farmBoundsFor(loaded.clearing.expansions))).toBe(false);}
+ expect(farmExpansionGoal({complete:true} as never,loaded.clearing.expansions)?.done).toBe(true);
+});

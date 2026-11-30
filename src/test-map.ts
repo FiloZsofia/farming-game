@@ -1,3 +1,4 @@
+import {farmForestBorderTrees} from './farm-forest-border-layout';
 import {expansionSites} from './farm-expansion-sites';
 import {animalShopYard} from './animal-shop-site';
 import type {AnimalPen} from './livestock';
@@ -29,7 +30,8 @@ export function createTestMap(player:{x:number;y:number},unlocked:boolean,farmNa
  const f=mapPoint({x:farmBounds.left,y:farmBounds.top});element('rect',{x:f.x,y:f.y,width:(farmBounds.right-farmBounds.left)*.34,height:(farmBounds.bottom-farmBounds.top)*.24,rx:25,fill:'#c2c38a',stroke:'#aaa777','stroke-width':2});
  element('path',{d:'M435 290Q608 273 785 309L808 469Q735 524 570 510L439 459Z',fill:'#c6bd8c',stroke:'#b0a779','stroke-width':2});
  let seed=7531;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- for(const d of expansions){const site=expansionSites[d];for(const p of site.trees){const q=mapPoint(p);tree(q.x,q.y,.85);}const n=mapPoint(site.nest);element('ellipse',{cx:n.x,cy:n.y,rx:10,ry:4,fill:'#837355',stroke:'#5d654a','stroke-width':1});}
+ for(const d of expansions){const site=expansionSites[d];for(const p of site.trees){const q=mapPoint(p);tree(q.x,q.y,.85);}if(d!==expansions[0])continue;const n=mapPoint(site.nest);element('ellipse',{cx:n.x,cy:n.y,rx:10,ry:4,fill:'#837355',stroke:'#5d654a','stroke-width':1});}
+ for(const [i,t]of farmForestBorderTrees(farmBounds).entries())if(t.row===0&&i%3===0){const p=mapPoint(t);tree(p.x,p.y,.55);}
  const mappedRoutes=[...farmLayout.paths,...villagePaths,...marketRoads].map(r=>r.points.map(([x,y])=>mapPoint({x,y})));mappedRoutes.push([mapPoint({x:-440,y:995}),mapPoint({x:-444,y:1231})]);if(unlocked)mappedRoutes.push(southPath.map(mapPoint));
  const onTrail=(x:number,y:number)=>mappedRoutes.some(points=>points.slice(1).some((b,i)=>{const a=points[i],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)<12;}));
  for(let i=0;i<650;i++){const south=i>=270,x=62+random()*(south?238:365),y=south?485+random()*342:328+random()*140;if(south&&!unlocked||south&&x>250-(y-620)*.2||south&&Math.hypot((x-270)/70,(y-650)/43)<1||onTrail(x,y))continue;tree(x,y,.64+random()*.45);}

@@ -40,9 +40,12 @@ export const FARM_EXPANSION_SIZE=480;
 export const FARM_EXPANSION_PRICE=4000;
 export const farmExpansionDirections=['north','east','west'] as const;
 export const farmExpansionNames={north:'Észak',east:'Kelet',west:'Nyugat'} as const;
-export function farmBoundsFor(directions:readonly FarmExpansionDirection[]=[]):FarmBounds{return {
+// Keep purchase order with derived bounds for scenery collisions, without changing saved geometry.
+const expansionOrder=new WeakMap<FarmBounds,readonly FarmExpansionDirection[]>();
+export const farmExpansionOrderForBounds=(bounds:FarmBounds)=>expansionOrder.get(bounds);
+export function farmBoundsFor(directions:readonly FarmExpansionDirection[]=[]):FarmBounds{const bounds:FarmBounds={
  left:farmBounds.left-(directions.includes('west')?FARM_EXPANSION_SIZE:0),
  right:farmBounds.right+(directions.includes('east')?FARM_EXPANSION_SIZE:0),
  top:farmBounds.top-(directions.includes('north')?FARM_EXPANSION_SIZE:0),bottom:farmBounds.bottom,
-};}
+};expansionOrder.set(bounds,[...directions]);return bounds;}
 export function validFarmExpansions(v:unknown):v is FarmExpansionDirection[]{return Array.isArray(v)&&v.length<=3&&new Set(v).size===v.length&&v.every(d=>farmExpansionDirections.includes(d));}

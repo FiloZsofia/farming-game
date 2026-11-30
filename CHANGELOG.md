@@ -2,6 +2,10 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Mindhárom farmbővítés külön megvásárolható 4000 goldért; csak az elsőként megvett terület kap fertőzött fészket. A cél már az első vásárlással teljesül.
+- A nyugati, északi és keleti telekhatárt teljes lombkoronájú, sűrű erdő zárja; megszűnt a levágott külön fasor. Kívül is a farmmal egyező füves talaj folytatódik.
+- A Célok listájában csak a célcímek láthatók; a játék közbeni céljelző külön leírása megmarad.
+
 - A farm alatti út és füves-fás környezet a keleti bővítésen túl is folytatódik, megszűnt a levágott, üres képrész.
 - Mindhárom bővítés fertőzött rönkje megkapta a közös, földre csöpögő animációt.
 - Dúsabb, kidolgozottabb Tekergő uborkás: a termések a hajtásokhoz kapcsolva, a talaj fölött lógnak; részletesebb levelek, sárga virágok, kaporernyők és metélőhagyma-virágfejek.
