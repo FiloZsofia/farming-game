@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Az ágyásjelölő lehelyezése nem maradhat ki hiányos jelölőlista vagy állapotfrissítés miatt. A már beültetett, jelölő nélküli ágyások saját jelölője újra lehelyezhető, a növények és készletek megőrzésével; minden társításra érvényes.
+
 - Farmbővítés a Tervrajzok között: észak, kelet és nyugat külön 4000 goldért, három ágyásszélességnyi sávval. Vörösfenyők, a meglévő fertőzött fészek rajza, gyűjthető gazok és feltakarítható anyagok; a telekhatár, építés, kamera, mentés és térkép együtt bővül.
 
 - Mara betöltés után is folytatja a nappali bokorgondozást, rövid pihenőkkel felváltva dolgozik mindkét bokron. Közelről nézhető, beszélgetéskor megáll. Éjszakára a Faiskolába sétál és eltűnik, éjszakai betöltéskor már bent van.

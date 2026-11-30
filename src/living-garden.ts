@@ -15,6 +15,10 @@ import {bedKinds,bedMixes,emptyBedSeeds,createLivingBed,advanceLivingBed,waterLi
 import {livingBedArea,livingPlantPoint,type LivingBedArea} from './living-bed-layout';
 export type GardenPoint={x:number;y:number};
 export type GardenObservation={id:GardenObservationId;title:string;text:string;day:number;earlierDay:number;bedId:number};
+// A committed bed owns one marker even if an older save lost its packed-marker entry.
+export function pendingBedMarkers(beds:readonly {id:number;marker:GardenPoint|null}[],packed:readonly number[]){
+ const missing=beds.filter(b=>!b.marker).map(b=>b.id);return [...new Set([...packed.filter(id=>missing.includes(id)),...missing])];
+}
 export type TrialBed={id:number;area:LivingBedArea;state:LivingBed;marker:GardenPoint|null;irrigation:GardenPoint|null;completed:number[];watered:boolean};
 export const trialSeedPrices:Record<BedKind,number>={radish:5,lettuce:5,pea:15,thyme:5,wildflower:5,oregano:5,sage:5,tomato:15,pepper:15,cucumber:15,strawberry:20,carrot:10,calendula:5,borage:5,chamomile:5,lemonBalm:5,onion:15,potato:10,basil:5,raspberry:20,mint:5,blackberry:20,marigold:5,dill:5,chives:5};
 export const TRIAL_GARDEN_LEVEL_POINTS=GARDEN_LEVEL_POINTS;
@@ -90,7 +94,7 @@ export class LivingGarden{
   const data=snapshot.travel.homestead?.garden;if(!data)throw Error('Hiányzó kertállapot.');this.snapshot=structuredClone(snapshot);this.saved=normalizeGardenProgress(structuredClone(data));this.seeds=emptyBedSeeds();this.basket=emptyBedSeeds();this.pending=emptyBedSeeds();this.mailbox=emptyBedSeeds();
   for(const k of sharedBedCrops){this.seeds[k]=snapshot.seeds[k];this.basket[k]=snapshot.produce[k];this.pending[k]=snapshot.orders.pending[k];this.mailbox[k]=snapshot.orders.mailbox[k];}
   for(const k of extraBedKinds){this.seeds[k]=data.extraSeeds[k]??0;this.basket[k]=data.extraProduce[k]??0;this.pending[k]=data.pending[k]??0;this.mailbox[k]=data.mailbox[k]??0;}
-  this.beds=structuredClone(data.beds);for(const bed of this.beds)if(bed.state.trellis){bed.state.berrySupports={blackberry:true,...bed.state.berrySupports};delete bed.state.trellis;}this.paths=structuredClone(data.paths);this.packedMarkers=[...data.packedMarkers];this.nextId=data.nextId;this.completedCycles=data.completedCycles;this.observations=structuredClone(data.observations);this.observationMemory=new Map(Object.entries(data.memory).map(([k,v])=>[Number(k),structuredClone(v)]));this.weather=this.beds[0]?.state.weather??'sunny';
+  this.beds=structuredClone(data.beds);for(const bed of this.beds)if(bed.state.trellis){bed.state.berrySupports={blackberry:true,...bed.state.berrySupports};delete bed.state.trellis;}this.paths=structuredClone(data.paths);this.packedMarkers=pendingBedMarkers(this.beds,data.packedMarkers);this.nextId=data.nextId;this.completedCycles=data.completedCycles;this.observations=structuredClone(data.observations);this.observationMemory=new Map(Object.entries(data.memory).map(([k,v])=>[Number(k),structuredClone(v)]));this.weather=this.beds[0]?.state.weather??'sunny';
  }
  exportPersistent(pathCredits=this.saved!.pathCredits):SavedGarden{
   return{...structuredClone(this.saved!),beds:this.beds.map(savedBedCopy),paths:structuredClone(this.paths),pathCredits:{...pathCredits},packedMarkers:[...this.packedMarkers],nextId:this.nextId,completedCycles:this.completedCycles,observations:structuredClone(this.observations),memory:structuredClone(Object.fromEntries(this.observationMemory)),extraSeeds:Object.fromEntries(extraBedKinds.map(k=>[k,this.seeds[k]])),extraProduce:Object.fromEntries(extraBedKinds.map(k=>[k,this.basket[k]])),pending:Object.fromEntries(extraBedKinds.map(k=>[k,this.pending[k]])),mailbox:Object.fromEntries(extraBedKinds.map(k=>[k,this.mailbox[k]]))};

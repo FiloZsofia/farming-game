@@ -1814,3 +1814,11 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 - A gaz a közös gyűjtéssel, a fa- és kőrakások a közös rendbetétellel szedhetők fel. A helyük és eltakarításuk mentésben megmarad. A vörösfenyők álló tájelemek, csak a törzsük talajhelye akadály; lombjuk alatt haladhat kerítés.
 - A megvett földön az ágyás, jelölő, ösvény, gyümölcsfa, gép, tároló és állattartás ugyanazokkal az építési szabályokkal működik. A mozgás, kamera, lehelyezési ellenőrzés, mentésellenőrzés és térkép ugyanabból a mentéshez tartozó telekhatárból dolgozik. Másik farm bővítése nem változtathatja meg egy mentés érvényességét.
 - Régi mentés bővítési mező nélkül az eredeti telekkel indul; vásárlás és fizetés egy mentési művelet, sikertelen mentéskor nincs levonás.
+
+
+### Ágyásjelölő helyreállítása (2026-11-30)
+
+- Minden véglegesített ágyáshoz egy saját jelölő tartozik, társítástól függetlenül. A lerakás szükségességét az ágyás tényleges jelölője alapján ellenőrizzük, nem csak a Készletben nyilvántartott jelölőazonosító alapján.
+- Régi vagy eltérő állapotú mentésben a jelölő nélküli ágyás saját jelölője újra lehelyezhetővé válik. A növényeket, növekedést, takarást, öntözőt, jártasságot és készleteket meg kell őrizni; nem kell az ágyást újra elkészíteni vagy beültetni.
+- A jelölőlerakás visszatöltés és külső állapotfrissítés után is folytatódik, mindig a megfelelő ágyással. A már lerakott jelölőt nem duplázzuk. Több hiányzó jelölő esetén a meglévő sorrend megmarad.
+- A rendes játék ágyásgondozási műveletei jelölő nélkül nem kerülhetik meg a lehelyezési lépést.
