@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A farmkamera betöltéskor és folytatáskor kifejezetten beáll, játék közben pedig a tényleges kamerahatár és követési cél alapján helyreállítja az elakadt követést. Az eredeti telekről a bővítésre séta nem viheti Samet a képen kívülre.
+
 - A bővített farm betöltésekor a kamera is átveszi az új telekhatárt: Sam nem marad a képen kívül a keleti/nyugati/északi új területen. A liget tárgyával mentett átfedésből oldalra is ki lehet lépni.
 - A farmbővítési cél külön címet és leírást kapott: „Bővítsd a farmodat” / „A farmbővítést a tervrajzok között találod.”
 

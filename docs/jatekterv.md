@@ -1838,3 +1838,10 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 A kamera gyorsítótárának a megvett bővítési irányokat is követnie kell, nem csak a „farm / falu / szoba” régiót. Az eredeti telekre beállított kamera a keleti bővítésen mentett Samet különben képen kívül hagyta, miközben a függőleges kameramozgás tovább működött. Betöltés és állapotváltás után változatlan farmrégiónál is új határokat állítunk be. Sam mentett helyét, a farmot és az erőforrásokat a javítás nem módosítja.
 
 Ha egy korábban mentett pont az új liget egyik tárgyára esik, mindkét tengelyen kifelé lehessen sétálni belőle; az akadályba kívülről továbbra sem lehet belépni.
+
+
+### Farmkamera tényleges állapotának helyreállítása (2026-11-30)
+
+Az előző, vásárlási jelzőt figyelő kamerajavítás helyett a Phaser tényleges kamerahatárát, határolásának állapotát és követési célpontját ellenőrizzük. A helyesnek tűnő „farm” régió vagy bővítési jelző önmagában nem bizonyítja, hogy a kamera követi Samet. Betöltéskor és Folytatáskor kifejezetten beállítjuk a kamerát; szabad játék közben a régi határra visszaállt vagy követését elvesztett kamera automatikusan helyreáll. A szándékos reggeli és átmeneti jeleneteket ez nem szakíthatja meg.
+
+Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékban kell végigsétálni az eredeti telekről a megvett rész külső határáig. A képkockánkénti kamerakövetést és Sam láthatóságát is vizsgáljuk, nem csak egy állóképet vagy kézzel meghívott kamerabeállítást.

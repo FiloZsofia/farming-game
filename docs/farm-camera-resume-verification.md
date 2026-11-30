@@ -1,4 +1,6 @@
-# Bővített farm kamerája és célleírás – ellenőrzés (2026-11-30)
+# Bővített farm kamerája és célleírás – kezdeti ellenőrzés (2026-11-30)
+
+A későbbi, tényleges kamerahatárt és követést vizsgáló javítás teljes betöltés utáni sétával végzett ellenőrzése: [folyamatos kamerakövetés](farm-camera-follow-verification.md).
 
 ## Előidézett hiba
 

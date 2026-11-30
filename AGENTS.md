@@ -87,3 +87,5 @@
 - Új tárgy lehelyezése ne zárhassa tartósan ütközésbe Samet; a már mentett átfedésből kifelé lehessen sétálni, az akadályon áthaladás nélkül. Talajszinti ösvénynél a magasított ágyástábla helyett a tartóoszlop talajhelye számítson. Az anyaghiányt és a tényleges helyütközést eltérően jelezd, a szükséges/birtokolt mennyiség feltüntetésével.
 
 - A farm telekhatára mentésenként a `farmBoundsFor(clearing.expansions)` közös függvényből származik. Mozgás, kamera, tárgylehelyezés, állatfuvar, térkép és mentésellenőrzés ne használjon helyette az eredeti telekre beégetett koordinátát. Az alap `farmBounds` változatlan; egyik mentés bővítése sem módosíthat globális telekhatárt.
+
+- Farmkameránál ne csak gyorsítótárazott régiót vagy vásárlási jelzőt ellenőrizz: a tényleges Phaser-kamerahatárt és követési célpontot is vizsgáld. A változást valódi betöltés utáni folyamatos sétával ellenőrizd az eredeti telekről a bővítés külső széléig, a szándékos kamerás jelenetek megtartásával.
