@@ -16,7 +16,7 @@ import {livingBedArea,livingPlantPoint,type LivingBedArea} from './living-bed-la
 export type GardenPoint={x:number;y:number};
 export type GardenObservation={id:GardenObservationId;title:string;text:string;day:number;earlierDay:number;bedId:number};
 export type TrialBed={id:number;area:LivingBedArea;state:LivingBed;marker:GardenPoint|null;irrigation:GardenPoint|null;completed:number[];watered:boolean};
-export const trialSeedPrices:Record<BedKind,number>={radish:5,lettuce:5,pea:15,thyme:5,wildflower:5,oregano:5,sage:5,tomato:15,pepper:15,cucumber:15,strawberry:20,carrot:10,calendula:5,borage:5,chamomile:5,lemonBalm:5,onion:15,potato:10,basil:5,raspberry:20,mint:5,blackberry:20,marigold:5};
+export const trialSeedPrices:Record<BedKind,number>={radish:5,lettuce:5,pea:15,thyme:5,wildflower:5,oregano:5,sage:5,tomato:15,pepper:15,cucumber:15,strawberry:20,carrot:10,calendula:5,borage:5,chamomile:5,lemonBalm:5,onion:15,potato:10,basil:5,raspberry:20,mint:5,blackberry:20,marigold:5,dill:5,chives:5};
 export const TRIAL_GARDEN_LEVEL_POINTS=GARDEN_LEVEL_POINTS;
 export class LivingGarden{
  private persistent=false;private saved:SavedGarden|null=null;

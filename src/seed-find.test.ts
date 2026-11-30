@@ -14,11 +14,11 @@ describe('seeds found while weeding',()=>{
   expect(findSeeds(seeds,orders,roll(0,.999,.999))?.amount).toBe(3);
  });
  it('includes every used annual and excludes unused species and plants retained after harvest',()=>{
-  expect([...findableSeeds].sort()).toEqual(['radish','lettuce','carrot','calendula','borage','chamomile','onion','potato','marigold'].sort());
+  expect([...findableSeeds].sort()).toEqual(['radish','lettuce','carrot','calendula','borage','chamomile','onion','potato','marigold','dill'].sort());
   for(const kind of new Set(Object.values(bedMixes).flatMap(m=>m.members)))expect(findableSeeds.includes(kind)).toBe(!bedKinds[kind].perennial);
   for(let index=0;index<findableSeeds.length;index++){
    const kind=findableSeeds[index],seeds=emptyBedSeeds(),orders={pending:emptyBedSeeds(),mailbox:emptyBedSeeds()};
-   expect(findSeeds(seeds,orders,roll(0,(index+.1)/findableSeeds.length,0),5)).toEqual({crop:kind,amount:1});
+   expect(findSeeds(seeds,orders,roll(0,(index+.1)/findableSeeds.length,0),6)).toEqual({crop:kind,amount:1});
    const bed=createLivingBed();bed.plants=[{kind,growth:9,removed:false,flowering:false,flowerDays:0,seedTaken:false}];expect(harvestLivingPlant(bed,0)!.plants[0].removed).toBe(true);
    expect(Object.values(seeds).every(n=>n===0)).toBe(true);
   }
@@ -33,4 +33,4 @@ describe('seeds found while weeding',()=>{
  });
 });
 
-it('only finds annual species from associations unlocked at the current level',()=>{for(let level=0;level<=5;level++){const allowed=new Set(Object.values(bedMixes).filter(m=>m.level<=level).flatMap(m=>m.members).filter(k=>!bedKinds[k].perennial));const pool=findableSeeds.filter(k=>allowed.has(k));const found=new Set(pool.map((_,i)=>findSeeds(emptyBedSeeds(),{pending:{},mailbox:{}},roll(0,(i+.1)/pool.length,0),level)!.crop));expect(found).toEqual(allowed);}expect(findSeeds({...emptyBedSeeds(),chamomile:0},{pending:{},mailbox:{}},roll(0,.999,0),0)!.crop).not.toBe('chamomile');});
+it('only finds annual species from associations unlocked at the current level',()=>{for(let level=0;level<=6;level++){const allowed=new Set(Object.values(bedMixes).filter(m=>m.level<=level).flatMap(m=>m.members).filter(k=>!bedKinds[k].perennial));const pool=findableSeeds.filter(k=>allowed.has(k));const found=new Set(pool.map((_,i)=>findSeeds(emptyBedSeeds(),{pending:{},mailbox:{}},roll(0,(i+.1)/pool.length,0),level)!.crop));expect(found).toEqual(allowed);}expect(findSeeds({...emptyBedSeeds(),chamomile:0},{pending:{},mailbox:{}},roll(0,.999,0),0)!.crop).not.toBe('chamomile');});
