@@ -6,9 +6,9 @@ import {createClock} from './clock';
 import {createGarden} from './gardening';
 import {enableHomestead} from './homestead-migration';
 import {farmBounds,farmBoundsFor,farmExpansionDirections,FARM_EXPANSION_PRICE,FARM_EXPANSION_SIZE} from './layout';
-import {buyFarmExpansion} from './farm-expansion';
+import {buyFarmExpansion,farmExpansionGoal} from './farm-expansion';
 import {activeDebris,clearDebris} from './cleanup';
-import {expansionSites,expansionObstacles} from './farm-expansion-sites';
+import {expansionSites,expansionObstacles,expansionBlocksMove} from './farm-expansion-sites';
 import {livingBedFits,gardenDecorationFits,bedMarkerFits} from './living-bed-placement';
 import {worldBlocked} from './village-layout';
 import {canPlaceCoop,placeCoop,paddockShapeIssue} from './livestock-geometry';
@@ -30,12 +30,13 @@ for(const [direction,bed] of [['north',{x:600,y:-710,w:160,h:88}],['east',{x:124
   const invalid=structuredClone(s);delete invalid.clearing.expansions;expect(validSnapshot(invalid)).toBe(false);
  });
 }
-it('keeps unbought land absent and provides persistent collectible weeds, wood and stone only on bought land',()=>{
- let s=fresh();const garden=createGarden();expect(activeDebris(s.clearing,garden).some(p=>p.id.startsWith('land-'))).toBe(false);s=buyFarmExpansion(s,'west')!;const items=activeDebris(s.clearing,garden).filter(p=>p.id.startsWith('land-'));expect(items).toHaveLength(16);expect(items.every(p=>p.id.startsWith('land-west-'))).toBe(true);
- for(const kind of ['weed','branch','rock'] as const){const item=items.find(p=>p.kind===kind)!;const before=s.clearing[kind==='branch'?'wood':kind==='rock'?'stone':'weed'];s.clearing=clearDebris(s.clearing,item,'hand',item,10)!;expect(s.clearing[kind==='branch'?'wood':kind==='rock'?'stone':'weed']).toBe(before+(kind==='weed'?1:6));expect(activeDebris(s.clearing,garden).some(p=>p.id===item.id)).toBe(false);}expect(validSnapshot(s)).toBe(true);
+it('keeps unbought weeds absent and retires legacy wood and stone without losing saved rewards',()=>{
+ let s=fresh();const garden=createGarden();expect(activeDebris(s.clearing,garden).some(p=>p.id.startsWith('land-'))).toBe(false);s=buyFarmExpansion(s,'west')!;const items=activeDebris(s.clearing,garden).filter(p=>p.id.startsWith('land-'));expect(items).toHaveLength(12);expect(items.every(p=>p.id.startsWith('land-west-')&&p.kind==='weed')).toBe(true);
+ const item=items[0];s.clearing=clearDebris(s.clearing,item,'hand',item,10)!;expect(s.clearing.weed).toBe(1);expect(activeDebris(s.clearing,garden).some(p=>p.id===item.id)).toBe(false);
+ s.clearing.removed['land-west-material-0']=5;s.clearing.wood=6;s.clearing.stone=12;s.clearing.positions['land-west-material-1']={x:-740,y:195};expect(validSnapshot(s)).toBe(true);expect(decodeSnapshot(JSON.parse(JSON.stringify(s)))).toEqual(s);
 });
-it('blocks actual larch trunks and nest logs without reserving the crowns or the old boundary',()=>{
- for(const direction of farmExpansionDirections){const b=farmBoundsFor([direction]),site=expansionSites[direction];for(const p of site.trees){expect(worldBlocked(p.x,p.y,undefined,b)).toBe(true);expect(worldBlocked(p.x+28,p.y-35,undefined,b)).toBe(false);}expect(expansionObstacles([direction])).toHaveLength(4);expect(worldBlocked(site.nest.x,site.nest.y,undefined,b)).toBe(true);}
+it('blocks actual village-tree trunks and nest logs without reserving the crowns or the old boundary',()=>{
+ for(const direction of farmExpansionDirections){const b=farmBoundsFor([direction]),site=expansionSites[direction];for(const p of site.trees){expect(worldBlocked(p.x,p.y,undefined,b)).toBe(true);expect(worldBlocked(p.x+(p.x>b.right-50?-28:28),p.y+20,undefined,b)).toBe(false);}expect(expansionObstacles([direction])).toHaveLength(4);expect(worldBlocked(site.nest.x,site.nest.y,undefined,b)).toBe(true);}
  expect(worldBlocked(1200,0,undefined,farmBoundsFor(['east']))).toBe(false);expect(worldBlocked(-400,0,undefined,farmBoundsFor(['west']))).toBe(false);expect(worldBlocked(400,-360,undefined,farmBoundsFor(['north']))).toBe(false);
 });
 it('validates each farm using its own purchases and rejects invalid or duplicate directions',()=>{
@@ -45,9 +46,24 @@ it('persists expansion purchases atomically through the normal save store',async
  const store=new SaveStore(new IDBFactory());await store.load();const s=buyFarmExpansion(fresh(),'east')!;s.player={x:1300,y:190};await store.save(s);expect((await store.load()).data).toEqual(s);store.close();
 });
 
-it('allows a larch inside the run while rejecting only fence lines crossing its trunk',()=>{
+it('allows a village tree inside the run while rejecting a fence line through its trunk',()=>{
  const s=buyFarmExpansion(fresh(),'west')!;s.travel.livestock=createLivestock(10);s.travel.livestock.packed.coop=1;
- const placed=placeCoop(s,{x:-500,y:240})!,pen=placed.travel.livestock!.pens[0];
- const boundary=[{x:-620,y:150},{x:-430,y:150},{x:-430,y:430},{x:-620,y:430}];expect(paddockShapeIssue(placed,pen,boundary)).toBeNull();
- const crossing=[{x:-546,y:150},{x:-410,y:150},{x:-410,y:430},{x:-546,y:430}];expect(paddockShapeIssue(placed,pen,crossing)).toContain('törzsén');
+ const placed=placeCoop(s,{x:-680,y:320})!,pen=placed.travel.livestock!.pens[0];
+ const boundary=[{x:-760,y:240},{x:-600,y:240},{x:-600,y:455},{x:-760,y:455}];expect(paddockShapeIssue(placed,pen,boundary)).toBeNull();
+ const crossing=boundary.map(p=>({...p,y:p.y===455?425:p.y}));expect(paddockShapeIssue(placed,pen,crossing)).toContain('törzsén');
+});
+
+it('keeps relocated scenery out of save validity and lets a saved player step out of an overlap',()=>{
+ const s=buyFarmExpansion(fresh(),'east')!,p=expansionSites.east.nest;s.player={...p};expect(validSnapshot(s)).toBe(true);expect(decodeSnapshot(JSON.parse(JSON.stringify(s)))).toEqual(s);s.story.giftReceived=true;s.story.birdhouse={...p};expect(validSnapshot(s)).toBe(true);expect(expansionBlocksMove({x:p.x,y:p.y+2},p,['east'])).toBe(false);
+ expect(expansionBlocksMove(p,{x:p.x,y:p.y+30},['east'])).toBe(true);
+});
+it('puts the three village tree kinds and nest in the requested corners, leaving former central sites free',()=>{
+ for(const d of farmExpansionDirections){const b=farmBoundsFor([d]),site=expansionSites[d];expect(site.trees.map(t=>t.kind).sort()).toEqual([0,1,2]);expect(site.trees.every(t=>Math.hypot(t.x-site.nest.x,t.y-site.nest.y)<150)).toBe(true);
+ if(d==='east'){expect(site.nest.x).toBeGreaterThan(b.right-180);expect(site.nest.y).toBeGreaterThan(b.bottom-150);}else if(d==='west'){expect(site.nest.x).toBeLessThan(b.left+180);expect(site.nest.y).toBeGreaterThan(b.bottom-150);}else{expect(site.nest.x).toBeLessThan(b.left+180);expect(site.nest.y).toBeLessThan(b.top+180);}}
+ for(const [d,p] of [['north',{x:88,y:-620}],['east',{x:1460,y:72}],['west',{x:-650,y:80}]] as const)expect(worldBlocked(p.x,p.y,undefined,farmBoundsFor([d]))).toBe(false);
+});
+
+it('introduces the expansion goal only after the last existing story goal and credits earlier purchases',async()=>{
+ const {createNoahChapter}=await import('./noah-story');const story=createNoahChapter(1);expect(farmExpansionGoal(undefined)).toBeNull();expect(farmExpansionGoal(story,['east'])).toBeNull();story.mixtureMade=true;expect(farmExpansionGoal(story)).toBeNull();story.complete=true;
+ expect(farmExpansionGoal(story)).toEqual({id:'farm-expansion',title:'Bővítsd a farmodat',detail:'',done:false});for(const d of farmExpansionDirections)expect(farmExpansionGoal(story,[d])?.done).toBe(true);
 });

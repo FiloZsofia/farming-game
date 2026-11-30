@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A farmbővítések közepe szabaddá vált: nincs elszórt vörösfenyő, fa- vagy kőrakás. A fertőzött rönk a kért sarokba került, a falu három fafajtájából kialakított kis ligettel. A Tervrajzok leírása nem árulja el a tartalmat.
+- A jelenlegi kísérleti történet végén új cél jelenik meg: „Bővítsd a farmodat”. A korábban megvett terület is teljesíti.
+
 - Az ágyásjelölő lehelyezése nem maradhat ki hiányos jelölőlista vagy állapotfrissítés miatt. A már beültetett, jelölő nélküli ágyások saját jelölője újra lehelyezhető, a növények és készletek megőrzésével; minden társításra érvényes.
 
 - Farmbővítés a Tervrajzok között: észak, kelet és nyugat külön 4000 goldért, három ágyásszélességnyi sávval. Vörösfenyők, a meglévő fertőzött fészek rajza, gyűjthető gazok és feltakarítható anyagok; a telekhatár, építés, kamera, mentés és térkép együtt bővül.

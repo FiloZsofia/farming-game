@@ -1,4 +1,4 @@
-import {expansionDebrisItems} from './farm-expansion-sites';
+import {expansionDebrisItems,retiredExpansionMaterial} from './farm-expansion-sites';
 import {validJunk,type JunkStorage} from './junk-sites';
 import {blocked} from './movement';
 import {farmLayout,farmBounds,farmBoundsFor,validFarmExpansions,type FarmExpansionDirection} from './layout';
@@ -32,20 +32,20 @@ export type Debris={id:typeof debris[number]['id'];kind:'rock'|'branch'|'weed';x
 export const neededTool={rock:'hand',branch:'hand',weed:'hand'} as const;
 export const debrisNames={rock:'Régi kőrakás',branch:'Elhagyott faanyag',weed:'Gaz'};
 export function hasPlantAt(item:Debris,garden:Garden){return [...garden.plots.keys()].some(key=>{const [x,y]=key.split(',').map(Number);return Math.abs(x+TILE/2-item.x)<(item.kind==='rock'?24:20)&&Math.abs(y+TILE/2-item.y)<20;});}
-export const activeDebris=(state:Clearing,garden:Garden)=>debris.map(item=>({...item,...state.positions[item.id]})).filter(item=>(item.kind==='weed'||item.id.startsWith('land-'))&&(!item.id.startsWith('land-')||state.expansions?.some(d=>item.id.startsWith(`land-${d}-`)))&&state.removed[item.id]===undefined&&!hasPlantAt(item,garden));
+export const activeDebris=(state:Clearing,garden:Garden)=>debris.map(item=>({...item,...state.positions[item.id]})).filter(item=>!retiredExpansionMaterial(item.id)&&(item.kind==='weed'||item.id.startsWith('land-'))&&(!item.id.startsWith('land-')||state.expansions?.some(d=>item.id.startsWith(`land-${d}-`)))&&state.removed[item.id]===undefined&&!hasPlantAt(item,garden));
 // Weeds are collectible scenery, never a construction obstacle.
 export const placementDebris=(state:Clearing,garden:Garden)=>activeDebris(state,garden).filter(item=>item.kind!=='weed');
 export const placementDebrisAt=(state:Clearing,garden:Garden,x:number,y:number)=>placementDebris(state,garden).find(item=>Math.hypot(item.x-x,item.y-y)<18);
 export function debrisAt(state:Clearing,garden:Garden,x:number,y:number){return activeDebris(state,garden).filter(item=>Math.hypot(item.x-x,item.y-y)<18).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];}
 export function clearDebris(state:Clearing,item:Debris,tool:string,player:{x:number;y:number},day:number):Clearing|null{
- if(item.kind!=='weed'&&!item.id.startsWith('land-')||item.id.startsWith('land-')&&!state.expansions?.some(d=>item.id.startsWith(`land-${d}-`)))return null;
+ if(retiredExpansionMaterial(item.id)||item.kind!=='weed'&&!item.id.startsWith('land-')||item.id.startsWith('land-')&&!state.expansions?.some(d=>item.id.startsWith(`land-${d}-`)))return null;
  if(state.removed[item.id]!==undefined||tool!==neededTool[item.kind]||Math.hypot(player.x-item.x,player.y-item.y)>44)return null;
  const next=structuredClone(state);next.removed[item.id]=day;if(item.kind==='weed')next.weed++;else if(item.kind==='branch')next.wood+=6;else next.stone+=6;return next;
 }
 export function validClearing(value:unknown):value is Clearing{
  if(!value||typeof value!=='object')return false;const s=value as Clearing;if(s.expansions!==undefined&&!validFarmExpansions(s.expansions)||!validJunk(s))return false;const farmBounds=farmBoundsFor(s.expansions);
  if(s.progress!==undefined&&(!s.progress||typeof s.progress!=='object'||Array.isArray(s.progress)||!Object.entries(s.progress).every(([id,n])=>debris.some(d=>d.id===id&&d.kind!=='weed')&&Number.isSafeInteger(n)&&n>=1&&n<=2&&s.removed?.[id]===undefined)))return false;
- if(!s.positions||typeof s.positions!=='object'||Array.isArray(s.positions)||!Object.entries(s.positions).every(([id,p])=>debris.some(item=>item.id===id)&&p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=farmBounds.left+40&&p.x<=farmBounds.right-40&&p.y>=farmBounds.top+48&&p.y<=560&&!blocked(p.x,p.y,undefined,farmBounds)))return false;
+ if(!s.positions||typeof s.positions!=='object'||Array.isArray(s.positions)||!Object.entries(s.positions).every(([id,p])=>debris.some(item=>item.id===id)&&p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=farmBounds.left+40&&p.x<=farmBounds.right-40&&p.y>=farmBounds.top+48&&p.y<=560&&!blocked(p.x,p.y,undefined,farmBounds,false)))return false;
  return Number.isSafeInteger(s.weed)&&s.weed>=0&&s.weed<=999999&&Number.isSafeInteger(s.wood)&&s.wood>=0&&s.wood<=999999&&Number.isSafeInteger(s.stone)&&s.stone>=0&&s.stone<=999999&&!!s.removed&&typeof s.removed==='object'&&!Array.isArray(s.removed)&&Object.entries(s.removed).every(([id,day])=>debris.some(d=>d.id===id)&&Number.isSafeInteger(day)&&day>=1);
 }
 // Three-day renewal chooses a new, persisted place; occupied areas remain protected.

@@ -7,12 +7,12 @@ export const obstacles: Box[] = [
   farmLayout.houseBounds, farmLayout.shedBounds,
 
 ];
-export function blocked(x:number,y:number,expansion?:readonly number[],bounds:import('./layout').FarmBounds=farmBounds):boolean {
+export function blocked(x:number,y:number,expansion?:readonly number[],bounds:import('./layout').FarmBounds=farmBounds,includeExpansionScenery=true):boolean {
   const {pond,dock}=farmLayout;
   const onDock=x>=dock.x+7&&x<=dock.x+dock.w-7&&y>=dock.y&&y<=dock.y+dock.h-4;
   const nx=(x-pond.x)/(pond.rx+7),ny=(y-pond.y)/(pond.ry+4);
   const inWater=Math.hypot(nx,ny)<pondRadius(Math.atan2(ny,nx),expansion);
-  return (inWater&&!onDock)||x<bounds.left+24||x>bounds.right-24||y<bounds.top+32||y>588||[...obstacles,...expansionObstacles(expansionDirectionsForBounds(bounds))].some(b=>x+7>b.x&&x-7<b.x+b.w&&y+3>b.y&&y-4<b.y+b.h);
+  return (inWater&&!onDock)||x<bounds.left+24||x>bounds.right-24||y<bounds.top+32||y>588||[...obstacles,...(includeExpansionScenery?expansionObstacles(expansionDirectionsForBounds(bounds)):[])].some(b=>x+7>b.x&&x-7<b.x+b.w&&y+3>b.y&&y-4<b.y+b.h);
 }
 export function move(x:number,y:number,dx:number,dy:number,seconds:number,speedMultiplier=1,extraBlocked:(x:number,y:number)=>boolean=()=>false,terrainBlocked=blocked){
   const length=Math.hypot(dx,dy); if(!length)return {x,y};

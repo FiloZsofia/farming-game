@@ -1,6 +1,6 @@
 import {expansionSites} from './farm-expansion-sites';
 import {drawInfectedNest} from './forest-art';
-import {drawOldLarch} from './larch-glade';
+import {drawWoodlandTree} from './woodland-tree';
 import {farmBoundsFor} from './layout';
 import {drawMailbox} from './mailbox-art';
 import {drawNaturalPond} from './pond-art';
@@ -59,8 +59,14 @@ export function drawFarm(scene:Phaser.Scene,clearing:Clearing=createClearing(),g
  for(let x=left+20;x<right;x+=48)tree(x,top+10,.85+random()*.2);
  for(let y=top+50;y<bottom-20;y+=58){tree(left+7,y,.9);tree(right-6,y,.9);}
  const addedArt:Phaser.GameObjects.Graphics[]=[];
- for(const direction of clearing.expansions??[]){const site=expansionSites[direction];const nest=scene.add.graphics().setDepth(300+site.nest.y*.01);drawInfectedNest(nest,site.nest);addedArt.push(nest);
-  for(const p of site.trees){const art=scene.add.graphics().setPosition(p.x,p.y).setScale(.62).setDepth(300+p.y*.01);drawOldLarch(art,{x:0,y:0});addedArt.push(art);}
+ for(const direction of clearing.expansions??[]){const site=expansionSites[direction];
+  const undergrowth=scene.add.graphics().setDepth(.6);addedArt.push(undergrowth);
+  for(const [dx,dy] of [[-73,25],[72,23],[-48,34],[44,37]]){const x=site.nest.x+dx,y=site.nest.y+dy;undergrowth.fillStyle(0x51733e,.22).fillEllipse(x,y+2,24,8);
+   for(let i=-2;i<=2;i++){undergrowth.lineStyle(1,0x4f753f).lineBetween(x,y,x+i*3,y-5-Math.abs(i));undergrowth.fillStyle(i%2?0x8da559:0x78984e).fillEllipse(x+i*3,y-5-Math.abs(i),5,2);}
+   if(dx>0){undergrowth.lineStyle(.7,0x6c8547).lineBetween(x+9,y,x+10,y-9);undergrowth.fillStyle(0xede1b8).fillCircle(x+10,y-10,2);undergrowth.fillStyle(0xd6bd68).fillCircle(x+10,y-10,.8);}
+  }
+  const nest=scene.add.graphics().setDepth(300+site.nest.y*.01);drawInfectedNest(nest,site.nest);addedArt.push(nest);
+  for(const p of site.trees){const art=scene.add.graphics().setDepth(300+p.y*.01);let seed=571+p.kind;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};drawWoodlandTree(art,random,p.x,p.y,p.kind,.95);addedArt.push(art);}
  }
  const fixtures=scene.add.graphics().setDepth(-.7);g=fixtures;
  // Porch journal: a real open book on a small writing desk, with a ribbon and pen.

@@ -1810,8 +1810,8 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 - A Tervrajzok között a Farmbővítés kártyán észak, kelet és nyugat külön-külön vásárolható meg, irányonként egyszer.
 - Egy irány ára **4000 gold**, nincs alapanyagköltség. Ez a jelenlegi legdrágább egyszeri vásárlás.
 - Az új sáv **480 játékegység**, azaz három normál ágyás szélessége. A déli kijárat és a meglévő farm összes tárgya a helyén marad. Több irány megvásárlásával a telek közös külső határa nő, a csatlakozó sarokrészek is használhatók.
-- Minden új részen három vörösfenyő, egy gombafertőzött fészket tartalmazó fatörzs, gazok, fa- és kőrakások vannak. A fészek az Öregfák ligetének meglévő rajzolását használja; megvizsgálható. Ez önmagában nem új történeti küldetés vagy gyógymód.
-- A gaz a közös gyűjtéssel, a fa- és kőrakások a közös rendbetétellel szedhetők fel. A helyük és eltakarításuk mentésben megmarad. A vörösfenyők álló tájelemek, csak a törzsük talajhelye akadály; lombjuk alatt haladhat kerítés.
+- A bővítés közepét szabadon hagyjuk. A fertőzött rönk egy kis ligetben, a keleti rész jobb alsó, a nyugati rész bal alsó, az északi rész bal felső sarkában áll. Körülötte a faluban használt három fafajta közös rajza jelenik meg, apró aljnövényzettel. A rönk az Öregfák ligetének meglévő fertőzöttfészek-rajzát használja; megvizsgálható. A későbbi történeti szerepe még nincs megvalósítva.
+- Nincsenek elszórt vörösfenyők, fa- és kőrakások a bővítéseken. A gaz a közös gyűjtéssel szedhető. A régi anyagkupacok azonosítói megmaradnak a mentésellenőrzéshez, de nem jelennek meg; az értük korábban kapott nyersanyag megmarad. A kis liget fáinak csak a törzse akadály, a lomb alatt haladhat kerítés.
 - A megvett földön az ágyás, jelölő, ösvény, gyümölcsfa, gép, tároló és állattartás ugyanazokkal az építési szabályokkal működik. A mozgás, kamera, lehelyezési ellenőrzés, mentésellenőrzés és térkép ugyanabból a mentéshez tartozó telekhatárból dolgozik. Másik farm bővítése nem változtathatja meg egy mentés érvényességét.
 - Régi mentés bővítési mező nélkül az eredeti telekkel indul; vásárlás és fizetés egy mentési művelet, sikertelen mentéskor nincs levonás.
 
@@ -1822,3 +1822,12 @@ Az első belépéskor a mentés jelenlegi társításaiban egyáltalán nem hasz
 - Régi vagy eltérő állapotú mentésben a jelölő nélküli ágyás saját jelölője újra lehelyezhetővé válik. A növényeket, növekedést, takarást, öntözőt, jártasságot és készleteket meg kell őrizni; nem kell az ágyást újra elkészíteni vagy beültetni.
 - A jelölőlerakás visszatöltés és külső állapotfrissítés után is folytatódik, mindig a megfelelő ágyással. A már lerakott jelölőt nem duplázzuk. Több hiányzó jelölő esetén a meglévő sorrend megmarad.
 - A rendes játék ágyásgondozási műveletei jelölő nélkül nem kerülhetik meg a lehelyezési lépést.
+
+
+### Farmbővítés – sarokliget és új cél (2026-11-30, későbbi pontosítás)
+
+- A Tervrajzok Farmbővítés kártyájának teljes leírása: „Irányonként három ágyásszélességnyi új terület.” A kártya nem árulhatja el a ligetet vagy a fertőzött fészket.
+- Új cél: **Bővítsd a farmodat**. Csak a jelenlegi utolsó cél, a kísérlet eredményének mikroszkópos megvizsgálása (`noah.complete`) után válik láthatóvá, a Célok között és az aktív céljelzőn.
+- Egy tetszőleges irány megvásárlása teljesíti. A korábban megvett bővítés is számít; nem kérünk új vásárlást. A vásárlás korábbi elérhetőségét nem szűkítjük történeti feltétellel.
+- A cél nem árulja el a fészket és nem ad helyre vagy megoldásra utaló részleteket; az új fészek további történetét a felhasználó később dolgozza ki.
+- Az átrendezés nem érvénytelenítheti a korábbi mentést pusztán azért, mert Sam vagy egy mentett tárgy egy új dekoráció helyén van. A betöltött átfedésből Sam kifelé el tud sétálni.

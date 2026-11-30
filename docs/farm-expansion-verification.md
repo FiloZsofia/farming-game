@@ -1,4 +1,6 @@
-# Farmbővítés – ellenőrzés (2026-11-30)
+# Farmbővítés – kezdeti ellenőrzés (2026-11-30)
+
+Az itt bemutatott kezdeti vörösfenyős/anyagkupacos elrendezést a későbbi sarokliget-változat felülírta. Aktuális ellenőrzés: [sarokliget és történeti cél](farm-corner-grove-verification.md).
 
 Elfogadott értékek: irányonként 4000 gold, alapanyag nélkül; észak, kelet és nyugat egyszer vásárolható meg; sávonként 480 egység, három ágyásszélesség.
 
