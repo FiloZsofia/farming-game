@@ -43,3 +43,11 @@ A beszélgetésben vásárolt felső sor után 12 rekesz és pontos költséglev
 Képek: `concepts/mara-walking-to-stand-offer.png`, `mara-upgrade-offer-refined-icon.png`, `mara-upgrade-conversation-after-purchase.png`, `mara-poultry-feed-and-hay-shop.png`.
 
 Az utánkövető javítások ellenőrzése: 106 tesztfájlban 704 sikeres teszt, sikeres production build. Böngészőben a felajánlás 56,6 egységre érkezés után nyílt meg; vásárlás után 12 rekesz mellett kizárólag két fejlesztési kártya maradt. A széna leírását és Ruby istállókártyájának rövidített szövegét a tényleges DOM-ban is ellenőriztük. Kép: `concepts/ruby-shared-barn-short-description.png`.
+
+## Egyedi nagyállatos felszerelésikonok és rövid leírások
+
+A bolt tényleges kártyaszövegei alapján ellenőrizve: Szénarács „Közös etető a kecskéknek és juhoknak. Kevésbé fogy, ha legelni is tudnak az állatok.”; Nagy itató „Közös itató kecskéknek és juhoknak. Naponta friss vízzel töltsd fel.”; Árnyékoló „Fedett pihenőhely. Karámonként vásárolandó.”
+
+Az istálló, szénarács, itató, mászóemelvény, kefe, dörgölőző oszlop és nyíróhely külön sziluettet kapott a közös ikonkészletben. A hét ikon összehasonlító böngészős képe: `concepts/gazdaudvar-equipment-icon-comparison.png` (az ellenőrzéshez egy lapon bemutatott valódi ikonok); normál bolt: `concepts/gazdaudvar-distinct-equipment-icons.png`.
+
+A leírás- és ikonjavítás után: 106 tesztfájlban 704 sikeres teszt, sikeres production build. A bolt kategóriáinak Állatok / Felszerelések / Takarmány átszervezése külön, még egyeztetés alatt álló javaslat; ez a változtatás a jelenlegi böngészési szerkezetet nem módosítja.

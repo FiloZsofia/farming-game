@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Rövidebb, pontosított Szénarács, Nagy itató és Árnyékoló leírások. A nagyállatos berendezések külön, felismerhető tárgyikonokat kaptak a korábbi hasonló rajzok helyett.
+
 - Mara odasétál Samhez a fejlesztési beszélgetés előtt. Az ott megvett fejlesztés után a beszélgetés saját kínálata marad, a Terményátadó részletesebb saját ikont kapott.
 - Egyértelmű Baromfi takarmány és nagyállatos szénaleírás; Ruby pihenőhelyről szóló napi mondatának javítása.
 

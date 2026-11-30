@@ -1909,3 +1909,11 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - Ruby javított napi mondata: „Az etető körül mindig nagy az egyetértés. A legkényelmesebb pihenőhelyet viszont minden tyúk magának szeretné.”
 
 - Ruby boltjában az istálló kártyájának teljes leírása: „Közös, négy férőhelyes istálló kecskéknek és juhoknak.” A többi mondat kikerül erről a kártyáról.
+
+
+### Gazdaudvar felszerelésleírások és ikonok — 2026-11-30
+
+- Szénarács: „Közös etető a kecskéknek és juhoknak. Kevésbé fogy, ha legelni is tudnak az állatok.”
+- Nagy itató: „Közös itató kecskéknek és juhoknak. Naponta friss vízzel töltsd fel.”
+- Árnyékoló: „Fedett pihenőhely. Karámonként vásárolandó.”
+- A berendezések ne közös helykitöltő ikont kapjanak: a szénarács szénával töltött rács, a nagy itató alacsony vízzel teli vályú, a mászóemelvény rámpás dobogó, a kefe széles sörtés eszköz, a dörgölőző oszlop kötéllel tekert oszlop, a nyíróhely ollóval jelölt munkapad. Az istálló a tyúkóltól eltérő, szélesebb kapus épületet ábrázol. A közös ikonkészlet a boltban, Készletben és gondozásban is ugyanazt mutassa.
