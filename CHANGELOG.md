@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Mara odasétál Samhez a fejlesztési beszélgetés előtt. Az ott megvett fejlesztés után a beszélgetés saját kínálata marad, a Terményátadó részletesebb saját ikont kapott.
+- Egyértelmű Baromfi takarmány és nagyállatos szénaleírás; Ruby pihenőhelyről szóló napi mondatának javítása.
+
 - Bővíthető Terményátadó: felső sor és bal oszlop külön-külön 260 goldért és 14 fáért, összesen 16 rekesszel. Mara reggeli ajánlata után a fejlesztések a vásárlóablakában is elérhetők; a meglévő áruk fizikai helye és mennyisége megmarad.
 
 - Kecskék és juhok a Gazdaudvar fajválasztójában: közös, négy férőhelyes istálló és karám, megosztható felszerelések, külön fajhoz tartozó berendezések és színváltozatok.

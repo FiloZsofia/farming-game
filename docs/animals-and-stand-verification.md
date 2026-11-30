@@ -33,3 +33,13 @@ A közös rajzméret 1,25-szörös. A törzs, lomb, árnyék, virág, termés é
 Kép: `concepts/orchard-mature-trees-world-scale.png`.
 
 Teljes ellenőrzés: `npm test -- --maxWorkers=2` — 105 fájl, 702 sikeres teszt; `npm run build` — sikeres. A tesztek a régi mentések kompatibilitását és a meglévő tyúkos működést is tartalmazzák.
+
+## Mara odasétálása és a beszélgetési vásárlás
+
+A reggeli felajánlásban az ablak a séta alatt zárva marad; csak Sam mellé érkezés után nyílik meg. A közös útvonalkeresés végpontja legfeljebb 65 egységre van Samtől; az út nem halad át a házon és a bővített átadón. Az útvonal tesztje az interpolált séta köztes pontjait is ellenőrzi.
+
+A beszélgetésben vásárolt felső sor után 12 rekesz és pontos költséglevonás jelenik meg, a panelen továbbra is csak két fejlesztési kártyával. Nincs baromfitakarmány/széna-kínálatra váltás. A később külön megnyitott Vásárlásban szerepel a „Baromfi takarmány” és a pontos nagyállatos szénaleírás, a fejlesztési kártyák pedig saját, ponyvás-rekeszes ikont kapnak.
+
+Képek: `concepts/mara-walking-to-stand-offer.png`, `mara-upgrade-offer-refined-icon.png`, `mara-upgrade-conversation-after-purchase.png`, `mara-poultry-feed-and-hay-shop.png`.
+
+Az utánkövető javítások ellenőrzése: 106 tesztfájlban 704 sikeres teszt, sikeres production build. Böngészőben a felajánlás 56,6 egységre érkezés után nyílt meg; vásárlás után 12 rekesz mellett kizárólag két fejlesztési kártya maradt. A széna leírását és Ruby istállókártyájának rövidített szövegét a tényleges DOM-ban is ellenőriztük. Kép: `concepts/ruby-shared-barn-short-description.png`.

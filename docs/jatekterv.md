@@ -1898,3 +1898,14 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - A beszélgetésből azonnal kérhető a fejlesztés, vagy későbbre hagyható. A felajánlástól Mara közös Vásárlás ablakában mindkét fejlesztés elérhető marad, a már elkészült állapot jelzésével. A reggeli jelenetben Mara az otthonnál megjelenik, saját portréval és beszélgetéssel.
 - Az állvány, ponyva, kerítésnyílás, a világban látható rekeszek és a vásárló/átadó felület együtt bővül. Mara a tényleges rekeszoszlophoz sétál; mind a 16 rekesz árut egyszer számolja el és elviszi. A rakományt a teherautó is megjeleníti.
 - Az új rész helyén álló ágyás, tároló, berendezés, fatörzs vagy állatotthon esetén a vásárlás konkrét akadályt jelez, nem von le költséget és nem töröl játékosi tárgyat. A gaz továbbra sem akadály. Rakodás közben nem bővíthető az állvány. Sam a frissen bővített állvány alá eső mentett helyzetéből kifelé ki tud lépni.
+
+
+### Mara ajánlatának finomítása — 2026-11-30
+
+- Mara a közös járható útvonalrendszeren sétál Sam közelébe, és csak odaérkezés után nyitja meg a Terményátadó fejlesztését felajánló beszélgetést. Elmozduló Samet új útvonallal közelíti meg; távolról nem indíthatja a mondatot. A felajánlás látott állapota csak megérkezés után mentődik. Beszélgetés után visszasétál, a távozás nem blokkolja Samet.
+- A beszélgetésben vett fejlesztés után ugyanaz a két fejlesztési kártya marad, frissített elkészült állapottal és költségekkel; nem nyílik meg a teljes árukínálat. Ha mindkettő kész, a kilépés Tovább. A rendes Vásárlás ablak megtartja teljes kínálatát és a Vissza gombot.
+- A Terményátadó fejlesztéseinek saját ikonja felismerhető állványt, rekeszeket és csíkos ponyvát mutat, a közös bolti ikonstílusban.
+- Maránál a tyúkeledel neve „Baromfi takarmány”. A széna leírása: „Nagyobb állatok etetésére. Mara másnap, a fuvarral hozza el, és a postaláda mellé helyezi.” A Gazdaudvarban is egyértelmű az állatfajhoz tartozó takarmány.
+- Ruby javított napi mondata: „Az etető körül mindig nagy az egyetértés. A legkényelmesebb pihenőhelyet viszont minden tyúk magának szeretné.”
+
+- Ruby boltjában az istálló kártyájának teljes leírása: „Közös, négy férőhelyes istálló kecskéknek és juhoknak.” A többi mondat kikerül erről a kártyáról.
