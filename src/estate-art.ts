@@ -1,13 +1,13 @@
 import {drawLily,drawDuckNest} from './pond-place-art';
 import {drawLeafCrown} from './tree-foliage';
-import {orchardGrowth} from './orchard-growth';
+import {orchardGrowth,ORCHARD_TREE_SCALE} from './orchard-growth';
 import {drawTreeBlossomGaps} from './pollination-art';
 import {drawRipeMarker} from './crop-art';
 import Phaser from 'phaser';
 import {reedReady,type Estate} from './estate';
 export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
  const g=scene.add.graphics().setDepth(2),ground=g,layers:Phaser.GameObjects.Graphics[]=[];g.once('destroy',()=>{for(const layer of layers)layer.destroy();});
- for(const t of estate.trees){const g=scene.add.graphics().setDepth(300+t.y*.01);layers.push(g);const growth=orchardGrowth(t.planted,day),grown=growth.mature,s=growth.scale,x=t.x,y=t.y;
+ for(const t of estate.trees){const g=scene.add.graphics().setDepth(300+t.y*.01);layers.push(g);const growth=orchardGrowth(t.planted,day),grown=growth.mature,s=growth.scale*ORCHARD_TREE_SCALE,x=t.x,y=t.y;
   ground.fillStyle(0x345737,.25).fillEllipse(x+7,y+5,61*s,22*s);g.lineStyle(7*s,0x785738).lineBetween(x,y,x,y-49*s);g.lineStyle(3*s,0x96714b).lineBetween(x-1,y,x-1,y-48*s);
   if(growth.progress>=1/3){g.lineStyle(3*s,0x785738).lineBetween(x,y-25*s,x-13*s,y-43*s).lineBetween(x,y-32*s,x+12*s,y-49*s);}
   // One continuous crown replaces the three overlapping round canopy puffs.
@@ -16,7 +16,7 @@ export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
   g.lineStyle(.9*s,0x493e30,.7).lineBetween(x+2*s,y-3*s,x+2*s,y-29*s);
   g.lineStyle(.7*s,0xb09463,.8).lineBetween(x-2*s,y-8*s,x-2*s,y-24*s);
   if(grown)drawTreeBlossomGaps(g,x,y,s,t.fruit>0,t.bloomState);
-  if(t.fruit)for(let i=0;i<t.fruit;i++){const xx=x+Math.cos(i*2.4)*19,yy=y-48+Math.sin(i*2.4)*14;g.fillStyle(t.fruitDay!==undefined&&day-t.fruitDay>=2?(t.kind==='cherry'?0xa26b59:t.kind==='plum'?0x81738a:0xa99a6f):t.kind==='cherry'?0xb94f49:t.kind==='plum'?0x776187:t.kind==='apple'?0xbe5146:0xc1b566);if(t.kind==='pear'){g.fillEllipse(xx,yy+1.4,6.5,6).fillEllipse(xx,yy-2,3.6,6);}else g.fillEllipse(xx,yy,6,6);g.lineStyle(1,0x65583a).lineBetween(xx,yy-3,xx+1,yy-6);}
+  if(t.fruit)for(let i=0;i<t.fruit;i++){const xx=x+Math.cos(i*2.4)*19*s,yy=y-48*s+Math.sin(i*2.4)*14*s;g.fillStyle(t.fruitDay!==undefined&&day-t.fruitDay>=2?(t.kind==='cherry'?0xa26b59:t.kind==='plum'?0x81738a:0xa99a6f):t.kind==='cherry'?0xb94f49:t.kind==='plum'?0x776187:t.kind==='apple'?0xbe5146:0xc1b566);if(t.kind==='pear'){g.fillEllipse(xx,yy+1.4*s,6.5*s,6*s).fillEllipse(xx,yy-2*s,3.6*s,6*s);}else g.fillEllipse(xx,yy,6*s,6*s);g.lineStyle(s,0x65583a).lineBetween(xx,yy-3*s,xx+s,yy-6*s);}
   if(t.fruit)drawRipeMarker(g,x+25*s,y-65*s);
  }
  for(const p of estate.pond){if(p.kind==='lily'){drawLily(g,p.x,p.y);}

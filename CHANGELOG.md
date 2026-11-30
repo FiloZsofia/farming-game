@@ -2,6 +2,13 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Bővíthető Terményátadó: felső sor és bal oszlop külön-külön 260 goldért és 14 fáért, összesen 16 rekesszel. Mara reggeli ajánlata után a fejlesztések a vásárlóablakában is elérhetők; a meglévő áruk fizikai helye és mennyisége megmarad.
+
+- Kecskék és juhok a Gazdaudvar fajválasztójában: közös, négy férőhelyes istálló és karám, megosztható felszerelések, külön fajhoz tartozó berendezések és színváltozatok.
+- Szénázás, itatás, takarítás, fejés és nyírás a közös ideiglenes állatgondozási eszközsávból. Mentett legelés és visszanövő fű, fokozatosan visszanövő gyapjú, saját viselkedés és Mara által vezetett érkezés.
+- Kecsketej és gyapjú a Készletben, tárolókban és terményátadón; széna a Gazdaudvarban és Mara másnapi szállításával.
+- A gyümölcsfák 25%-kal nagyobb rajzot kaptak a környező fákhoz igazodva, a virágokkal és termésekkel együtt; a törzs mozgási akadálya változatlan.
+
 - A déli és oldalsó erdősáv találkozásánál az előrébb álló fák lombja helyesen takarja a hátrébb álló törzseket. Északon a fák a kerítés mögött állnak, nem nyúlnak át annak talajvonalán.
 
 - A normál kamera északon, keleten és nyugaton is mutat egy erdős sávot a farmhatáron kívül. Ezek az oldalak a délihez illő, oszlopos fakerítést kaptak, a használható terület csökkentése nélkül.

@@ -1,22 +1,18 @@
-import {COOP_CLEAN_INTERVAL,HEN_CAPACITY,type AnimalPen,type Livestock} from './livestock';
+import {COOP_CLEAN_INTERVAL,HEN_CAPACITY,penResidents,type AnimalPen,type Livestock,type AnimalFixture} from './livestock';
 import {animalApproach,movedAnimalBox} from './livestock-geometry';
 import type {IconName} from './item-icons';
 import type {HenMotion} from './hen-behavior';
-export const careActions=['feed','water','clean','eggs'] as const;
+export const careActions=['feed','water','clean','eggs','milk','shear'] as const;
 export type CareAction=typeof careActions[number];
-export const careLabels:Record<CareAction,string>={feed:'Etetés',water:'Friss víz',clean:'Takarítás',eggs:'Tojásgyűjtés'};
-export const careIcons:Record<CareAction,IconName>={feed:'animalFeed',water:'water',clean:'animalBroom',eggs:'henEgg'};
+export const penCareActions=(pen:AnimalPen):CareAction[]=>pen.housing==='barn'?['feed','water','clean','milk','shear']:['feed','water','clean','eggs'];
+export const careLabels:Record<CareAction,string>={feed:'Etetés',water:'Friss víz',clean:'Takarítás',eggs:'Tojásgyűjtés',milk:'Fejés',shear:'Nyírás'};
+export const careIcons:Record<CareAction,IconName>={feed:'animalFeed',water:'water',clean:'animalBroom',eggs:'henEgg',milk:'goatMilk',shear:'shears'};
+export const careFixture=(pen:AnimalPen,action:CareAction):AnimalFixture|'coop'=>action==='feed'?(pen.housing?'hayrack':'feeder'):action==='water'?(pen.housing?'trough':'drinker'):action==='shear'?'shearing':'coop';
 export function careActionState(s:Livestock,pen:AnimalPen,day:number,action:CareAction){
- const kind=action==='feed'?'feeder':action==='water'?'drinker':'coop';
- const fixture=kind==='coop'?pen.coop:pen.fixtures[kind];
- const reason=!fixture?'Előbb helyezd le a berendezést.':action==='feed'?pen.feed>=HEN_CAPACITY*3?'Az etető tele van.':!s.feed?'Nincs nálad takarmány.':null:action==='water'?pen.wateredDay===day?'Az itatóban ma már friss víz van.':null:action==='clean'?day-pen.cleanedDay<COOP_CLEAN_INTERVAL?'Az ól még tiszta.':null:!pen.eggs?'Még nincs begyűjthető tojás.':null;
+ const kind=careFixture(pen,action),fixture=kind==='coop'?pen.coop:pen.fixtures[kind],animals=penResidents(s,pen.id);
+ const reason=!fixture?'Előbb helyezd le a berendezést.':action==='feed'?pen.feed>=HEN_CAPACITY*3?'Az etető tele van.':!(pen.housing?s.hay:s.feed)?'Nincs nálad takarmány.':null:action==='water'?pen.wateredDay===day?'Az itatóban ma már friss víz van.':null:action==='clean'?day-pen.cleanedDay<COOP_CLEAN_INTERVAL?'Az otthon még tiszta.':null:action==='milk'||action==='shear'?pen.wateredDay!==day?'Előbb töltsd fel az itatót.':day-pen.cleanedDay>=COOP_CLEAN_INTERVAL?'Előbb takarítsd ki az istállót.':!animals.some(h=>action==='milk'?h.variety==='goat'&&h.milkReady:h.variety==='sheep'&&(h.woolDays??0)>=4)?action==='milk'?'Még nincs fejhető kecske.':'A gyapjú még növekszik.':null:!pen.eggs?'Még nincs begyűjthető tojás.':null;
  return {kind,fixture,target:fixture?animalApproach(kind,fixture,kind==='coop'?0:pen.rotations?.[kind]):null,reason};
 }
-export function henActivity(m:HenMotion|undefined){if(!m)return 'Ismerkedik az otthonával';if(m.route.length)return 'Sétál';return ({eat:'Eszik',drink:'Iszik',dust:'Porfürdőzik',rest:'Pihen',peck:'Kapirgál',stand:'Nézelődik'} as Record<string,string>)[m.activity]??'Nézelődik';}
-
-/** Stand beside the furniture, so Sams body does not cover its contents or the work. */
-export function careApproaches(pen:AnimalPen,action:CareAction){
- const kind=action==='feed'?'feeder':action==='water'?'drinker':'coop',p=kind==='coop'?pen.coop:pen.fixtures[kind];if(!p)return [];
- const box=movedAnimalBox(kind,p,kind==='coop'?0:pen.rotations?.[kind]),y=box.y+box.h+12;
- return [{x:box.x+box.w+19,y},{x:box.x-19,y},{x:p.x,y:box.y+box.h+76}];
-}
+export function henActivity(m:HenMotion|undefined){if(!m)return 'Ismerkedik az otthonával';if(m.route.length)return 'Sétál';return ({eat:'Eszik',drink:'Iszik',dust:'Porfürdőzik',rest:'Pihen és kérődzik',peck:'Kapirgál',stand:'Nézelődik',graze:'Legel',climb:'Mászik',rub:'Dörgölőzik'} as Record<string,string>)[m.activity]??'Nézelődik';}
+/** Sam stands beside the object so her body does not hide the work. */
+export function careApproaches(pen:AnimalPen,action:CareAction){const kind=careFixture(pen,action),p=kind==='coop'?pen.coop:pen.fixtures[kind];if(!p)return [];const box=movedAnimalBox(kind,p,kind==='coop'?0:pen.rotations?.[kind]),y=box.y+box.h+12;return [{x:box.x+box.w+19,y},{x:box.x-19,y},{x:p.x,y:box.y+box.h+76}];}

@@ -1,7 +1,9 @@
+import {drawGrazer,drawGrazerFurniture} from './grazer-art';
 import Phaser from 'phaser';
 import {COOP_CLEAN_INTERVAL,animalItemNames,type AnimalItem,type AnimalPen,type HenVariety} from './livestock';
 import {gatePoint} from './livestock-geometry';
 export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<AnimalItem,'paddock'>,x=0,y=0,day=1,pen?:AnimalPen,rotation=0,fillProgress=1,waterSource?:{x:number;y:number}){
+ if(['barn','hayrack','trough','climber','brush','scratch','shearing'].includes(item)){drawGrazerFurniture(g,item,x,y,day,pen,fillProgress);return;}
  const rect=(xx:number,yy:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRoundedRect(x+xx,y+yy,w,h,.8);
  const line=(xx:number,yy:number,xxx:number,yyy:number,c:number,w=1)=>g.lineStyle(w,c).lineBetween(x+xx,y+yy,x+xxx,y+yyy);
  const oval=(xx:number,yy:number,w:number,h:number,c:number,a=1)=>g.fillStyle(c,a).fillEllipse(x+xx,y+yy,w,h);
@@ -53,7 +55,8 @@ export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<Animal
 
  }
 }
-export function drawHen(g:Phaser.GameObjects.Graphics,variety:HenVariety,time:number,activity='stand',look=1){
+export function drawHen(g:Phaser.GameObjects.Graphics,variety:HenVariety,time:number,activity='stand',look=1,wool=1){
+ if(variety==='goat'||variety==='sheep'){drawGrazer(g,variety,time,activity,look,wool);return;}
  g.clear();const white=variety==='cream',speckled=variety==='speckled',base=white?0xe5dcc0:speckled?0x939f90:0xb67e50,shade=white?0xb4ae91:speckled?0x596b61:0x805538,light=white?0xf4edcf:speckled?0xc0c7b0:0xd8a66c;
  const walking=activity==='walk',peck=activity==='peck'?Math.max(0,Math.sin(time*5))*5:activity==='eat'?Math.sin(time*9)*3:activity==='drink'?Math.sin(time*4)*4:0,step=walking?Math.sin(time*13)*2:0;
  const dusting=activity==='dust';if(dusting){g.save();g.translateCanvas(0,-5).rotateCanvas(Math.sin(time*8)*.24).translateCanvas(0,5);}

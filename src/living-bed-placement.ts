@@ -1,11 +1,12 @@
 import {expansionAreaOccupied,expansionDirectionsForBounds} from './farm-expansion-sites';
 import {pondOverlapsArea} from './pond-shape';
-import {marketStand} from './market-site';
+import {marketStandFor,type StandExpansion} from './market-site';
 import {farmBuildingArtwork} from './birdhouse-placement';
 import {farmLayout,farmBounds} from './layout';
 import {livingBedArea,type LivingBedArea} from './living-bed-layout';
 export function bedAreaAt(point:{x:number;y:number}):LivingBedArea{return {x:Math.round(point.x-livingBedArea.w/2),y:Math.round(point.y-livingBedArea.h/2),w:livingBedArea.w,h:livingBedArea.h};}
-export function livingBedFits(b:LivingBedArea,actor?:{x:number;y:number},bounds:import('./layout').FarmBounds=farmBounds){
+export function livingBedFits(b:LivingBedArea,actor?:{x:number;y:number},bounds:import('./layout').FarmBounds=farmBounds,stand?:StandExpansion){
+ const marketStand=marketStandFor(stand);
  if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||b.w!==livingBedArea.w||b.h!==livingBedArea.h||b.x<bounds.left+24||b.y<bounds.top+24||b.x+b.w>bounds.right-24||b.y+b.h>bounds.bottom-24)return false;
  const boxes=[{x:marketStand.left,y:marketStand.top,w:marketStand.right-marketStand.left,h:marketStand.bottom-marketStand.top},...farmBuildingArtwork,farmLayout.houseBounds,farmLayout.shedBounds,farmLayout.porchBounds,farmLayout.porchSteps,farmLayout.dock,farmLayout.catalog,farmLayout.journal,farmLayout.mailbox];
  if(boxes.some(o=>b.x-5<o.x+o.w&&b.x+b.w+5>o.x&&b.y-5<o.y+o.h&&b.y+b.h+5>o.y))return false;
@@ -17,7 +18,8 @@ export function livingBedFits(b:LivingBedArea,actor?:{x:number;y:number},bounds:
 }
 
 // Full marker artwork and stone footprints must stay clear of roads and buildings.
-export function gardenDecorationFits(p:{x:number;y:number},rx:number,ry:number,allowPaths=false,bounds:import('./layout').FarmBounds=farmBounds){
+export function gardenDecorationFits(p:{x:number;y:number},rx:number,ry:number,allowPaths=false,bounds:import('./layout').FarmBounds=farmBounds,stand?:StandExpansion){
+ const marketStand=marketStandFor(stand);
  if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x-rx<bounds.left+24||p.x+rx>bounds.right-24||p.y-ry<bounds.top+24||p.y+ry>bounds.bottom-24)return false;
  const boxes=[{x:marketStand.left,y:marketStand.top,w:marketStand.right-marketStand.left,h:marketStand.bottom-marketStand.top},...farmBuildingArtwork,farmLayout.houseBounds,farmLayout.shedBounds,farmLayout.porchBounds,farmLayout.porchSteps,farmLayout.dock,farmLayout.catalog,farmLayout.journal,farmLayout.mailbox];
  if(boxes.some(b=>p.x+rx+4>b.x&&p.x-rx-4<b.x+b.w&&p.y+ry+4>b.y&&p.y-ry-4<b.y+b.h))return false;
@@ -31,7 +33,8 @@ export function nearBedSide(p:{x:number;y:number},b:LivingBedArea,reach=28){
  return (dx>0||dy>0)&&Math.hypot(dx,dy)<=reach;
 }
 
-export function bedMarkerFits(p:{x:number;y:number},b:LivingBedArea,bounds:import('./layout').FarmBounds=farmBounds){
+export function bedMarkerFits(p:{x:number;y:number},b:LivingBedArea,bounds:import('./layout').FarmBounds=farmBounds,stand?:StandExpansion){
+ const marketStand=marketStandFor(stand);
  const overlaps=(r:{x:number;y:number;w:number;h:number})=>r.x<b.x+b.w&&r.x+r.w>b.x&&r.y<b.y+b.h&&r.y+r.h>b.y;
  return nearBedSide(p,b,60)&&gardenDecorationFits({x:p.x,y:p.y-10},34,22,false,bounds)&&!overlaps({x:p.x-34,y:p.y-31,w:68,h:36})&&!overlaps({x:p.x-2,y:p.y-14,w:4,h:24});
 }

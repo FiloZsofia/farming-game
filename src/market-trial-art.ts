@@ -1,3 +1,4 @@
+import {marketCrateLayout,type StandExpansion} from './market-site';
 import type {IncomingMarketCargo} from './market-incoming-cargo';
 import {paintCabInterior} from './market-cab-interior';
 import Phaser from 'phaser';
@@ -11,8 +12,8 @@ import {marketCratePoint} from './market-site';
 export async function loadMarketIcons(scene:Phaser.Scene,production=false){await Promise.all((production?farmProducts:marketProducts).map(async kind=>{const key=`market-product-${kind}`;if(scene.textures.exists(key))return;const svg=itemIcon(production?farmProductIcon(kind as FarmProduct):kind as Parameters<typeof itemIcon>[0]);svg.setAttribute('width','72');svg.setAttribute('height','72');const source='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)),img=new Image();await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error('A terményikon nem tölthető be.'));img.src=source;});scene.textures.addImage(key,img);}));}
 export class MarketStandArt{
  readonly root:Phaser.GameObjects.Container;private contents:Phaser.GameObjects.Container;
- constructor(private scene:Phaser.Scene,private twoSided=false){
-  this.root=scene.add.container(marketStandOffset,0).setDepth(50);const g=scene.add.graphics();this.root.add(g);
+ constructor(private scene:Phaser.Scene,private twoSided=false,private expansion:StandExpansion={}){
+  this.root=scene.add.container(marketStandOffset,0).setDepth(50);const g=scene.add.graphics();this.root.add(g);const sx=this.expansion.left?351/268:1,sy=this.expansion.upper?165/129:1;g.setScale(sx,sy).setPosition(98*(1-sx),598*(1-sy));
   g.fillStyle(0x293d2d,.24).fillEllipse(-26,595,320,73);
   // Weathered planked counter, raised tiers, substantial posts and diagonal braces.
   if(!twoSided)g.fillStyle(0x503c2c).fillRoundedRect(-174,482,276,115,4);
@@ -25,7 +26,7 @@ export class MarketStandArt{
   }
   for(let row=0;row<3;row++){const y=marketCratePoint(row*3).y;g.fillStyle(0x43362a).fillRect(-169,y+18,266,5);g.fillStyle(0xb08e59).fillRect(-169,y+14,266,4);}
   // A shallow pitched canvas roof: curved panels, stitched seams and a scalloped valance.
-  const roof=this.scene.add.graphics();this.root.add(roof);
+  const roof=this.scene.add.graphics().setScale(sx,sy).setPosition(98*(1-sx),598*(1-sy));this.root.add(roof);
   roof.fillStyle(0x283d32,.28).fillPoints([{x:-189,y:458},{x:108,y:438},{x:118,y:459},{x:-187,y:480}],true);
   for(let i=0;i<10;i++){
    const x=-188+i*30,y=425-i*1.5,color=i%2?0xd5c8a0:0x6e8871;
@@ -40,12 +41,13 @@ export class MarketStandArt{
   // Tie ropes visibly fasten the fabric to the wooden uprights.
   for(const [x,y]of [[-172,454],[99,441]]){roof.lineStyle(1.2,0xd6c398).lineBetween(x,y,x+3,y+17);roof.strokeEllipse(x+2,y+11,6,4);}
   if(twoSided){g.fillStyle(0x5f472f).fillRect(-176,466,280,4);g.fillStyle(0xb99b67).fillPoints([{x:-178,y:461},{x:103,y:461},{x:106,y:466},{x:-178,y:466}],true);g.lineStyle(1,0xd3b780).lineBetween(-175,462,101,462);}
+  if(this.expansion.upper||this.expansion.left){const rails=scene.add.graphics();this.root.add(rails);for(const y of new Set(marketCrateLayout(this.expansion).map(p=>p.y))){rails.fillStyle(0x43362a).fillRect(-169-(this.expansion.left?83:0),y+18,266+(this.expansion.left?83:0),5);rails.fillStyle(0xb08e59).fillRect(-169-(this.expansion.left?83:0),y+14,266+(this.expansion.left?83:0),4);}}
   this.contents=scene.add.container(0,0);this.root.add(this.contents);
   // Each crate layers its fruit behind the front rim, not over the slats.
-  for(let i=0;i<9;i++)this.drawCrate(i);
+  for(let i=0;i<marketCrateLayout(this.expansion).length;i++)this.drawCrate(i);
  }
  private drawCrate(i:number){
-  const p=marketCratePoint(i),g=this.scene.add.graphics();this.contents.add(g);
+  const p=marketCratePoint(i,this.expansion),g=this.scene.add.graphics();this.contents.add(g);
   g.fillStyle(0x352e24,.5).fillPoints([{x:p.x-38,y:p.y-15},{x:p.x+36,y:p.y-21},{x:p.x+40,y:p.y+13},{x:p.x-35,y:p.y+19}],true);
   g.fillStyle(0x60442e).fillPoints([{x:p.x-35,y:p.y-13},{x:p.x+33,y:p.y-18},{x:p.x+35,y:p.y+5},{x:p.x-33,y:p.y+10}],true);
   for(let k=0;k<4;k++)g.lineStyle(1,0x8e6c44,.6).lineBetween(p.x-31,p.y-10+k*5,p.x+31,p.y-15+k*5);
@@ -56,8 +58,8 @@ export class MarketStandArt{
   // Keep the frames; replace only produce and their foreground rims.
   this.root.getAll().filter(child=>child.name==='market-produce').forEach(child=>child.destroy());
   const layer=this.scene.add.container(0,0).setName('market-produce');this.root.add(layer);
-  for(let i=0;i<9;i++){
-   const p=marketCratePoint(i),c=crates[i];
+  for(let i=0;i<marketCrateLayout(this.expansion).length;i++){
+   const p=marketCratePoint(i,this.expansion),c=crates[i];
    if(c){const count=Math.min(8,c.count);for(let j=0;j<count;j++){const row=Math.floor(j/4),x=p.x-25+j%4*17+(row?4:0),y=p.y-3-row*10-(j%2)*1.5;layer.add(this.scene.add.image(x,y,`market-product-${c.product}`).setDisplaySize(21,21).setRotation((j%3-1)*.06));}}
    const rim=this.scene.add.graphics();layer.add(rim);
    rim.fillStyle(0xaa7d48).fillPoints([{x:p.x-36,y:p.y+7},{x:p.x+39,y:p.y+1},{x:p.x+39,y:p.y+13},{x:p.x-35,y:p.y+19}],true);
@@ -98,7 +100,7 @@ export class MarketTruckArt{
   for(const y of [-35,32]){box(-124,8,y,y+3,37,54,0xb6bea0,0x789280,0x5f7d6e);for(let k=0;k<4;k++)box(-120+k*31,-118+k*31,y-1,y+4,37,53,0x97aa91,0x94a58d,0x698371);}
   box(-126,-122,-35,35,31,55,0xb7b99b,0x76917e,0x6a8472);
   // Nine full-sized cargo crates sit in the bed, with the same visible produce.
-  this.crates.forEach((_,i)=>{const x=-118+i%3*40,y=-30+Math.floor(i/3)*21;box(x,x+36,y,y+18,38,58,0xc7a36a,0xa27a46,0x89633c);box(x+3,x+33,y+2,y+16,58,59,0x715537,0x715537,0x715537);});
+  this.crates.forEach((_,i)=>{const columns=this.crates.length>9?4:3,dx=columns===4?30:40,dy=columns===4?16:21,x=-118+i%columns*dx,y=-30+Math.floor(i/columns)*dy;box(x,x+dx-4,y,y+dy-3,38,58,0xc7a36a,0xa27a46,0x89633c);box(x+3,x+dx-7,y+2,y+dy-5,58,59,0x715537,0x715537,0x715537);});
   // Incoming sacks and closed transport baskets share the same projected flatbed slots.
   this.incoming.slice(0,Math.max(0,9-this.crates.length)).forEach((item,j)=>{const i=this.crates.length+j,x=-118+i%3*40,y=-30+Math.floor(i/3)*21;
    if(item.kind==='feed'){
@@ -106,6 +108,8 @@ export class MarketTruckArt{
     for(let row=0;row<rings.length-1;row++)for(let k=0;k<segments;k++){const a=k*Math.PI*2/segments,b=(k+1)*Math.PI*2/segments,r=rings[row],t=rings[row+1],point=(ring:typeof r,angle:number)=>({x:x+18+Math.cos(angle)*ring.rx,y:y+9+Math.sin(angle)*ring.ry,z:ring.z});face([point(r,a),point(r,b),point(t,b),point(t,a)],row===4?0x78613e:[0xa68e64,0xb9a177,0xcfb98f,0xc5ae82][k%4]);}
     for(let k=0;k<3;k++){const xx=x+13+k*5;quad([[xx,y+16.5,44],[xx+.5,y+16.5,44],[xx+.3,y+15,58],[xx,y+15,58]],0xa18a5e);}box(x+14,x+23,y+17,y+17.3,49,57,0x718157,0x718157,0x718157);box(x+17,x+19,y+17.4,y+17.6,51,55,0xddbf77,0xddbf77,0xddbf77);
 
+   }else if(item.kind==='grazers'){
+    box(x+1,x+35,y+1,y+19,38,43,0x9d8051,0x816944,0x715b3e);for(const yy of [y+1,y+18])for(let k=0;k<5;k++)box(x+3+k*7,x+5+k*7,yy,yy+1.5,43,78,0xbca477,0x8f7853,0x776449);for(const z of [53,73])box(x+2,x+34,y+18,y+19,z,z+2,0xbda375,0x9c8155,0x8b714a);box(x+12,x+26,y+5,y+14,44,65,0xd4c1a1,0xb49b79,0x8d7a5d);box(x+26,x+32,y+8,y+14,60,72,0xe1cfad,0xbaa88a,0x9e8d70);
    }else{
     box(x+2,x+34,y+1,y+18,38,59,0xb79b68,0x997e50,0x806440);for(let z=42;z<58;z+=4)box(x+3,x+33,y+18,y+18.4,z,z+.7,0xd4b985,0xd4b985,0xd4b985);for(let k=0;k<6;k++)box(x+5+k*5,x+5.7+k*5,y+18.5,y+18.8,40,58,0x735c3e,0x735c3e,0x735c3e);box(x+3,x+33,y+2,y+17,59,62,0xc9ad78,0xb49360,0x9b7b4d);for(let k=0;k<4;k++)box(x+5+k*7,x+6+k*7,y+3,y+16,62,62.5,0x9c7c4e,0x9c7c4e,0x9c7c4e);box(x+14,x+22,y+7,y+12,62,66,0x70573d,0x70573d,0x70573d);
    }
@@ -175,7 +179,7 @@ export class MarketTruckArt{
    const peace=(dx:number,dz:number)=>project({x:-99+dx,y,z:45+dz}),ring=Array.from({length:25},(_,i)=>peace(Math.cos(i*Math.PI/12)*4,Math.sin(i*Math.PI/12)*4));
    decal.lineStyle(.7,0xd8cca6,.8).strokePoints(ring,false);for(const [a,b]of [[[0,4],[0,-4]],[[0,0],[-2.8,-2.8]],[[0,0],[2.8,-2.8]]]){const p=peace(a[0],a[1]),q=peace(b[0],b[1]);decal.lineBetween(p.x,p.y,q.x,q.y);}
   }
-  this.crates.forEach((_,i)=>{const p=project({x:-100+i%3*40,y:-21+Math.floor(i/3)*21,z:63});for(let j=0;j<3;j++)(this.cargo.list[i*3+j] as Phaser.GameObjects.Image).setPosition(p.x+(j-1)*9*c,p.y+(j-1)*9*s*.48);});
+  this.crates.forEach((_,i)=>{const p=project({x:-100+i%(this.crates.length>9?4:3)*(this.crates.length>9?30:40),y:-21+Math.floor(i/(this.crates.length>9?4:3))*(this.crates.length>9?16:21),z:63});for(let j=0;j<3;j++)(this.cargo.list[i*3+j] as Phaser.GameObjects.Image).setPosition(p.x+(j-1)*9*c,p.y+(j-1)*9*s*.48);});
  }
  setIncomingCargo(items:readonly IncomingMarketCargo[]){this.incoming=items;}
  setCargo(crates:readonly {product:string;count:number}[]){this.crates=[...crates];this.cargo.removeAll(true);for(const crate of crates)for(let j=0;j<3;j++)this.cargo.add(this.scene.add.image(0,0,`market-product-${crate.product}`).setDisplaySize(15,15));}

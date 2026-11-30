@@ -1,4 +1,4 @@
-import {marketStand} from './market-site';
+import {marketStandFor} from './market-site';
 import type {Snapshot} from './storage';
 import {activeDebris} from './cleanup';
 import {farmBuildingArtwork,birdhouseBox,chestArtwork,machineArtwork,treeArtwork} from './birdhouse-placement';
@@ -8,6 +8,7 @@ import {pathFootprint} from './garden-path-footprint';
 import {pondWaterAt} from './pond-shape';
 /** Placement consumes no weeds and awards no resources; only covered weeds disappear. */
 export function clearWeedsUnderPlacedObjects(s:Snapshot){
+ const marketStand=marketStandFor(s.travel.homestead?.stand);
  const boxes:AnimalBox[]=[...farmBuildingArtwork,{x:marketStand.left,y:marketStand.top,w:marketStand.right-marketStand.left,h:marketStand.bottom-marketStand.top},...s.travel.estate.trees.map(treeArtwork),...(s.travel.crafting?.machines??[]).map(machineArtwork),...(s.skill.chests?.placed??[]).map(chestArtwork),...s.travel.estate.pond.map(p=>({x:p.x-18,y:p.y-22,w:36,h:30})),...s.plots.map(([key])=>{const [x,y]=key.split(',').map(Number);return{x,y,w:16,h:16}})];
  if(s.story.birdhouse)boxes.push(birdhouseBox(s.story.birdhouse));
  const paths:AnimalPoint[][]=[],fences:[AnimalPoint,AnimalPoint][]=[];

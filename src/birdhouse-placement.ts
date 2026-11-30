@@ -1,3 +1,4 @@
+import {ORCHARD_TREE_SCALE} from './orchard-growth';
 import {farmBoundsFor,farmLayout} from './layout';
 import {junkSites,junkPoint,junkVisualScale,junkScale} from './junk-sites';
 import type {Snapshot} from './storage';
@@ -8,7 +9,7 @@ export const birdhouseBox=(p:Point):VisualBox=>({x:p.x-13,y:p.y-45,w:26,h:48});
 export const birdhouseOverlaps=(p:Point,box:VisualBox)=>{const a=birdhouseBox(p),pad=3;return a.x<box.x+box.w+pad&&a.x+a.w>box.x-pad&&a.y<box.y+box.h+pad&&a.y+a.h>box.y-pad;};
 // Includes the roofs and porch, not just the building's ground collision rectangle.
 export const farmBuildingArtwork:VisualBox[]=[{x:72,y:-14,w:338,h:249},{x:528,y:14,w:221,h:181}];
-export const treeArtwork=(p:Point):VisualBox=>({x:p.x-38,y:p.y-84,w:76,h:91});
+export const treeArtwork=(p:Point):VisualBox=>({x:p.x-38*ORCHARD_TREE_SCALE,y:p.y-84*ORCHARD_TREE_SCALE,w:76*ORCHARD_TREE_SCALE,h:91*ORCHARD_TREE_SCALE});
 export const machineArtwork=(p:Point):VisualBox=>({x:p.x-25,y:p.y-69,w:50,h:78});
 export const chestArtwork=(p:Point):VisualBox=>({x:p.x-20,y:p.y-28,w:40,h:36});
 export function birdhouseVisible(p:Point,s:World){const farmBounds=farmBoundsFor(s.clearing.expansions);

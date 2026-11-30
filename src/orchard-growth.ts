@@ -1,4 +1,5 @@
 export const TREE_GROWTH_DAYS=15;
+export const ORCHARD_TREE_SCALE=1.25;
 // Visual development only: the planting date remains the sole maturity clock.
 export function orchardGrowth(planted:number,day:number){
  const age=Math.max(0,day-planted),progress=Math.min(1,age/TREE_GROWTH_DAYS);

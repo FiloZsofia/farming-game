@@ -91,3 +91,6 @@
 - Farmkameránál ne csak gyorsítótárazott régiót vagy vásárlási jelzőt ellenőrizz: a tényleges Phaser-kamerahatárt és követési célpontot is vizsgáld. A változást valódi betöltés utáni folyamatos sétával ellenőrizd az eredeti telekről a bővítés külső széléig, a szándékos kamerás jelenetek megtartásával.
 
 - Képkockánkénti rajzolásnál, takarási sorrendnél és mozgásnál ne hívj teljes `currentSnapshot()` / `host.read()` másolást csak helyadatokért. Élő, szűk adatlekérőt használj; a változatlan HUD-szöveget ne cseréld új szövegcsomópontra. Teljesítményváltozást normál sétával és futással is ellenőrizz.
+
+- A Terményátadó férőhelye és rekeszpozíciói a mentett `SavedStand` felső/bal bővítéséből, a közös `marketCrateLayout()` útvonalon származzanak. Normál játékbeli felületnél, rakodásnál, tárolásnál vagy elszámolásnál ne égess be 9 rekeszt. Bővítéskor az áru fizikai rekeszhelyét, mennyiségét és a mentés visszatölthetőségét is ellenőrizd mindkét vásárlási sorrendben.
+- Az új állatfajok a közös állattartási, ideiglenes eszközsávos és bolti útvonalat használják. Kecskék és juhok egy közös, négy férőhelyes istállóban is élhetnek; a saját berendezésüket fajonként ellenőrizd, a közös tárgyakat nem kell kétszer megvenni. A legelés és a gyapjú fejlődése mentett, napi állapot; ne csak újratöltéskor eltűnő dekoráció legyen.

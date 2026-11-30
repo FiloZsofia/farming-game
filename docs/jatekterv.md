@@ -1870,3 +1870,31 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 - Vizuális ellenőrzéshez a tényleges játékbeli kamerakövetést kell használni, kézi kameraközépre állítás és határfeloldás nélkül.
 
 - Erdőszéli takarás: a déli erdő fái a talajtól külön gyorsítótárazott lombos rétegre kerülnek, az oldalsó határsáv elé, így a sarkoknál nem rajzolódik hátsó törzs az előrébb álló lomb fölé. Az északi fák töve a kerítés mögött, a használható telken kívül marad; a kerítés talajvonala előtt nincs kilógó erdei fatörzs. A famagasság változatlan, a felső gyorsítótár ehhez elegendő ráhagyást kap.
+
+
+### Kecskék és juhok — elfogadott bővítés, 2026-11-30
+
+- Gazdaudvar: Tyúkok / Kecskék / Juhok fajválasztó, a közös bolti arculattal. A közös tárgyak mindkét nagyállatos kínálatban ugyanazt a készletet és árat használják. A leírás kifejezetten közli: közös karámnál nem kell fajonként külön megvenni őket.
+- Kecskék és juhok közös, négy férőhelyes istállóban és karámban tarthatók, szabad összetételben; külön istállók is építhetők. Minden lakó és úton lévő rendelés beleszámít a közös kapacitásba. Tyúkólba nem rendelhető kecske/juh, istállóba nem rendelhető tyúk.
+- Közös alap: istálló, karám, szénarács, nagy itató és árnyékoló. Kecskékhez mászóemelvény rámpával és kefe; juhokhoz dörgölőző oszlop és nyíróhely szükséges. Csak ténylegesen lehelyezett berendezés számít a rendeléskor; a Készletben lévő nem.
+- Elfogadott árak: istálló 700, kifutó 180, szénarács 80, nagy itató 65, árnyékoló 90, mászóemelvény 120, kefe 45, dörgölőző oszlop 45, nyíróhely 100, kecske 240, juh 220 gold. Tíz adag széna 30 gold. Tej eladási ára 24, gyapjúé 45 gold.
+- Kecskeszínek: karamellbarna/krémszínű arc, illetve törtfehér/barna foltos. Juhszínek: vajszínű és csokoládébarna bunda. A változatok azonos áron és tulajdonságokkal választhatók. A vonások legyenek kedvesek, arányos, élénk szemekkel és felismerhető fülekkel; a kecskéknek kis szarv és szakáll.
+- Napi egy adag takarmány állatonként, amelyet a valódi legelés kiválthat. A karám füve evéskor rövidül; ez mentett állapot. A pihentetett foltok naponta visszanőnek. A nyomvonalak és a berendezések helyei szabadon maradnak. Ha nincs elegendő fű, széna szükséges. Naponta friss víz és kétnaponként takarítás kell.
+- Két gondozott naponta fejés, négy gondozott naponta nyírás. A gyapjú a gondozott napokkal fokozatosan visszanő, nyírás után rövid. Gondozáshiánykor a termelés szünetel, az állat nem pusztul el. Nincs szaporítási/ellési követelmény.
+- A nagyobb állatok esznek, isznak, legelnek, dörgölőznek, árnyékban pihennek és estére visszatérnek az istállóhoz. A kecskék a mászóemelvényt is használják. A megkezdett út és a berendezés használata befejeződik a következő nappali tevékenység előtt; az éjszaka hazatérésre vált.
+- Az ideiglenes gondozási eszközsáv karámba lépéskor megjelenik, kilépéskor eltűnik. A közös ablak fajnak megfelelő műveleteket mutat. Fejésnél/nyírásnál Sam és az állat is szabad megközelítéshez sétál, az animációt nem takarja el Sam teste. A tej/gyapjú csak sikeres művelettel kerül a Készletbe; teli készlet esetén nem vész el.
+- Mara másnap hozza az állatokat, a nagyobb állatok gyalog követik a karámhoz, a megszokott járható útvonalon. A széna ugyanúgy külön zsákban rendelhető Marától, mint a tyúkeledel. A felvett adagok a Készletben összeadódnak. A szénarács Készletből történő feltöltése csak közvetlen közelből ajánlható fel.
+- Az új épületet és berendezéseket a közös Bontóvas-útvonal kezeli, a lakott/megrendelt otthonok és teli etetők védelmével. A régi, csak tyúkokat tartalmazó mentések változatlanul betölthetők.
+
+### Gyümölcsfák mérete — 2026-11-30
+
+- A gyümölcsfák rajza 1,25-szörös: a kifejlett állapot körülbelül a külső erdei fák magasságát éri el. A törzs, lomb, árnyék, virág, termés és érettségjelző együtt méreteződik. A növekedési idő és a kis talajszinti mozgási/kerítésütközés változatlan.
+
+
+### A Terményátadó bővítése — 2026-11-30
+
+- A kezdeti 3×3 rekesz külön felső sorral és külön bal oszloppal bővíthető. Mindkét fejlesztés ára 260 gold és 14 fa. Egy fejlesztéssel 12, mindkettővel 16 férőhely lesz, beleértve a bal felső sarokrekeszt. A sorrend szabad; az áruk ugyanabban a fizikai rekeszben maradnak.
+- Mara a legalább hat megrakott rekeszt elszállító első fuvar utáni reggelen ajánlja fel. A funkció bevezetésekor már előrehaladott farmoknak (ismert Mara, legalább második megjutalmazott kertészeti szint vagy lezárt Noah-fejezet) a következő reggel ajánlja fel. Az egyszeri bevezetési jelző megkülönbözteti az új játékosokat, akiknél valódi hatrekeszes eladás szükséges.
+- A beszélgetésből azonnal kérhető a fejlesztés, vagy későbbre hagyható. A felajánlástól Mara közös Vásárlás ablakában mindkét fejlesztés elérhető marad, a már elkészült állapot jelzésével. A reggeli jelenetben Mara az otthonnál megjelenik, saját portréval és beszélgetéssel.
+- Az állvány, ponyva, kerítésnyílás, a világban látható rekeszek és a vásárló/átadó felület együtt bővül. Mara a tényleges rekeszoszlophoz sétál; mind a 16 rekesz árut egyszer számolja el és elviszi. A rakományt a teherautó is megjeleníti.
+- Az új rész helyén álló ágyás, tároló, berendezés, fatörzs vagy állatotthon esetén a vásárlás konkrét akadályt jelez, nem von le költséget és nem töröl játékosi tárgyat. A gaz továbbra sem akadály. Rakodás közben nem bővíthető az állvány. Sam a frissen bővített állvány alá eső mentett helyzetéből kifelé ki tud lépni.

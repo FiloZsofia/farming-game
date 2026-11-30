@@ -1,3 +1,4 @@
+import {marketStandFor} from './market-site';
 import {animalShopSite,animalShopSolid,animalShopDisplayBounds} from './animal-shop-site';
 import {brookClearForTree} from './brook-layout';
 import {nurseryTreeClear,nurserySolid,nurseryDoor} from './nursery-grounds';
@@ -47,6 +48,7 @@ export function forageBushOffPaths(b:{x:number;y:number}){
 export function woodlandTreeCoversBush(x:number,y:number,scale=1){return villageLayout.bushes.some(b=>{const box=forageBushBounds(b);return x+42*scale>box.left-5&&x-42*scale<box.right+5&&y+7*scale>box.top-5&&y-105*scale<box.bottom+5;});}
 // Match the crown silhouette, leaving room under/along its tapered edges.
 export function woodlandTreeClear(x:number,y:number,scale=1,kind=0){
+ const stand=marketStandFor({left:true,upper:true});if(x+42*scale>stand.left-30&&x-42*scale<stand.right+22&&y+7*scale>stand.top-90&&y-105*scale<stand.bottom+4)return false;
  if(animalShopDisplayBounds.some(b=>x+42*scale>b.left&&x-42*scale<b.right&&y+7*scale>b.top&&y-105*scale<b.bottom)||!nurseryTreeClear(x,y,scale)||!brookClearForTree(x,y,scale))return false;
  if(villageLayout.benches.some(b=>{const p=benchPose(b.angle);return x+42*scale>p.x-40&&x-42*scale<p.x+40&&y+7*scale>p.y-43&&y-105*scale<p.y+12;}))return false;
  if([villageLayout.craftShop,villageLayout.nursery,villageLayout.fishShop,villageLayout.animalShop].some(building=>x+42*scale>building.x-12&&x-42*scale<building.x+building.w+12&&y+12*scale>building.y-40&&y-110*scale<building.y+building.h+12))return false;

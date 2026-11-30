@@ -99,7 +99,7 @@ export class FarmerArt{
  setStickReinforced(value:boolean){if(this.reinforcedStick!==value){this.reinforcedStick=value;this.drawTool();}}
  isWorking(){return this.action>0;}
  cancelWork(){this.action=0;this.toolReach=1;this.contact=null;this.leftArm.setAngle(this.style==='refined'?3.4:0).setScale(1);this.rightArm.setAngle(this.style==='refined'?-3.4:0).setPosition(this.armX,this.armY).setScale(1);this.tool.setScale(1).setY(0);this.root.setPosition(0,0).setRotation(0).setScale(1);this.head.y=-40;this.pony.angle=0;if(this.style==='refined')this.pony.y=-39;this.leftLeg.angle=0;this.rightLeg.angle=0;this.drawTool();}
- use(dx=0,dy=1,tool=this.equipped,onContact?:()=>void){this.actionTool=tool;this.action=tool==='support'?1.3:WORK_SECONDS;this.aim={x:dx,y:dy};this.contact=onContact??null;}
+ use(dx=0,dy=1,tool=this.equipped,onContact?:()=>void){this.actionTool=tool;this.action=tool==='milk'||tool==='shear'?2.2:tool==='support'?1.3:WORK_SECONDS;this.aim={x:dx,y:dy};this.contact=onContact??null;}
  workFrame(){if(!this.isWorking())return null;const tip=this.tool.getWorldTransformMatrix().transformPoint(this.toolTip.x,this.toolTip.y);return {tool:this.actionTool,progress:workProgress(this.action),phase:workPose(1,1,this.action).phase,tip:{x:tip.x,y:tip.y}};}
  private positionTool(name:string){let angle:number|undefined;if(name==='water'&&this.action>0){const a=this.rightArm.rotation,palmX=this.rightArm.x-Math.sin(a)*14,palmY=this.rightArm.y+Math.cos(a)*14;angle=waterToolAngle((this.aim.x<0?-this.aim.x:this.aim.x)-palmX,this.aim.y-palmY,a)*gentleWorkEnvelope(this.action);}const p=heldToolLayout(name,this.toolReach,this.action>0,angle);this.tool.setScale(p.sx,p.sy).setPosition(p.x,p.y).setRotation(p.angle);}
  private drawTool(){
@@ -133,8 +133,9 @@ export class FarmerArt{
    this.root.y=4*bend-3*pull;this.root.rotation=(mirror?-.07:.07)*bend;this.leftLeg.angle=-9*bend;this.rightLeg.angle=9*bend;this.leftArm.rotation=gentleWorkAngle(shoulderDx,shoulderDy,this.action,mirror)*.7-.28*bend;this.rightArm.rotation=gentleWorkAngle(shoulderDx,shoulderDy,this.action,mirror)-pull*.35;
   }
   if(working&&this.actionTool==='support'){const t=1-this.action/1.3,bend=Math.sin(Math.min(1,t/.3)*Math.PI/2)*(t<.75?1:Math.max(0,(1-t)/.25));this.root.y=13*bend;this.leftLeg.angle=-48*bend;this.rightLeg.angle=42*bend;this.leftLeg.y=-16-5*bend;this.rightLeg.y=-16-5*bend;this.root.rotation=(mirror?-.12:.12)*bend;this.leftArm.rotation=-.65*bend;this.rightArm.rotation=(-.8+Math.sin(t*22)*.22)*bend;}
+  if(working&&(this.actionTool==='milk'||this.actionTool==='shear')){const t=1-this.action/2.2,bend=Math.min(1,t/.15,(1-t)/.15),milk=this.actionTool==='milk';this.root.y=(milk?11:7)*bend;this.leftLeg.angle=(milk?-65:-25)*bend;this.rightLeg.angle=(milk?58:28)*bend;this.root.rotation=(mirror?-.08:.08)*bend;this.leftArm.rotation=(-.7+Math.sin(t*24)*.12)*bend;this.rightArm.rotation=(-.9-Math.sin(t*24)*.16)*bend;}
   this.head.y=-40+(heavy?pose.weight*1.5:0)+(walking?(refined?Math.sin(this.phase)**2*-.3:Math.abs(Math.sin(this.phase))*-.7):0);this.pony.angle=heavy?-pose.weight*(this.style==='refined'?5:9):walking?Math.sin(this.phase)*(this.style==='refined'?6:12):0;this.pony.x=3;if(refined)this.pony.y=this.head.y+1;
-  this.root.scaleX=look.x<0?-.98:1;this.root.scaleY=1;this.root.y=jumping||working&&['harvest','restore','search','support'].includes(this.actionTool)?this.root.y:heavy?Math.max(0,pose.weight)*1.5:refined&&walking?-.4*Math.sin(this.phase)**2:0;
+  this.root.scaleX=look.x<0?-.98:1;this.root.scaleY=1;this.root.y=jumping||working&&['harvest','restore','search','support','milk','shear'].includes(this.actionTool)?this.root.y:heavy?Math.max(0,pose.weight)*1.5:refined&&walking?-.4*Math.sin(this.phase)**2:0;
   this.drawTool();if(this.carrying){this.leftArm.setAngle(-65);this.rightArm.setAngle(65);this.tool.clear();}if(contact)contact();
  }
 }
