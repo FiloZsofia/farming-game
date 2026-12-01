@@ -1988,3 +1988,7 @@ A kecske- és juhikonokhoz igazodva mindhárom tyúkváltozat részletesebb, ara
 A legelő kialakításakor és méretezésekor egy közös bejárhatósági mező ellenőrzi a fűfoltokat, nem foltonként indul teljes útvonalkeresés. A meglévő foltok magassága és legelési napja megmarad, a fák és berendezések továbbra is akadályok. Az állatok célhoz tartó útvonalkeresése a közös rácson célirányos keresést használ. Folyamatban lévő mentés nem indíthat újabb méretezési műveletet.
 
 A változatlan erdei rajz nem épül újra állatgondozás, legelés vagy kifutómentés miatt. Erdei állapot, nap, időjárási mag vagy déli kapufejlesztés változásakor frissül. A roncsok és a ház egyszer kirajzolt képet használnak; a Gazdaudvar kerítésének csak a kapuváltozása igényel új rajzot. A rétegsorrend, megjelenés és életciklus megmarad. Teljesítményellenőrzésnél a mozgás mellett a tényleges mentést is mérni kell; pusztán az új ikon vagy egy statikus kép ellenőrzése nem elegendő.
+
+### Kifutóméretezés gombjai — 2026-12-01
+
+A kerítés húzásának befejezése csak a húzási állapotot és a gombok engedélyezését frissíti, nem cseréli le az ablak DOM-elemeit. Egyéb egérfelengedés sem építi újra az ablakot. Így a Módosítás mentése és a Mégsem gomb pointerdown → pointerup → click sorrendje megmarad. Az otthonválasztó és a mentésgomb között 8 px térköz van. Ezt futó játékban, tényleges egéreseményekkel kell ellenőrizni: a programból hívott click() nem reprodukálja a hibás eseménysorrendet.

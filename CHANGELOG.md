@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A kifutó méretezésének mentése és Mégsem gombja valódi egérkattintással is működik: az egérfelengedés nem hozza létre újra a gombokat a kattintás előtt. Térköz az otthonválasztó és a mentésgomb között.
+
 - Gyorsabb kifutómentés: a legelő fűfoltjai egy közös bejárhatósági vizsgálatot használnak; célirányosabb állati útvonalkeresés, megőrzött legelési állapot.
 - Az állattartási mentések nem építik újra a változatlan erdei tárgyakat. A ház és a roncsok egyszer rajzolt képként jelennek meg; a Gazdaudvar változatlan kerítései nem rajzolódnak újra minden képkockában.
 
