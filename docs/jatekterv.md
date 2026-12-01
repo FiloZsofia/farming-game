@@ -1923,3 +1923,15 @@ Ellenőrzéskor valós mentésbetöltés után, normál ütemben futó játékba
 A Tyúkok, Kecskék és Juhok fülek megmaradnak. Kecskék és juhok alatt három, egymástól függetlenül lenyitható csoport: Közös felszerelések; Kecskék/Juhok berendezései; Kecskék/Juhok rendelése. A közös tárgyak készlete és ára változatlanul azonos, nem kell fajonként megvenni őket. A széna a közös csoportban szerepel. A csoportok nyitottsága vásárláskor és otthonváltáskor megmarad.
 
 A felszereléskártya az előre kiválasztott otthonhoz képest mutatja: Már lehelyezve; N db a Készletben van; Még szükséges. Másik otthonban lehelyezett tárgy nem számít. Új otthon kialakítása külön választható; ilyenkor csak a Készlet számít.
+
+### Mara reggeli ajánlatának időzítése
+
+A Terményátadó fejlesztését kínáló reggelen Mara már Sam közelében vár, és legfeljebb két rövid lépéssel ér oda. Az utolsó 24 játékegységnyi út a valódi, akadályokat elkerülő útvonal vége. A legfeljebb fél másodperces érkezés és mentés alatt a mozgás nem indulhat el; utána a beszélgetés nyílik meg.
+
+A Terményátadó világban látható ládáinak mérete bővítéskor is változatlan. A vásárlóablakban a negyedik oszlop több vízszintes helyet kap, a hosszú nevek pedig kártyán belül törnek.
+
+Mara a fejlesztési beszélgetés lezárásakor a teljes, akadályokat elkerülő útvonalon visszasétál a farmkapuig. Csak ott tűnik el; Sam a beszélgetés után rögtön mozoghat.
+
+### Mozgás közbeni rajzolási teljesítmény
+
+Nagy, változatlan erdei növényzet nem maradhat minden képkockán újra feldolgozott vektoros Graphics. A déli lezárt erdő egyszer kirajzolt RenderTexture, a figyelmeztető felirata továbbra is a közös HTML-szövegrétegen marad. A változó, újragyűjthető erdei és falusi növényzet a frissítési útvonalát megtartja, de kamerán kívüli teljes rétege nem rajzolódik. A kamerához kötött HTML-feliratok és fények ugyanabban a képkockában közösen mérik meg a vásznat és a szülőelemeket, a postrender kamerakövetés megőrzésével.

@@ -6,7 +6,7 @@ import {enableHomestead} from './homestead-migration';
 import {buyStandExpansion,introduceStandUpgrade,standOfferDue,standExpansionIssue} from './stand-expansion';
 import {marketCrateLayout,marketStandFor} from './market-site';
 import {settleStandCollection,transferStand} from './farm-market';
-import {farmProducts} from './farm-products';
+import {farmProducts,farmProductAccount} from './farm-products';
 import {marketLoadingRouteForCrate} from './market-loading';
 function fresh(){const s=enableHomestead(snapshot({x:250,y:194},createClock(10,()=>.5),createGarden()),true);s.economy.gold=1000;s.clearing.wood=100;s.travel.homestead!.stand.upgradeSeen=true;return s;}
 it('adds either three places then the fourth corner, preserving every physical crate in either purchase order',()=>{for(const first of ['left','upper'] as const){let s=fresh();s.travel.homestead!.stand.crates[0]={product:'henEgg',count:12};s=buyStandExpansion(s,first)!;expect(s.travel.homestead!.stand.crates).toHaveLength(12);const stand=s.travel.homestead!.stand,positions=marketCrateLayout(stand);stand.crates=stand.crates.map((_,i)=>({product:farmProducts[i],count:i+1}));const before=structuredClone(stand);s=buyStandExpansion(s,first==='left'?'upper':'left')!;const next=s.travel.homestead!.stand,slots=marketCrateLayout(next);expect(next.crates).toHaveLength(16);positions.forEach((p,i)=>expect(next.crates[slots.findIndex(q=>p.x===q.x&&p.y===q.y)]).toEqual(before.crates[i]));expect(s.economy.gold).toBe(480);expect(s.clearing.wood).toBe(72);expect(validSnapshot(s)).toBe(true);expect(decodeSnapshot(JSON.parse(JSON.stringify(s)))).toEqual(s);expect(buyStandExpansion(s,'left')).toBeNull();}});
@@ -17,14 +17,18 @@ it('rejects forged capacity or flags and keeps ordinary nine-slot saves valid',(
 
 it('keeps decorative woodland crowns outside the full expanded stand without deleting the relocated trees',async()=>{const {relocatedMarketTrees}=await import('./village-layout');expect(relocatedMarketTrees.length).toBeGreaterThan(0);const b=marketStandFor({left:true,upper:true});for(const {from,to}of relocatedMarketTrees){expect(to.kind).toBe(from.kind);expect(to.scale??1).toBe(from.scale??1);const s=to.scale??1;expect(to.x+42*s<=b.left-30||to.x-42*s>=b.right+22||to.y+7*s<=b.top-90||to.y-105*s>=b.bottom+4).toBe(true);}});
 
-it('replays Mara once on the requested farm without changing purchases, stock or resources',()=>{
- const s=buyStandExpansion(buyStandExpansion(fresh(),'left')!,'upper')!;s.farmName='Erdőszéli birtok';const stand=s.travel.homestead!.stand;stand.introductionChecked=true;stand.crates[0]={product:'henEgg',count:12};const before=structuredClone(s);
- introduceStandUpgrade(s);expect(standOfferDue(stand,s.clock.day)).toBe(true);expect(s).toEqual({...before,travel:{...before.travel,homestead:{...before.travel.homestead!,stand:{...before.travel.homestead!.stand,upgradeSeen:false,offerDay:s.clock.day,maraVisitReplay:1}}}});
- expect(validSnapshot(s)).toBe(true);const loaded=decodeSnapshot(JSON.parse(JSON.stringify(s)))!;loaded.travel.homestead!.stand.upgradeSeen=true;introduceStandUpgrade(loaded);expect(standOfferDue(loaded.travel.homestead!.stand,loaded.clock.day)).toBe(false);
- (loaded.travel.homestead!.stand as {maraVisitReplay:number}).maraVisitReplay=2;expect(validSnapshot(loaded)).toBe(false);
+it('replays Mara once, refunds both upgrades and preserves produce through save/load',()=>{
+ const s=buyStandExpansion(buyStandExpansion(fresh(),'left')!,'upper')!;s.farmName='Erdőszéli birtok';s.travel.homestead!.stand.introductionChecked=true;s.travel.homestead!.stand.maraVisitReplay=1;s.travel.homestead!.stand.crates[0]={product:'henEgg',count:12};s.travel.homestead!.stand.crates[9]={product:'henEgg',count:3};
+ introduceStandUpgrade(s);const stand=s.travel.homestead!.stand;expect(standOfferDue(stand,s.clock.day)).toBe(true);expect(stand).toMatchObject({upper:false,left:false,maraVisitReplay:2});expect(stand.crates).toHaveLength(9);expect(stand.crates[0]).toEqual({product:'henEgg',count:15});expect(s.economy.gold).toBe(1000);expect(s.clearing.wood).toBe(100);
+ expect(validSnapshot(s)).toBe(true);const loaded=decodeSnapshot(JSON.parse(JSON.stringify(s)))!;loaded.travel.homestead!.stand.upgradeSeen=true;const before=structuredClone(loaded);introduceStandUpgrade(loaded);expect(loaded).toEqual(before);
+ (loaded.travel.homestead!.stand as {maraVisitReplay:number}).maraVisitReplay=3;expect(validSnapshot(loaded)).toBe(false);
+});
+it('returns produce from removed slots to inventory when the nine retained slots are full',()=>{
+ const s=buyStandExpansion(buyStandExpansion(fresh(),'left')!,'upper')!;s.farmName='Erdőszéli birtok';s.travel.homestead!.stand.crates=farmProducts.slice(0,16).map(product=>({product,count:2}));introduceStandUpgrade(s);expect(s.travel.homestead!.stand.crates).toHaveLength(9);expect(validSnapshot(s)).toBe(true);expect(s.travel.homestead!.stand.crates.filter(Boolean)).toHaveLength(9);
+ for(const product of farmProducts.slice(9,16)){const account=farmProductAccount(s,product);expect(account.counts[account.key]).toBeGreaterThanOrEqual(2);}
 });
 it('does not replay on other farms or prematurely introduce Mara to new farms',()=>{
  const other=fresh();other.farmName='Másik farm';other.travel.homestead!.stand.introductionChecked=true;const before=structuredClone(other);introduceStandUpgrade(other);expect(other).toEqual(before);
- const starting=fresh();starting.farmName='Erdőszéli birtok';delete starting.travel.homestead!.stand.upgradeSeen;introduceStandUpgrade(starting);expect(starting.travel.homestead!.stand.maraVisitReplay).toBe(1);expect(standOfferDue(starting.travel.homestead!.stand,starting.clock.day)).toBe(false);
+ const starting=fresh();starting.farmName='Erdőszéli birtok';delete starting.travel.homestead!.stand.upgradeSeen;introduceStandUpgrade(starting);expect(starting.travel.homestead!.stand.maraVisitReplay).toBe(2);expect(standOfferDue(starting.travel.homestead!.stand,starting.clock.day)).toBe(false);
  starting.travel.homestead!.stand.upgradeSeen=true;introduceStandUpgrade(starting);expect(starting.travel.homestead!.stand.upgradeSeen).toBe(true);
 });

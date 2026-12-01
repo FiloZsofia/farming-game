@@ -9,3 +9,10 @@ export function maraVisitRoute(s:Snapshot,from:P,actor:P){const bounds=farmBound
  return null;
 }
 export function visitRoutePoint(route:readonly P[],distance:number){let p=route[0];for(let i=1;i<route.length;i++){const q=route[i],d=Math.hypot(q.x-p.x,q.y-p.y);if(distance<=d)return{x:p.x+(q.x-p.x)*distance/(d||1),y:p.y+(q.y-p.y)*distance/(d||1)};distance-=d;p=q;}return {...p};}
+
+/** Mara is already waiting nearby at daybreak; show only the last one or two steps. */
+export function nearbyVisitRoute(route:readonly P[],steps=24){
+ let remaining=steps;
+ for(let i=route.length-1;i>0;i--){const end=route[i],start=route[i-1],length=Math.hypot(end.x-start.x,end.y-start.y);if(length>remaining)return[{x:end.x+(start.x-end.x)*remaining/length,y:end.y+(start.y-end.y)*remaining/length},...route.slice(i)];remaining-=length;}
+ return route.map(p=>({...p}));
+}

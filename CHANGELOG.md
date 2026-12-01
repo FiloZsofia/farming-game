@@ -2,8 +2,15 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Séta/futás közbeni rajzolási terhelés csökkentése: a déli erdő lezáró fasora egyszer kirajzolt képként készül, a kamerán kívüli erdei tárgyak rajzolása kimarad, a feliratok és fények közösen használják a képkocka vászonméreteit.
+
+- Kidolgozottabb közös szénaikon: térbeli szénabála, kötéllel és külön látható szálakkal a boltokban és a Készletben.
+
+- Mara a Terményátadó reggeli fejlesztési ajánlatánál már Sam közelében vár, csak az utolsó két lépést teszi meg; a rövid érkezés alatt Sam nem indulhat el. Beszélgetés után Mara a farmkapuig sétál, és csak ott tűnik el.
+- A bővített Terményátadó ablaka több helyet ad a negyedik oszlopnak; a hosszú terménynevek a kártyán belül törnek. A világban álló ládák mérete változatlan.
+
 - Gazdaudvar: a kecskék és juhok közös felszerelései, saját berendezései és rendelései külön lenyitható csoportban. A kiválasztott otthonhoz tartozó felszereléseken lehelyezett, Készletben lévő vagy még szükséges állapotjelzés.
-- Kérésre az Erdőszéli birtokon egyszer megismétlődik Mara Terményátadó-fejlesztési látogatása, a megvett fejlesztések és minden készlet megtartásával.
+- Kérésre az Erdőszéli birtokon újra megismétlődik Mara Terményátadó-fejlesztési látogatása. Az új próba a már megvett bővítéseket visszaállítja megvásárolhatóra, visszaadja a gold- és faköltségüket, és megtartja az átadóban tárolt árukat.
 
 - Rövidebb, pontosított Szénarács, Nagy itató és Árnyékoló leírások. A nagyállatos berendezések külön, felismerhető tárgyikonokat kaptak a korábbi hasonló rajzok helyett.
 

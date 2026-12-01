@@ -1,3 +1,4 @@
+import {cullWorldGraphics,pointLayerBounds} from './world-cull';
 import {villageShopDecor} from './village-shop-decor';
 import {drawAnimalShopFront} from './animal-shop-exterior';
 import {drawShrubLeaf} from './foliage-leaf';
@@ -115,5 +116,5 @@ export function drawForage(scene:Phaser.Scene,picked:Record<string,number>,day:n
   const leaves=[[-6,-14,-2.4],[2,-14,-.7],[10,-10,-.5],[-12,-8,-2.6],[-4,-8,-.7],[5,-7,-2.3],[13,-3,-.4],[-12,-1,-2.8],[-5,-2,-.6],[3,-1,-2.5],[9,3,-.4],[-5,3,-2.7],[1,4,-.5]];
   for(let i=0;i<leaves.length;i++){const [dx,dy,a]=leaves[i];drawShrubLeaf(g,b.x+dx,b.y+dy,a,dy< -4,i%3===0?1.5:1.35);}
   if(forageReady({picked,weatherSeed},b.id,day))for(const[dx,dy]of [[-10,-5],[2,-12],[10,-4],[-3,0]]){g.fillStyle(0x565b84).fillCircle(b.x+dx,b.y+dy,3);g.fillStyle(0xa8a9c7).fillCircle(b.x+dx-1,b.y+dy-1,.8);g.lineStyle(.6,0x3c456b).strokeCircle(b.x+dx,b.y+dy,3);}}
- return g;
+ return cullWorldGraphics(g,pointLayerBounds(layout.bushes));
 }

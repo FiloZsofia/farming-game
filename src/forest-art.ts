@@ -1,3 +1,4 @@
+import {cullWorldGraphics,pointLayerBounds} from './world-cull';
 import {drawBrookBed,drawBrookMouth} from './brook-art';
 import {marketRoadContains} from './market-trial-route';
 import {natureSites,natureReady} from './nature-resources';
@@ -37,7 +38,7 @@ export function drawForestObjects(scene:Phaser.Scene,f:Forest,day:number,weather
   {for(const [dx,dy,w,h,c]of [[-8,2,17,10,0xa7a99b],[7,0,14,11,0x89998e],[0,-5,12,8,0xc4c5b2]]){g.fillStyle(c).fillEllipse(p.x+dx,p.y+dy,w,h);g.lineStyle(.8,0xd9d4b9).lineBetween(p.x+dx-w*.25,p.y+dy-2,p.x+dx+2,p.y+dy-3);}g.lineStyle(1.2,0x67949a,.7).lineBetween(p.x-12,p.y+5,p.x-6,p.y+5).lineBetween(p.x+5,p.y+5,p.x+12,p.y+5);}
  }
  if(!f.stick){g.lineStyle(4,0x715238).strokePoints([{x:walkingStick.x-20,y:walkingStick.y+4},{x:walkingStick.x+12,y:walkingStick.y-4},{x:walkingStick.x+22,y:walkingStick.y-13}]);g.lineStyle(1,0xc6aa78).lineBetween(walkingStick.x-18,walkingStick.y+2,walkingStick.x+12,walkingStick.y-6);}
- return g;
+ return cullWorldGraphics(g,pointLayerBounds([...forestPlants,...natureSites,walkingStick]));
 }
 
 export function drawForestHerb(g:Phaser.GameObjects.Graphics,p:{x:number;y:number;kind:Herb}){

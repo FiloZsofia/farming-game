@@ -1,0 +1,3 @@
+import {expect,it} from 'vitest';
+import {pointLayerBounds,worldBoundsVisible} from './world-cull';
+it('keeps full plant silhouettes visible at viewport edges and culls distant forest geometry',()=>{const bounds=pointLayerBounds([{x:-500,y:800},{x:-200,y:1000}],50);expect(worldBoundsVisible(bounds,{left:0,right:800,top:0,bottom:600})).toBe(false);expect(worldBoundsVisible(bounds,{left:-150,right:500,top:750,bottom:1000})).toBe(true);expect(worldBoundsVisible(bounds,{left:-149,right:500,top:750,bottom:1000})).toBe(false);expect(worldBoundsVisible(bounds,{left:-600,right:-400,top:1050,bottom:1200})).toBe(true);});

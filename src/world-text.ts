@@ -1,3 +1,4 @@
+import {overlayRect} from './world-overlay-metrics';
 import Phaser from 'phaser';
 // Keep Phaser positioning, bounds and input, but let the browser rasterize letters
 // at the display's native density instead of magnifying the pixel-art canvas.
@@ -8,7 +9,7 @@ function textLayer(scene:Phaser.Scene){
  const layer=document.createElement('div');layer.className='world-text-layer';layer.setAttribute('aria-hidden','true');scene.game.canvas.parentElement!.insertAdjacentElement('afterend',layer);
  const entries=new Set<Entry>();
  const sync=()=>{
-  const camera=scene.cameras.main,rect=scene.game.canvas.getBoundingClientRect(),sx=rect.width/scene.scale.width,sy=rect.height/scene.scale.height;
+  const camera=scene.cameras.main,rect=overlayRect(scene),sx=rect.width/scene.scale.width,sy=rect.height/scene.scale.height;
   for(const entry of entries){
    const {text,label}=entry;let visible=text.visible&&Boolean(text.text)&&camera.visible&&!(text.cameraFilter&camera.id),alpha=text.alpha*camera.alpha;
    for(let parent=text.parentContainer;parent;parent=parent.parentContainer){visible=visible&&parent.visible&&!(parent.cameraFilter&camera.id);alpha*=parent.alpha;}

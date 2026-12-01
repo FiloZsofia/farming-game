@@ -58,3 +58,26 @@ A leírás- és ikonjavítás után: 106 tesztfájlban 704 sikeres teszt, sikere
 - Asztali és 390 px széles nézet képe: `gazdaudvar-three-equipment-groups.png`, `gazdaudvar-grouped-goat-equipment.png`, `gazdaudvar-grouped-equipment-mobile.png`.
 - Az Erdőszéli birtok kért egyszeri Mara-ismétlése a normál betöltés során élesedik. Automatikus teszt ellenőrzi a megvett két fejlesztés, rekesztartalom, gold és fa változatlanságát, a mentés JSON-visszatöltését és az újraismétlés kizárását. Más farmon és új játékban nincs korai új látogatás. A valódi böngészős mentés közvetlenül nem lett módosítva.
 - Kötelező végső ellenőrzés: 706 teszt / 106 fájl; production build.
+
+## Rövid reggeli érkezés és hosszú terménynevek
+
+- Mara elkülönített böngészős próbában már az érkezés elején Sam mellett állt (46 játékegység távolság), az utolsó 24 egységes szakasz után a beszélgetés megnyílt. Az érkezési mozgásvédelem csak a rövid út és mentés idején aktív.
+- Az útvonalteszt sarkon átvezető út esetén is ellenőrzi a 24 egységes véget és az eredeti út változatlanságát.
+- Teljesen bővített átadóval a Metélőhagyma neve asztali és 390 px széles nézetben is a kártyán belül marad. A ládarács négy oszlopa és négy sora megmarad, a világban álló láda rajza és helyosztása változatlan.
+- Képek: `mara-waiting-near-sam-morning.png`, `stand-expanded-full-width-labels.png`, `stand-expanded-labels-mobile.png`.
+
+- A közös `animalHay` SVG felismerhető, térbeli kötözött szénabálát mutat. A Marás vásárlóablak képe: `mara-detailed-hay-bale-icon.png`; minden használati hely ugyanazt a közös ikont kapja.
+
+## Újabb kérés: teljes vásárlási próba az Erdőszéli birtokon
+
+A korábbi, fejlesztéseket megtartó ismétlést a felhasználó új kérése felülírja: a következő egyszeri visszaállítás a megvett sor/oszlop fejlesztést is eltávolítja, és fejlesztésenként 260 goldot, 14 fát ad vissza. A kilenc eredeti rekesz terményei helyben maradnak; a levett rekeszek tartalma összevonásra kerül vagy üres rekeszbe kerül, és csak helyhiánynál kerül a Készletbe. A mentett egyszeri jelző akadályozza az újabb visszaállítást/visszatérítést. Más farm változatlan.
+
+A böngészőben Mara a beszélgetés után látható maradt, végigsétált a teljes útvonalon, és csak a (170,620) farmkapunál tűnt el. A visszasétálás alatt az érkezési mozgásvédelem már inaktív. Kép: `mara-walking-back-to-farm-gate.png`.
+
+## Mozgás közbeni terhelés — végső ellenőrzés
+
+A natív Chromium CPU-profil és Graphics-mérés a déli lezáró erdőnél 594136 rajzolási utasítást talált, amelyek a farmon állva is minden képkockában feldolgozódtak. A végső nézetben a fasor RenderTexture és HTML-felirat: nem marad benne nagy vektoros Graphics. A begyűjthető erdei/falusi réteg kamerán kívül kihagyható, és megmarad a teljes növényalakot tartalmazó ráhagyás. A fények és feliratok vászon/szülő mérései képkockánként közösek.
+
+Az elkülönített, mentésvédett natív Chromium próbában séta és futás közben is változott Sam helye, a gyorsítótárazott déli határ képen ellenőrizve (`south-woodland-cached-rendering.png`). A felhőkörnyezet szoftveres grafikus renderelése nem alkalmas a játékos saját gépén várható FPS igazolására; a terhelési ok megszüntetése igazolt, általános simaságot ez a mérés nem bizonyít.
+
+Végső ellenőrzés az összes fenti módosításon: **709 teszt / 107 fájl sikeres**, production build sikeres.
