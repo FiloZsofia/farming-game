@@ -1531,6 +1531,7 @@ class Farm extends Phaser.Scene {
  }
  private async doWork(){
   if(this.pondBuilder?.active)return;
+  if(this.tool==='crowbar'&&this.canInteract()&&this.target){const p={x:this.target.x+TILE/2,y:this.target.y+TILE/2};if(this.gardenController?.pointer(p)||this.tryPickupPlaced(p))return;}
 
   if(this.canInteract()&&this.livestock?.interact(this.forestClick??undefined))return;
   if(this.canInteract()&&this.farmMarket?.interact())return;
@@ -1630,13 +1631,13 @@ class Farm extends Phaser.Scene {
   });
   this.input.on('pointermove',(pointer:Phaser.Input.Pointer)=>{if(this.noahChapter?.labActive)return;
     if(!this.ready||dialogue.open)return;
-    const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);if(this.livestock?.active){this.livestock.move(point);return;}if(this.pondBuilder?.active){this.pondBuilder.move(point);return;}this.gardenController?.movePreview(point);if(pointer.wasTouch)return;this.target=this.placing==='goldfish'||this.placing==='carp'?{x:point.x-TILE/2,y:point.y-TILE/2}:targetTile(point.x,point.y,this.garden.plots);
+    const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);if(this.tool==='crowbar'&&this.canInteract()&&(this.gardenController?.pointer(point,pointer.wasTouch)||this.tryPickupPlaced(point)))return;if(this.livestock?.active){this.livestock.move(point);return;}if(this.pondBuilder?.active){this.pondBuilder.move(point);return;}this.gardenController?.movePreview(point);if(pointer.wasTouch)return;this.target=this.placing==='goldfish'||this.placing==='carp'?{x:point.x-TILE/2,y:point.y-TILE/2}:targetTile(point.x,point.y,this.garden.plots);
   });
   this.input.on('pointerup',()=>{this.pondBuilder?.endPointer();this.gardenController?.endPointer();});
   this.input.on('pointerupoutside',()=>{this.pondBuilder?.endPointer();this.gardenController?.endPointer();});
   this.input.on('pointerdown',(pointer:Phaser.Input.Pointer)=>{if(this.relocation?.active&&this.canInteract()){this.relocation.move(this.cameras.main.getWorldPoint(pointer.x,pointer.y));void this.relocation.confirm();return;}
     if(!this.ready||dialogue.open||this.noahChapter?.labActive||pointer.button!==0)return;
-    const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);if(this.livestock?.active){this.livestock.pointer(point);return;}if(this.pondBuilder?.active){if(!(pointer.event.target as HTMLElement)?.closest('.pond-builder-panel'))this.pondBuilder.pointer(point);return;}if(this.canInteract()&&this.livestock?.interact(point))return;if(this.canInteract()&&(this.farmMarket?.interact(point)||this.gardenController?.pointer(point,pointer.wasTouch)))return;if(journalHelpPending(this.story,this.clock.day)&&Math.hypot(point.x-farmLayout.journal.x-9,point.y-farmLayout.journal.y-7)<=36){this.openJournalHelp();return;}this.target=this.placing==='goldfish'||this.placing==='carp'?{x:point.x-TILE/2,y:point.y-TILE/2}:targetTile(point.x,point.y,this.garden.plots);if(!this.placing&&this.canInteract()&&this.gatherTargetWeed(point))return;if(inForest(this.actor.x,this.actor.y)||this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)){const d=Math.hypot(point.x-this.actor.x,point.y-this.actor.y)||1;this.direction={x:(point.x-this.actor.x)/d,y:(point.y-this.actor.y)/d};}this.forestClick=point;void this.doWork();this.forestClick=null;
+    const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);if(this.tool==='crowbar'&&this.canInteract()&&(this.gardenController?.pointer(point,pointer.wasTouch)||this.tryPickupPlaced(point)))return;if(this.livestock?.active){this.livestock.pointer(point);return;}if(this.pondBuilder?.active){if(!(pointer.event.target as HTMLElement)?.closest('.pond-builder-panel'))this.pondBuilder.pointer(point);return;}if(this.canInteract()&&this.livestock?.interact(point))return;if(this.canInteract()&&(this.farmMarket?.interact(point)||this.gardenController?.pointer(point,pointer.wasTouch)))return;if(journalHelpPending(this.story,this.clock.day)&&Math.hypot(point.x-farmLayout.journal.x-9,point.y-farmLayout.journal.y-7)<=36){this.openJournalHelp();return;}this.target=this.placing==='goldfish'||this.placing==='carp'?{x:point.x-TILE/2,y:point.y-TILE/2}:targetTile(point.x,point.y,this.garden.plots);if(!this.placing&&this.canInteract()&&this.gatherTargetWeed(point))return;if(inForest(this.actor.x,this.actor.y)||this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)){const d=Math.hypot(point.x-this.actor.x,point.y-this.actor.y)||1;this.direction={x:(point.x-this.actor.x)/d,y:(point.y-this.actor.y)/d};}this.forestClick=point;void this.doWork();this.forestClick=null;
   });
   this.actor=this.add.container(START.x,START.y).setScale(SAM_DISPLAY_SCALE).setDepth(100);
   this.shadow=this.add.ellipse(0,0,20,7,0x35442e,0.25);this.actor.add(this.shadow);

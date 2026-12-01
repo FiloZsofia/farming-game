@@ -12,6 +12,9 @@ export function maraVillageReturn(t:number):MarketPose{
  const k=(u-split)/(1-split),v=1-k;
  return{x:v*v*v*1040+3*v*v*k*900+3*v*k*k*845+k*k*k*845,y:v*v*v*marketRoadY+3*v*v*k*marketRoadY+3*v*k*k*770+k*k*k*850,heading:Math.atan2((3*v*v*(marketRoadY-marketRoadY)+6*v*k*(770-marketRoadY)+3*k*k*(850-770))/.48,3*v*v*(900-1040)+6*v*k*(845-900))};
 }
+// Leave the village bay on the same road, then join the farm's existing left-to-right run offscreen.
+export function maraVillageDeparture(t:number):MarketPose{const pose=maraVillageReturn(1-Math.max(0,Math.min(1,t)));return {...pose,heading:pose.heading+Math.PI};}
+export function maraMorningWalk(from:{x:number;y:number}){return [{x:from.x,y:from.y},...maraVillageWalk.slice(0,-1).reverse()];}
 const returnPoses=Array.from({length:101},(_,i)=>maraVillageReturn(i/100));
 export function nurseryTreeClear(x:number,y:number,scale=1){
  // Reserve the complete canopy around the glasshouse, bay, pedestrian exit and shrubs.

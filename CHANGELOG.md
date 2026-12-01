@@ -2,6 +2,12 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A Terményátadó ponyvája eltakarja a mögötte álló Samet közeli gyümölcsfánál is. Bontóvassal az átadó mögötti fa kattintással és F-fel visszavehető; a fa látható lombja is kijelölhető.
+
+
+- Mara az első két percben a falusi beállónál bokrot nyír és megszólítható; induláskor az autóhoz sétál, beszáll, majd a farmhoz továbbra is balról érkezik. Napközben a Terményátadóból a fuvar alatt is elérhető a beszélgetése és vásárlása.
+
+
 - Teljes ágyások és gyümölcsfák áthelyezése Bontóvassal a Készleten keresztül, növények, termés, kor, gondozás és ágyásberendezések megőrzésével; menthető, megszakítható lehelyezés.
 - Az átadóbővítés akadályai valódi nevükkel és áthelyezési útmutatóval jelennek meg. A bal oszlop visszavonásakor a kerítés azonnal visszaáll; a környező fák megmaradnak.
 

@@ -1953,3 +1953,13 @@ A foglalt bővítési sávba nem készül átadó: az akadály megnevezése megj
 A teljes ágyás és az elültetett gyümölcsfa Bontóvassal a Készletbe vehető, majd az **Elhelyezem** gombbal új helyre rakható. Minden példány külön készlethelyet foglal. A növényeket, termést, kort és gondozási állapotot megőrizzük; a Készletben töltött idő alatt növekedésük és a termés öregedése szünetel. Az ágyással együtt mozog a jelölő, az öntöző és minden megépített támasz. A korai történeti vadvirágok és megfigyeléseik sem veszhetnek el. Mégsem, hibás hely vagy újratöltés nem fogyasztja el a felvett példányt; áthelyezésért nem jár új jártasságpont.
 
 A Terményátadó bővítésének akadályszövege a valódi nevet mondja, például körtefa, komposztáló vagy a társítás neve. Utána: **„Bontóvassal áthelyezheted, utána tudsz bővíteni.”** A játékos fáját nem távolítjuk el automatikusan. Visszavonáskor a kerítés azonnal visszaépül. A környező erdei fák megmaradnak; a fuvarút miatt korábban áthelyezett fák nem kerülhetnek vissza az autó útjába.
+
+### Mara napközbeni elérhetősége — 2026-12-01
+
+A Terményátadó **Beszélgetés Marával** gombja napközben mindig elérhető: a reggeli 2:00-s érkezés előtt és a fuvar közben is. A közös Mara-beszélgetésből a Vásárlás megnyitható, a rendelés továbbra is másnap érkezik. A Terményátadónál az elérhetőség nem függ Mara világban látható alakjától. Az első két percben Mara a megszokott falusi beállóban parkoló autója mellett bokrot nyír, és személyesen is megszólítható. Induláskor a bokroktól az autó ajtajához sétál, beszáll, majd kihajt a látható területről. A farmhoz a korábban elfogadott balról jobbra vezető fuvarútvonalon érkezik. A reggeli jelenet újratöltés és napváltás után is megjelenik. Éjszaka a korábbi szabály marad: amíg Mara még látható, elérhető a beszélgetés, miután bement, nem.
+
+### Átadó mögötti takarás és Bontóvas — 2026-12-01
+
+Az átadó északi oldalán álló Samet a ponyva és a tartószerkezet takarja, minden bővítési méretnél. A közeli gyümölcsfa mélységrendje nem írhatja ezt felül. Elöl és a ponyván kívül Sam látható marad.
+
+Bontóvasnál a tárgyfelvétel megelőzi az átadó és más közeli interakciók megnyitását, kattintásra és F-re is. Gyümölcsfa a látható törzsére vagy lombjára kattintva kiválasztható; Samnek továbbra is a törzs közelében kell állnia. A lomb kijelölhetősége nem változtatja meg a talajszinti ütközést vagy az építési szabályokat.

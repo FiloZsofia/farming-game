@@ -1,3 +1,4 @@
+import {orchardTreeHit} from './orchard-growth';
 import {packRelocation,bedName,orchardNames} from './relocation';
 import type {Snapshot} from './storage';
 import {packMachine,blueprintNames} from './crafting';
@@ -10,6 +11,7 @@ export function placedItemAt(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePl
  for(const b of s.travel.homestead?.garden.beds??[])items.push({kind:'bed',index:b.id,x:Math.max(b.area.x,Math.min(b.area.x+b.area.w,p.x)),y:Math.max(b.area.y,Math.min(b.area.y+b.area.h,p.y)),name:bedName(b)});
  s.travel.estate.trees.forEach((t,index)=>items.push({kind:'orchardTree',index,x:t.x,y:t.y,name:orchardNames[t.kind]}));
  if(s.story.birdhouse)items.push({kind:'birdhouse',index:0,...s.story.birdhouse,name:'Madárodú'});
+ const visibleTree=items.filter(t=>t.kind==='orchardTree'&&orchardTreeHit(s.travel.estate.trees[t.index],s.clock.day,p)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(visibleTree)return visibleTree;
  return items.filter(t=>Math.hypot(t.x-p.x,t.y-p.y)<28).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
 }
 export function pickPlacedItem(s:Snapshot,t:PlacedItem,runtime?:RuntimePlacedItems):{state:Snapshot}|{error:string}{
