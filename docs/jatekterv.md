@@ -1956,10 +1956,16 @@ A Terményátadó bővítésének akadályszövege a valódi nevet mondja, péld
 
 ### Mara napközbeni elérhetősége — 2026-12-01
 
-A Terményátadó **Beszélgetés Marával** gombja napközben mindig elérhető: a reggeli 2:00-s érkezés előtt és a fuvar közben is. A közös Mara-beszélgetésből a Vásárlás megnyitható, a rendelés továbbra is másnap érkezik. A Terményátadónál az elérhetőség nem függ Mara világban látható alakjától. Az első két percben Mara a megszokott falusi beállóban parkoló autója mellett bokrot nyír, és személyesen is megszólítható. Induláskor a bokroktól az autó ajtajához sétál, beszáll, majd kihajt a látható területről. A farmhoz a korábban elfogadott balról jobbra vezető fuvarútvonalon érkezik. A reggeli jelenet újratöltés és napváltás után is megjelenik. Éjszaka a korábbi szabály marad: amíg Mara még látható, elérhető a beszélgetés, miután bement, nem.
+A Terményátadó **Beszélgetés Marával** gombja napközben mindig elérhető: a reggeli 2:00-s érkezés előtt és a fuvar közben is. A közös Mara-beszélgetésből a Vásárlás megnyitható, a rendelés továbbra is másnap érkezik. A Terményátadónál az elérhetőség nem függ Mara világban látható alakjától. Reggel, a fuvar indulásáig Mara a megszokott falusi beállóban parkoló autója mellett bokrot nyír, és személyesen is megszólítható. Induláskor a bokroktól az autó ajtajához sétál, beszáll, majd kihajt a látható területről. A farmhoz a korábban elfogadott balról jobbra vezető fuvarútvonalon érkezik. A reggeli jelenet újratöltés és napváltás után is megjelenik. Éjszaka a korábbi szabály marad: amíg Mara még látható, elérhető a beszélgetés, miután bement, nem.
 
 ### Átadó mögötti takarás és Bontóvas — 2026-12-01
 
 A ponyva külön rajzrétegként a fákkal és szereplőkkel közös, talajhely szerinti mélységrendbe tartozik, minden bővítési méretnél. A mögötte álló fa törzse és Sam takarásba kerül; az előtte álló fa lombja viszont a ponyva előtt marad. Nem a szereplő vagy a tárgy típusa, hanem a törzs/talp talajhelye dönti el a sorrendet. A rakodóoldalon Mara és a rakomány autóhoz viszonyított takarása megmarad.
 
 Bontóvasnál a tárgyfelvétel megelőzi az átadó és más közeli interakciók megnyitását, kattintásra és F-re is. Gyümölcsfa a látható törzsére vagy lombjára kattintva kiválasztható; Samnek továbbra is a törzs közelében kell állnia. A lomb kijelölhetősége nem változtatja meg a talajszinti ütközést vagy az építési szabályokat.
+
+### Mara 2:00-s érkezése — 2026-12-01
+
+A napi **2:00 az átadó melletti beállóba érkezés időpontja**, nem az indulásé. Mara a bokroktól az autóig tartó séta, a beszállás és mindkét útszakasz idejével korábban indul. A reggeli bokornyírás, a természetes indulás és a balról történő érkezés megmarad. Az utazás a játék óráját követi; ritkább képkockafrissítés nem nyújtja meg a fuvarutat. Sam előtt az autó továbbra is lelassít és megáll.
+
+Az átadó csak a tényleges megérkezéskor rögzíti az elszállítandó árut és kezdi a rakodást; indulás után is bepakolható az addig összegyűlt termény. Út közbeni mentés betöltése nem indítja újra az utat, a már elkezdett rakodást pedig a beállóból folytatja, ismételt elszámolás nélkül.

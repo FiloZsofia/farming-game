@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Mara korábban indul a bokroktól, hogy 2:00-ra az átadóhoz érjen. A ritkább képkockafrissítés és az út közbeni újratöltés nem indít új késést; az érkezésig még bepakolható áru a fuvarba kerül.
+
+
 - A Terményátadó ponyvája a fákkal és szereplőkkel közös, talajhely szerinti rajzsorrendet használ: a hátul álló fát takarja, az elöl álló fa a ponyva előtt marad. Mind a négy átadóméretnél ellenőrizve.
 
 

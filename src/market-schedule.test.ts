@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {marketDepartureTime,morningJourneyAt,morningJourneyStages} from './market-schedule';
+import {ornamentalShrubs} from './nursery-grounds';
+import {MARA_ARRIVAL_SECONDS,transferStand} from './farm-market';
+import {snapshot} from './storage';
+import {createClock} from './clock';
+import {createGarden} from './gardening';
+import {enableHomestead} from './homestead-migration';
+it('leaves either shrub early enough to complete walking, boarding and both drives by 2:00',()=>{for(const shrub of ornamentalShrubs){const from={x:954,y:shrub.y+19},departure=marketDepartureTime(from),duration=morningJourneyStages(from).reduce((n,s)=>n+s.seconds,0);expect(departure).toBeGreaterThan(90);expect(departure).toBeLessThan(110);expect(departure+duration).toBeCloseTo(MARA_ARRIVAL_SECONDS);expect(morningJourneyAt(departure,from)).toEqual({flow:'morningToTruck',elapsed:0});expect(morningJourneyAt(119.99,from).flow).toBe('arriving');expect(morningJourneyAt(120,from)).toEqual({flow:'collecting',elapsed:0});}});
+it('restores a trip already in progress and an already reached stand without replaying the morning walk',()=>{const from={x:954,y:905};expect(morningJourneyAt(110,from).flow).toBe('morningDepart');expect(morningJourneyAt(119,from).flow).toBe('arriving');for(const late of [120,139,220])expect(morningJourneyAt(late,from)).toEqual({flow:'collecting',elapsed:0});});
+it('still accepts goods before the scheduled arrival instead of locking the stand at departure',()=>{const s=enableHomestead(snapshot({x:70,y:560},createClock(10,()=>.5),createGarden()),true);s.clock.elapsed=115;s.travel.estate.produce.apple=3;const next=transferStand(s,'apple',3,true);expect(next).toBeTruthy();expect(next!.travel.homestead!.stand.pendingDay).toBeNull();expect(next!.travel.homestead!.stand.crates.some(c=>c?.product==='apple'&&c.count===3)).toBe(true);});
