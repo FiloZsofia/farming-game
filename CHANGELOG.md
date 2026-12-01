@@ -2,6 +2,10 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Teljes ágyások és gyümölcsfák áthelyezése Bontóvassal a Készleten keresztül, növények, termés, kor, gondozás és ágyásberendezések megőrzésével; menthető, megszakítható lehelyezés.
+- Az átadóbővítés akadályai valódi nevükkel és áthelyezési útmutatóval jelennek meg. A bal oszlop visszavonásakor a kerítés azonnal visszaáll; a környező fák megmaradnak.
+
+
 - A Terményátadó a bal felső rekesztől, látható sorrendben töltődik; a már bent lévő áruk is rendeződnek. Mara bővítései külön-külön visszavonhatók teljes gold- és favisszatérítéssel, az áru megőrzésével, majd újra megvehetők. Pontosabb foglaltsági ellenőrzés és indoklás építéskor.
 - Kidolgozottabb faragott tyúkdísz a Gazdaudvar falán; Mara leengedett, természetesebb szabad kéztartása séta közben.
 

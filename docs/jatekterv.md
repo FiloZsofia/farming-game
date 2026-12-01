@@ -1947,3 +1947,9 @@ A felső sor és a bal oldali oszlop külön visszavonható Mara vásárlási ab
 A rekeszek a látható bal felső saroktól, soronként töltődnek; a meglévő halmok betöltéskor és fejlesztéskor is ebbe a sorrendbe kerülnek, mennyiségváltozás nélkül. Ez felülírja a korábbi, fejlesztés után is az eredeti fizikai rekeszhelyet előnyben részesítő pakolást. A világ és az ablak ugyanazt a rekeszállapotot mutatja.
 
 A foglalt bővítési sávba nem készül átadó: az akadály megnevezése megjelenik, gold és fa nem vonódik le, tárgy nem törlődik vagy mozdul el automatikusan. Talajon elfoglalt területet vizsgálunk; a gyümölcsfa lombja és a gaz nem akadály.
+
+### Ágyások és gyümölcsfák áthelyezése — 2026-12-01
+
+A teljes ágyás és az elültetett gyümölcsfa Bontóvassal a Készletbe vehető, majd az **Elhelyezem** gombbal új helyre rakható. Minden példány külön készlethelyet foglal. A növényeket, termést, kort és gondozási állapotot megőrizzük; a Készletben töltött idő alatt növekedésük és a termés öregedése szünetel. Az ágyással együtt mozog a jelölő, az öntöző és minden megépített támasz. A korai történeti vadvirágok és megfigyeléseik sem veszhetnek el. Mégsem, hibás hely vagy újratöltés nem fogyasztja el a felvett példányt; áthelyezésért nem jár új jártasságpont.
+
+A Terményátadó bővítésének akadályszövege a valódi nevet mondja, például körtefa, komposztáló vagy a társítás neve. Utána: **„Bontóvassal áthelyezheted, utána tudsz bővíteni.”** A játékos fáját nem távolítjuk el automatikusan. Visszavonáskor a kerítés azonnal visszaépül. A környező erdei fák megmaradnak; a fuvarút miatt korábban áthelyezett fák nem kerülhetnek vissza az autó útjába.

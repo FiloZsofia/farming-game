@@ -1,3 +1,6 @@
+import {bedName,orchardNames} from './relocation';
+import {blueprintNames,type Blueprint} from './crafting';
+import {pathMaterials} from './garden-path';
 import {canCarryChange} from './chests';
 import {pathFootprint,polygonsOverlap,rectanglePolygon} from './garden-path-footprint';
 import {bedMarkerGroundBounds} from './bed-marker-layout';
@@ -52,10 +55,10 @@ export function retractStandExpansion(source:Snapshot,direction:StandDirection):
 export function standExpansionIssue(source:Snapshot,direction:StandDirection){
  const old=source.travel.homestead?.stand;if(!old)return 'Nincs terményátadó.';
  const before=marketStandFor(old),after=marketStandFor({...old,[direction]:true}),strip=direction==='left'?{x:after.left,y:after.top,w:before.left-after.left,h:after.bottom-after.top}:{x:after.left,y:after.top,w:after.right-after.left,h:before.top-after.top};
- const boxes=[...(source.travel.homestead?.garden.beds.map(b=>({...b.area,name:'ágyás'}))??[]),...(source.skill.chests?.placed.map(p=>({x:p.x-20,y:p.y-20,w:40,h:30,name:'tároló'}))??[]),...(source.travel.crafting?.machines.map(p=>({x:p.x-22,y:p.y-18,w:44,h:36,name:'berendezés'}))??[]),...source.travel.estate.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12,name:'fatörzs'})),...(source.travel.livestock?.pens.map(p=>{const points=[p.coop,...p.boundary];return {x:Math.min(...points.map(p=>p.x))-8,y:Math.min(...points.map(p=>p.y))-8,w:Math.max(...points.map(p=>p.x))-Math.min(...points.map(p=>p.x))+16,h:Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y))+16,name:'állatok otthona'};})??[])];
+ const boxes=[...(source.travel.homestead?.garden.beds.map(b=>({...b.area,name:bedName(b)}))??[]),...(source.skill.chests?.placed.map(p=>({x:p.x-20,y:p.y-20,w:40,h:30,name:'tárolóláda'}))??[]),...(source.travel.crafting?.machines.map(p=>({x:p.x-22,y:p.y-18,w:44,h:36,name:(p.kind==='basket'?'Nádkosár':blueprintNames[p.kind as Blueprint]).toLocaleLowerCase('hu')}))??[]),...source.travel.estate.trees.map(p=>({x:p.x-8,y:p.y-6,w:16,h:12,name:orchardNames[p.kind].toLocaleLowerCase('hu')})),...(source.travel.livestock?.pens.map(p=>{const points=[p.coop,...p.boundary];return {x:Math.min(...points.map(p=>p.x))-8,y:Math.min(...points.map(p=>p.y))-8,w:Math.max(...points.map(p=>p.x))-Math.min(...points.map(p=>p.x))+16,h:Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y))+16,name:p.name};})??[])];
  if(source.story.birdhouse)boxes.push({x:source.story.birdhouse.x-6,y:source.story.birdhouse.y-4,w:12,h:8,name:'madárodú'});
  for(const bed of source.travel.homestead?.garden.beds??[]){if(bed.marker)boxes.push({...bedMarkerGroundBounds(bed.marker),name:'ágyásjelölő'});if(bed.irrigation)boxes.push({x:bed.irrigation.x-10,y:bed.irrigation.y-6,w:20,h:12,name:'öntözőrendszer'});}
  for(const [key]of source.plots){const [x,y]=key.split(',').map(Number);boxes.push({x,y,w:16,h:16,name:'ágyás'});}
- const path=(source.travel.homestead?.garden.paths??[]).some(p=>polygonsOverlap(pathFootprint(p),rectanglePolygon(strip)));if(path)return 'A bővítés helyén lehelyezett ösvény van. Előbb helyezd át.';
- const hit=boxes.find(b=>strip.x<b.x+b.w&&strip.x+strip.w>b.x&&strip.y<b.y+b.h&&strip.y+strip.h>b.y);return hit?`A bővítés helyén ${hit.name} van. ${hit.name==='fatörzs'||hit.name==='ágyás'?'Ezen az oldalon most nincs hely a bővítéshez.':'Előbb helyezd át.'}`:null;
+ const path=(source.travel.homestead?.garden.paths??[]).find(p=>polygonsOverlap(pathFootprint(p),rectanglePolygon(strip)));if(path)return `A bővítés helyén ${pathMaterials[path.material].name.toLocaleLowerCase('hu')} van. Bontóvassal áthelyezheted, utána tudsz bővíteni.`;
+ const hit=boxes.find(b=>strip.x<b.x+b.w&&strip.x+strip.w>b.x&&strip.y<b.y+b.h&&strip.y+strip.h>b.y);return hit?`A bővítés helyén ${hit.name} van. Bontóvassal áthelyezheted, utána tudsz bővíteni.`:null;
 }

@@ -1,11 +1,14 @@
+import {packRelocation,bedName,orchardNames} from './relocation';
 import type {Snapshot} from './storage';
 import {packMachine,blueprintNames} from './crafting';
 import {packEmptyChest,canCarryChange} from './chests';
-export type PlacedItem={kind:'animalFurniture'|'animalGate'|'machine'|'chest'|'birdhouse'|'bedMarker'|'steppingStone'|'gardenPath'|'bedIrrigation';index:number;x:number;y:number;name:string};
+export type PlacedItem={kind:'bed'|'orchardTree'|'animalFurniture'|'animalGate'|'machine'|'chest'|'birdhouse'|'bedMarker'|'steppingStone'|'gardenPath'|'bedIrrigation';index:number;x:number;y:number;name:string};
 export type RuntimePlacedItems={items:PlacedItem[];pickup:(item:PlacedItem)=>Snapshot|null};
 // All movable furniture uses this registry, independently of how it is inspected.
 export function placedItemAt(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePlacedItems):PlacedItem|undefined{
  const items:PlacedItem[]=[...(runtime?.items??[]),...(s.travel.crafting?.machines??[]).map((m,index)=>({kind:'machine' as const,index,x:m.x,y:m.y,name:m.kind==='basket'?'Nádkosár':blueprintNames[m.kind]})),...(s.skill.chests?.placed??[]).map((c,index)=>({kind:'chest' as const,index,x:c.x,y:c.y,name:'Tárolóláda'}))];
+ for(const b of s.travel.homestead?.garden.beds??[])items.push({kind:'bed',index:b.id,x:Math.max(b.area.x,Math.min(b.area.x+b.area.w,p.x)),y:Math.max(b.area.y,Math.min(b.area.y+b.area.h,p.y)),name:bedName(b)});
+ s.travel.estate.trees.forEach((t,index)=>items.push({kind:'orchardTree',index,x:t.x,y:t.y,name:orchardNames[t.kind]}));
  if(s.story.birdhouse)items.push({kind:'birdhouse',index:0,...s.story.birdhouse,name:'Madárodú'});
  return items.filter(t=>Math.hypot(t.x-p.x,t.y-p.y)<28).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
 }
@@ -14,7 +17,8 @@ export function pickPlacedItem(s:Snapshot,t:PlacedItem,runtime?:RuntimePlacedIte
  if(Math.hypot(s.player.x-t.x,s.player.y-t.y)>48)return {error:'Sétálj közelebb.'};
  if(['animalFurniture','animalGate','bedMarker','steppingStone','gardenPath','bedIrrigation'].includes(t.kind)){const state=runtime?.pickup(t);return state?{state}:{error:'A tárgy nem vehető vissza.'};}
  let next:Snapshot|null;
- if(t.kind==='machine'){
+ if(t.kind==='bed'||t.kind==='orchardTree'){next=packRelocation(s,t.kind==='bed'?'bed':'tree',t.index);}
+ else if(t.kind==='machine'){
   const m=s.travel.crafting!.machines[t.index];if(m.started!==null)return {error:'A gép még dolgozik.'};if(m.ready)return {error:'Előbb vedd át az elkészült terméket.'};next=packMachine(s,t.index);
  }else if(t.kind==='chest'){
   if(Object.values(s.skill.chests!.placed[t.index].items).some(n=>n>0))return {error:'Előbb ürítsd ki a tárolóládát.'};next=packEmptyChest(s,t.index);

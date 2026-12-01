@@ -1,3 +1,5 @@
+import {RelocationController} from './relocation-controller';
+import {relocationName} from './relocation';
 import {introduceStandUpgrade,standOfferDue} from './stand-expansion';
 import {marketFenceGapFor} from './market-site';
 import {setElementText} from './dom-text';
@@ -208,7 +210,7 @@ class Farm extends Phaser.Scene {
  private shopMaker:ReturnType<typeof drawShop>|null=null;
  private animalShopDisplays:AnimalShopDisplayArt|null=null;
  private shopAnimals:ReturnType<typeof drawShop>|null=null;
- private livestock:LivestockController|null=null;
+ private relocation:RelocationController|null=null;private livestock:LivestockController|null=null;
  private closingRetryAt=0;
  private morningPlaying=false;
  private morningStage='none';
@@ -829,7 +831,7 @@ class Farm extends Phaser.Scene {
  }
  private async commitChest(next:Snapshot,after:()=>void){
   if(this.transitioning)return false;this.transitioning=true;this.saveRevision++;
-  try{await this.saveChecked(next);const weedsChanged=JSON.stringify(this.clearing.removed)!==JSON.stringify(next.clearing.removed);this.skill=next.skill;this.clearing=next.clearing;this.travel=next.travel;this.garden.seeds=next.seeds;this.garden.produce=next.produce;this.garden.plots=new Map(next.plots);this.economy=next.economy;this.orders=next.orders;this.story=next.story;if(weedsChanged)this.redrawScenery();this.redrawForest();this.drawChests();this.redrawCrafting();this.redrawJunk();this.drawGarden();this.gardenController?.refresh(next);this.farmMarket?.refresh();this.transitioning=false;after();return true;}
+  try{await this.saveChecked(next);const weedsChanged=JSON.stringify(this.clearing.removed)!==JSON.stringify(next.clearing.removed),relocationsChanged=JSON.stringify(this.travel.relocations)!==JSON.stringify(next.travel.relocations);this.skill=next.skill;this.clearing=next.clearing;this.travel=next.travel;this.garden.seeds=next.seeds;this.garden.produce=next.produce;this.garden.plots=new Map(next.plots);this.economy=next.economy;this.orders=next.orders;this.story=next.story;if(weedsChanged||relocationsChanged)this.redrawScenery();this.redrawForest();this.drawChests();this.redrawCrafting();this.redrawJunk();this.drawGarden();this.gardenController?.refresh(next);this.farmMarket?.refresh();this.transitioning=false;after();return true;}
   catch{this.notice('Nem sikerült menteni. A tárgyaid megmaradtak.');return false;}
   finally{this.transitioning=false;this.lastTick=performance.now();}
  }
@@ -866,8 +868,8 @@ class Farm extends Phaser.Scene {
   if(!this.target)return;const point={x:this.target.x+TILE/2,y:this.target.y+TILE/2};if(!this.canPlaceChest(point)){this.notice('Válassz közeli, szabad helyet; a bejárat maradjon szabad.');return;}
   const next=this.currentSnapshot();next.skill.chests!.packed--;next.skill.chests!.placed.push({...point,items:{}});await this.commitChest(next,()=>{this.selectTool('hand');this.notice('A tárolóláda a helyére került.');});
  }
- private chestItemName(key:string){const [group,id]=key.split(':');if(group==='animalProduct')return ({hay:'Széna',milk:'Kecsketej',wool:'Gyapjú'} as Record<string,string>)[id];if(group==='animal')return animalItemNames[id as AnimalItem];if(group==='animalFeed')return 'Eleség';if(group==='animalEgg')return 'Tyúktojás';return group==='bedSeed'?`${bedKinds[id as BedKind].name} mag`:group==='bedCrop'?bedKinds[id as BedKind].name:group==='craft'?craftNames[id as CraftItem]:group==='seed'?`${cropNames[id as keyof typeof cropNames]} ${this.materialName(id)}`:group==='crop'?cropNames[id as keyof typeof cropNames]:group==='good'?goodNames[id as Good]:group==='extra'?extraNames[id as Extra]:group==='research'?researchNames[id as keyof typeof researchNames]:group==='special'?'Madárodú':({wood:'Fa',stone:'Kő',weed:'Gaz'} as Record<string,string>)[id];}
- private chestItemIcon(key:string){const [group,id]=key.split(':');if(group==='animalProduct')return itemIcon(({hay:'animalHay',milk:'goatMilk',wool:'sheepWool'} as const)[id as 'hay']);if(group==='animal')return itemIcon(`animal:${id as AnimalItem}`);if(group==='animalFeed')return itemIcon('animalFeed');if(group==='animalEgg')return itemIcon('henEgg');if(group==='bedSeed')return seedIcon(id as BedKind);if(group==='bedCrop')return itemIcon(id as BedKind);if(group==='craft')return itemIcon(id==='reed'?'cutReed':id as CraftItem);if(group==='seed')return seedIcon(id as keyof typeof cropNames);if(group==='good')return goodIcon(id as Good);if(group==='research')return itemIcon(({scrap:'scrap',copper:'copperPipe',glass:'glassJar',linen:'linenCloth'} as const)[id as keyof Research['materials']]);if(group==='special')return itemIcon('birdhouse');if(group==='material')return itemIcon(id as 'wood'|'stone'|'weed');return itemIcon(id as Extra|keyof typeof cropNames);}
+ private chestItemName(key:string){const [group,id]=key.split(':');if(group==='relocatedBed'||group==='relocatedTree')return relocationName(this.currentSnapshot(),group==='relocatedBed'?'bed':'tree',Number(id));if(group==='animalProduct')return ({hay:'Széna',milk:'Kecsketej',wool:'Gyapjú'} as Record<string,string>)[id];if(group==='animal')return animalItemNames[id as AnimalItem];if(group==='animalFeed')return 'Eleség';if(group==='animalEgg')return 'Tyúktojás';return group==='bedSeed'?`${bedKinds[id as BedKind].name} mag`:group==='bedCrop'?bedKinds[id as BedKind].name:group==='craft'?craftNames[id as CraftItem]:group==='seed'?`${cropNames[id as keyof typeof cropNames]} ${this.materialName(id)}`:group==='crop'?cropNames[id as keyof typeof cropNames]:group==='good'?goodNames[id as Good]:group==='extra'?extraNames[id as Extra]:group==='research'?researchNames[id as keyof typeof researchNames]:group==='special'?'Madárodú':({wood:'Fa',stone:'Kő',weed:'Gaz'} as Record<string,string>)[id];}
+ private chestItemIcon(key:string){const [group,id]=key.split(':');if(group==='relocatedBed')return itemIcon('relocatedBed');if(group==='relocatedTree')return goodIcon(this.travel.relocations!.trees[Number(id)].tree.kind);if(group==='animalProduct')return itemIcon(({hay:'animalHay',milk:'goatMilk',wool:'sheepWool'} as const)[id as 'hay']);if(group==='animal')return itemIcon(`animal:${id as AnimalItem}`);if(group==='animalFeed')return itemIcon('animalFeed');if(group==='animalEgg')return itemIcon('henEgg');if(group==='bedSeed')return seedIcon(id as BedKind);if(group==='bedCrop')return itemIcon(id as BedKind);if(group==='craft')return itemIcon(id==='reed'?'cutReed':id as CraftItem);if(group==='seed')return seedIcon(id as keyof typeof cropNames);if(group==='good')return goodIcon(id as Good);if(group==='research')return itemIcon(({scrap:'scrap',copper:'copperPipe',glass:'glassJar',linen:'linenCloth'} as const)[id as keyof Research['materials']]);if(group==='special')return itemIcon('birdhouse');if(group==='material')return itemIcon(id as 'wood'|'stone'|'weed');return itemIcon(id as Extra|keyof typeof cropNames);}
  private openChest(index:number){
   const chest=this.skill.chests?.placed[index];if(!chest)return;
   showDialogue('Tárolóláda',`${occupiedSlots(chest.items)} / 24 rekesz · Kattintás: teljes halom · Shift+kattintás: 1 db`,'');
@@ -894,6 +896,7 @@ class Farm extends Phaser.Scene {
    if(group==='seed'&&!this.gardenController){card.dataset.inventorySeed=id;card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`${label.textContent} kézbevétele`);const select=()=>{dialogue.close();this.selectTool(id as Tool);};card.onclick=select;card.onkeydown=e=>{if(e.key==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();select();}};}
 
    if(group==='good'&&id==='reed')addAction(card,'Levágom',()=>{const next=cutCarriedReed(this.currentSnapshot());if(next)void this.commitChest(next,()=>this.openInventory());});
+   if(group==='relocatedBed'||group==='relocatedTree')addAction(card,'Elhelyezem',()=>{dialogue.close();this.selectTool('harvest');this.gardenController?.cancelPlacement();this.gardenController?.closePanel();this.relocation??=new RelocationController(this,{read:()=>this.currentSnapshot(),token:()=>this.travel,day:()=>this.clock.day,actor:()=>this.actor,ready:()=>this.canInteract(),commit:next=>this.commitChest(next,()=>{}),notice:text=>this.notice(text)});this.relocation.begin(group==='relocatedBed'?'bed':'tree',Number(id));});
    if(group==='good'){card.dataset.good=id;const place=addAction(card,'Elhelyezem',()=>{dialogue.close();this.selectTool('harvest');this.placing=id as Good;});place.dataset.placeGood=id;}
    if(group==='craft'){if(id==='irrigation'&&this.gardenController)addAction(card,'Elhelyezem',()=>{dialogue.close();this.gardenController!.setTool('irrigation');});else if(id==='mulch')addAction(card,'Használom',()=>{dialogue.close();this.selectTool('mulch');});else if(blueprintIds.includes(id as Blueprint))addAction(card,'Elhelyezem',()=>{dialogue.close();this.selectTool('machine');this.placingCraft=id as Blueprint;});}
    if(group==='extra'&&id==='basket')addAction(card,'Elhelyezem',()=>{dialogue.close();this.selectTool('machine');this.placingCraft='basket';});
@@ -1196,7 +1199,7 @@ class Farm extends Phaser.Scene {
   showDialogue('Eladóláda','Tedd be, amit el szeretnél adni. Napzárásig visszaveheted.','ELADÓLÁDA');
   this.renderShipping();document.querySelector<HTMLElement>('#shipping-panel')!.hidden=false;
  }
- private selectTool(tool:FarmTool){this.livestock?.closeCare(true);this.livestock?.cancelPlacement();
+ private selectTool(tool:FarmTool){this.relocation?.cancel();this.livestock?.closeCare(true);this.livestock?.cancelPlacement();
   this.pondBuilder?.cancel();
   if(this.microscopeDeliveryPlaying)return;
   if(this.gardenController&&(['hoe','water','harvest','crowbar','stick','mulch'].includes(tool)||tool in bedKinds))this.gardenController.setTool(tool as 'hoe');
@@ -1480,7 +1483,7 @@ class Farm extends Phaser.Scene {
   if(anchor&&beeAvailable(r,this.clock.day,this.clock.elapsed)){const t=this.clock.elapsed,x=anchor.x+Math.sin(t*2)*5,y=anchor.y-12+Math.cos(t*3)*2,g=this.beeArt;g.fillStyle(0xcbdede,.7).fillEllipse(x-2,y-3,5,3).fillEllipse(x+2,y-3,5,3);g.fillStyle(0xa26939).fillEllipse(x,y,7,5);g.fillStyle(0x3c3b30).fillCircle(x+3,y-1,2);g.lineStyle(.7,0x443c31).lineBetween(x-1,y-2,x-1,y+2);}
  }
 
- private redrawScenery(){this.villageScenery?.clipFarm(this.clearing.expansions);if(this.actor){const cleaned=this.currentSnapshot();if(clearWeedsUnderPlacedObjects(cleaned))this.clearing=cleaned.clearing;}const pondKey=JSON.stringify([this.travel.estate.pondExpansion??[],this.clearing.expansions??[]]);if(this.scenery&&pondKey!==this.sceneryPondKey){this.scenery.destroy();this.scenery=null;}this.sceneryPondKey=pondKey;this.redrawCrafting();this.redrawJunk();this.redrawForest();this.drawChests();this.homeLight?.destroy();this.homeLight=new HomeLight(this);this.homeArt?.destroy();this.homeArt=drawHome(this,this.travel.research.microscopeDelivered===true);this.houseExterior?.destroy();this.houseExterior=new HouseExterior(this,false);this.workshopExterior?.destroy();this.workshopExterior=new WorkshopExterior(this,false);this.redrawResearch();this.estateArt?.destroy();this.estateArt=drawEstate(this,this.travel.estate,this.clock.day);if(this.scenery)this.scenery.redraw(this.clearing,this.garden,this.story.birdhouse);else this.scenery=drawFarm(this,this.clearing,this.garden,this.story.birdhouse,false,!this.travel.homestead,this.travel.homestead?marketFenceGapFor(this.travel.homestead.stand):undefined,!this.travel.homestead);this.villageForage?.destroy();this.villageForage=drawForage(this,this.travel.picked,this.clock.day,this.travel.weatherSeed??0);}
+ private redrawScenery(){this.villageScenery?.clipFarm(this.clearing.expansions);if(this.actor){const cleaned=this.currentSnapshot();if(clearWeedsUnderPlacedObjects(cleaned))this.clearing=cleaned.clearing;}const pondKey=JSON.stringify([this.travel.estate.pondExpansion??[],this.clearing.expansions??[],this.travel.homestead?marketFenceGapFor(this.travel.homestead.stand):null]);if(this.scenery&&pondKey!==this.sceneryPondKey){this.scenery.destroy();this.scenery=null;}this.sceneryPondKey=pondKey;this.redrawCrafting();this.redrawJunk();this.redrawForest();this.drawChests();this.homeLight?.destroy();this.homeLight=new HomeLight(this);this.homeArt?.destroy();this.homeArt=drawHome(this,this.travel.research.microscopeDelivered===true);this.houseExterior?.destroy();this.houseExterior=new HouseExterior(this,false);this.workshopExterior?.destroy();this.workshopExterior=new WorkshopExterior(this,false);this.redrawResearch();this.estateArt?.destroy();this.estateArt=drawEstate(this,this.travel.estate,this.clock.day);if(this.scenery)this.scenery.redraw(this.clearing,this.garden,this.story.birdhouse);else this.scenery=drawFarm(this,this.clearing,this.garden,this.story.birdhouse,false,!this.travel.homestead,this.travel.homestead?marketFenceGapFor(this.travel.homestead.stand):undefined,!this.travel.homestead);this.villageForage?.destroy();this.villageForage=drawForage(this,this.travel.picked,this.clock.day,this.travel.weatherSeed??0);}
  private salvageRewardPop(x:number,y:number,kind:'wood'|'stone',extra?:'gear'|'copperPipe'){
   const camera=this.cameras.main,z=camera.zoom,pop=document.createElement('div');pop.className='harvest-pop salvage-reward';pop.setAttribute('role','status');
   for(const [icon,n,name]of (kind==='wood'?[['wood',4,'fa'],['scrap',2,'ócskavas']]:[['stone',6,'kő']]) as ['wood'|'scrap'|'stone',number,string][]){const item=document.createElement('span'),count=document.createElement('strong');item.className='salvage-reward-item';count.textContent=`+${n}`;item.setAttribute('aria-label',`+${n} ${name}`);item.append(itemIcon(icon),count);pop.append(item);}
@@ -1533,6 +1536,7 @@ class Farm extends Phaser.Scene {
   if(this.canInteract()&&this.farmMarket?.interact())return;
   if(!this.ready||performance.now()<this.eatingUntil||dialogue.open||this.transitioning||this.fishThrowPlaying||this.collapseRemaining>0||this.jumpRemaining>0||this.avatar.isWorking()||!this.target)return;
   if(this.tool==='chest'){void this.placeChest();return;}
+  if(this.relocation?.active){void this.relocation.confirm();return;}
   if(this.tryPickupPlaced({x:this.target.x+TILE/2,y:this.target.y+TILE/2}))return;
   if(inForest(this.actor.x,this.actor.y)||this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)){if(!this.forestInteraction())this.attackForest();return;}
   if(inHome(this.actor.y)){this.interactHome();return;}
@@ -1616,7 +1620,7 @@ class Farm extends Phaser.Scene {
     if(!this.ready||dialogue.open||this.transitioning||this.collapseRemaining>0)return;
     if(event.code==='Space'&&!event.repeat&&!(event.target as HTMLElement)?.closest('button')){event.preventDefault();this.startJump();}
     if(event.key>='1'&&event.key<='9')this.selectTool(tools[Number(event.key)-1]);
-    if(event.code==='KeyF'&&!event.repeat){event.preventDefault();if(this.tool==='crowbar'){this.aimAhead();void this.doWork();return;}if(this.forestInteraction())return;
+    if(event.code==='KeyF'&&!event.repeat){event.preventDefault();if(this.relocation?.active){void this.relocation.confirm();return;}if(this.tool==='crowbar'){this.aimAhead();void this.doWork();return;}if(this.forestInteraction())return;
     if(this.interactHome())return;
     if(this.researchInteraction())return;
     if(this.nearby==='village-notice'){this.openVillageNotice();return;}
@@ -1630,7 +1634,7 @@ class Farm extends Phaser.Scene {
   });
   this.input.on('pointerup',()=>{this.pondBuilder?.endPointer();this.gardenController?.endPointer();});
   this.input.on('pointerupoutside',()=>{this.pondBuilder?.endPointer();this.gardenController?.endPointer();});
-  this.input.on('pointerdown',(pointer:Phaser.Input.Pointer)=>{
+  this.input.on('pointerdown',(pointer:Phaser.Input.Pointer)=>{if(this.relocation?.active&&this.canInteract()){this.relocation.move(this.cameras.main.getWorldPoint(pointer.x,pointer.y));void this.relocation.confirm();return;}
     if(!this.ready||dialogue.open||this.noahChapter?.labActive||pointer.button!==0)return;
     const point=this.cameras.main.getWorldPoint(pointer.x,pointer.y);if(this.livestock?.active){this.livestock.pointer(point);return;}if(this.pondBuilder?.active){if(!(pointer.event.target as HTMLElement)?.closest('.pond-builder-panel'))this.pondBuilder.pointer(point);return;}if(this.canInteract()&&this.livestock?.interact(point))return;if(this.canInteract()&&(this.farmMarket?.interact(point)||this.gardenController?.pointer(point,pointer.wasTouch)))return;if(journalHelpPending(this.story,this.clock.day)&&Math.hypot(point.x-farmLayout.journal.x-9,point.y-farmLayout.journal.y-7)<=36){this.openJournalHelp();return;}this.target=this.placing==='goldfish'||this.placing==='carp'?{x:point.x-TILE/2,y:point.y-TILE/2}:targetTile(point.x,point.y,this.garden.plots);if(!this.placing&&this.canInteract()&&this.gatherTargetWeed(point))return;if(inForest(this.actor.x,this.actor.y)||this.noahChapter&&inNoahSouth(this.actor.x,this.actor.y)){const d=Math.hypot(point.x-this.actor.x,point.y-this.actor.y)||1;this.direction={x:(point.x-this.actor.x)/d,y:(point.y-this.actor.y)/d};}this.forestClick=point;void this.doWork();this.forestClick=null;
   });
@@ -1648,7 +1652,7 @@ class Farm extends Phaser.Scene {
   this.thoughtBack=this.add.graphics().setDepth(159);
   this.thought=worldText(this,0,0,'',{fontFamily:'Georgia',fontSize:'10px',color:'#344939',padding:{x:5,y:3},wordWrap:{width:112},align:'center'}).setOrigin(.5,1).setDepth(160).setResolution(4).setData('worldTextKind','thought').setVisible(false);
   this.bubble=worldText(this,0,0,'', {fontFamily:'Georgia',fontSize:'20px',color:'#fff4cf',backgroundColor:'#293e30',padding:{x:9,y:4}}).setOrigin(.5,1).setDepth(101).setResolution(4).setInteractive({useHandCursor:true});
-  const inspect=()=>{
+  const inspect=()=>{if(this.relocation?.active){void this.relocation.confirm();return;}
   if(this.pondBuilder?.active)return;
 
   if(this.canInteract()&&this.researchInteraction())return;
@@ -1744,7 +1748,7 @@ class Farm extends Phaser.Scene {
  private currentWeather(){const seed=this.travel.weatherSeed??0,day=this.clock.day;if(this.weatherCache?.seed!==seed||this.weatherCache.day!==day)this.weatherCache={seed,day,value:weatherOnDay(seed,day)};return this.weatherCache.value;}
  private aimAhead(){this.target=targetTile(this.actor.x+this.direction.x*22,this.actor.y+this.direction.y*22,this.garden.plots);}
  update(time:number,delta:number){
-  if(!this.actor)return;this.gardenController?.update(time,dialogue.open||this.choosingFarm);this.farmMarket?.update(time,delta);this.actor.setDepth(this.farmMarket?.actorDepth(this.actor)??100);this.livestock?.update(time,Math.min(delta/1000,.1));this.ensureNoahChapter();
+  if(!this.actor)return;this.relocation?.update();this.gardenController?.update(time,dialogue.open||this.choosingFarm);this.farmMarket?.update(time,delta);this.actor.setDepth(this.farmMarket?.actorDepth(this.actor)??100);this.livestock?.update(time,Math.min(delta/1000,.1));this.ensureNoahChapter();
   if(this.noahChapter?.labActive){this.woodlandMushrooms?.hide();this.lastTick=performance.now();if(dialogue.open||document.hidden||!document.hasFocus()){this.noahChapter.pauseLab();return;}this.noahChapter.updateLab(Math.min(delta/1000,.05),this.lastTick);this.sinceSave+=delta/1000;if(this.sinceSave>=5){this.sinceSave=0;void this.persist();}return;}
   this.noticeBoard?.setDepth(this.actor.y<villageNotice.y?101:3);this.animalShopDisplays?.update(this.actor);
   if(dialogue.open||!inForest(this.actor.x,this.actor.y))document.querySelector<HTMLElement>('#forest-health')!.hidden=true;
