@@ -5,7 +5,7 @@ import {createGarden} from './gardening';
 import {enableHomestead} from './homestead-migration';
 import {debris} from './cleanup';
 import {orderFeed,deliverFeed,collectFeed,createLivestock,buyAnimalItem,orderHen,deliverHen,advanceLivestock,tendPen,validLivestock,animalItems,packAnimalItem,penMissing,type AnimalFixture,type AnimalPen} from './livestock';
-import {paddockPlacementIssue,placeCoop,placePaddock,placeAnimalFixture,penWalkRoute,gatePoint} from './livestock-geometry';
+import {paddockPlacementIssue,placeCoop,placePaddock,placeAnimalFixture,penWalkRoute,penReachability,gatePoint} from './livestock-geometry';
 import {grazePasture} from './grazer-care';
 import {inventoryCounts,transferChest,emptyChests} from './chests';
 import {transferStand,settleStandCollection} from './farm-market';
@@ -25,3 +25,6 @@ it('delivers ordered hay separately from chicken feed and stores products in the
 });
 
 it('returns remaining hay when moving a loaded hayrack in an inhabited pen',()=>{const s=residents();s.travel.livestock!.pens[0].feed=6;s.travel.livestock!.hay=4;const n=packAnimalItem(s,1,'hayrack')!;expect(n.travel.livestock!.hay).toBe(10);expect(n.travel.livestock!.pens[0].feed).toBe(0);expect(n.travel.livestock!.hens).toEqual(s.travel.livestock!.hens);expect(validSnapshot(n)).toBe(true);expect(packAnimalItem(s,1,'barn')).toBeNull();});
+
+it('fills reachable pasture in one component and preserves grazed patches when resizing',()=>{const s=home(),pen=s.travel.livestock!.pens[0];pen.pasture![0].height=1;pen.pasture![0].grazedDay=1;const original=structuredClone(s),boundary=pen.boundary.map(p=>({...p,x:p.x===40?60:p.x})),next=placePaddock(s,1,boundary,pen.gate,pen.gateOffset,true)!;expect(next).toBeTruthy();expect(next.travel.livestock!.pens[0].pasture).toContainEqual(pen.pasture![0]);expect(s).toEqual(original);expect(validSnapshot(next)).toBe(true);const changed=next.travel.livestock!.pens[0],reachable=penReachability(changed,gatePoint(changed)!);expect(changed.pasture!.every(p=>reachable(p))).toBe(true);});
+it('keeps reachability and routes consistent around blocked and disconnected ground',()=>{const pen:AnimalPen={id:1,name:'Útvonal',coop:{x:0,y:-30},boundary:[{x:-90,y:-100},{x:90,y:-100},{x:90,y:100},{x:-90,y:100}],gate:2,fixtures:{},feed:0,eggs:0,cleanedDay:1,wateredDay:1},start={x:0,y:100},trees=Array.from({length:31},(_,i)=>({x:-90+i*6,y:65})),reachable=penReachability(pen,start,trees);for(const end of [{x:40,y:80},{x:40,y:20},{x:0,y:-30},{x:110,y:80}])expect(reachable(end)).toBe(!!penWalkRoute(pen,start,end,trees));expect(reachable({x:40,y:20})).toBe(false);expect(reachable({x:40,y:80})).toBe(true);});

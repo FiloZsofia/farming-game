@@ -1,3 +1,4 @@
+import {cullWorldGraphics,pointLayerBounds} from './world-cull';
 import {drawShrubLeaf} from './foliage-leaf';
 import type Phaser from 'phaser';
 import {greenhouse,maraVillageParking,ornamentalShrubs} from './nursery-grounds';
@@ -43,7 +44,7 @@ export function drawGreenhouse(g:Phaser.GameObjects.Graphics){
 
 export class OrnamentalShrubArt{
  private g:Phaser.GameObjects.Graphics;private signature='';
- constructor(scene:Phaser.Scene){this.g=scene.add.graphics().setDepth(-.24);this.paint([0,0]);}
+ constructor(scene:Phaser.Scene){this.g=cullWorldGraphics(scene.add.graphics().setDepth(-.24),pointLayerBounds(ornamentalShrubs,55));this.paint([0,0]);}
  paint(progress:readonly number[]){
   const key=progress.map(p=>Math.round(p*24)).join(',');if(key===this.signature)return;this.signature=key;
   const g=this.g;g.clear();ornamentalShrubs.forEach((p,i)=>{

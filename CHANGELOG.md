@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Gyorsabb kifutómentés: a legelő fűfoltjai egy közös bejárhatósági vizsgálatot használnak; célirányosabb állati útvonalkeresés, megőrzött legelési állapot.
+- Az állattartási mentések nem építik újra a változatlan erdei tárgyakat. A ház és a roncsok egyszer rajzolt képként jelennek meg; a Gazdaudvar változatlan kerítései nem rajzolódnak újra minden képkockában.
+
 - A vörös, krémfehér és kendermagos tyúk is részletesebb, kerekded, fénylő szemű ikont kapott a boltban és az állatgondozásban.
 
 - Húzással nagyobbítható és kisebbíthető kifutó: az oldalfal két végpontja és a kapcsolódó oldalak együtt mozognak; nincs megmaradó belső kerítés. Menthető előnézet, visszavonás, a berendezések és állatok védelme.

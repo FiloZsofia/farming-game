@@ -650,7 +650,8 @@ class Farm extends Phaser.Scene {
   for(const id of ['items','people','skills','goals','blueprints']){document.querySelector<HTMLElement>(`#${id}-page`)!.hidden=id!==selected;const tab=document.querySelector<HTMLButtonElement>(`#${id}-tab`)!;tab.setAttribute('aria-selected',String(id===selected));tab.tabIndex=id===selected?0:-1;}
  }
  private southGateArt:Phaser.GameObjects.Container|null=null;
- private redrawForest(){this.southGateArt?.destroy(true);this.southGateArt=drawForestSouthGate(this,!this.noahChapter?.state.upgraded);this.forestObjects?.destroy();this.forestObjects=drawForestObjects(this,this.travel.forest??createForest(),this.clock.day,this.travel.weatherSeed??0);}
+ private forestArtSignature='';
+ private redrawForest(){const signature=JSON.stringify([this.travel.forest??null,this.clock.day,this.travel.weatherSeed??0,!!this.noahChapter?.state.upgraded]);if(this.forestObjects?.scene&&this.southGateArt?.scene&&signature===this.forestArtSignature)return;this.forestArtSignature=signature;this.southGateArt?.destroy(true);this.southGateArt=drawForestSouthGate(this,!this.noahChapter?.state.upgraded);this.forestObjects?.destroy();this.forestObjects=drawForestObjects(this,this.travel.forest??createForest(),this.clock.day,this.travel.weatherSeed??0);}
  private forestNearby(){
   const f=this.travel.forest??createForest(),near=(p:{x:number;y:number},r=46)=>Math.hypot(this.actor.x-p.x,this.actor.y-p.y)<r;
   if(microscopeReady(this.travel.research)&&inWorkshop(this.actor.y)&&near(microscope,64))return 'microscope';

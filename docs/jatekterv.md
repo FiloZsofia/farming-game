@@ -1982,3 +1982,9 @@ Az átadó csak a tényleges megérkezéskor rögzíti az elszállítandó árut
 ### Tyúkok ikonjai — 2026-12-01
 
 A kecske- és juhikonokhoz igazodva mindhárom tyúkváltozat részletesebb, aranyosabb közös ikont használ a boltban és az állatgondozásban: kerekded test, rétegzett szárnytollak, kis taraj és lebernyeg, fénylő szem, finom pír. A vörös, krémfehér és kendermagos változat színe és mintázata különböző marad.
+
+### Kifutómentés és ismétlődő rajzolási terhelés — 2026-12-01
+
+A legelő kialakításakor és méretezésekor egy közös bejárhatósági mező ellenőrzi a fűfoltokat, nem foltonként indul teljes útvonalkeresés. A meglévő foltok magassága és legelési napja megmarad, a fák és berendezések továbbra is akadályok. Az állatok célhoz tartó útvonalkeresése a közös rácson célirányos keresést használ. Folyamatban lévő mentés nem indíthat újabb méretezési műveletet.
+
+A változatlan erdei rajz nem épül újra állatgondozás, legelés vagy kifutómentés miatt. Erdei állapot, nap, időjárási mag vagy déli kapufejlesztés változásakor frissül. A roncsok és a ház egyszer kirajzolt képet használnak; a Gazdaudvar kerítésének csak a kapuváltozása igényel új rajzot. A rétegsorrend, megjelenés és életciklus megmarad. Teljesítményellenőrzésnél a mozgás mellett a tényleges mentést is mérni kell; pusztán az új ikon vagy egy statikus kép ellenőrzése nem elegendő.

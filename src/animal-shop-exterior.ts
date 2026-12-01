@@ -1,3 +1,5 @@
+import {cullWorldGraphics,pointLayerBounds} from './world-cull';
+import {bakeStaticWorldArt} from './static-world-art';
 import {drawHenShopSign} from './hen-shop-sign';
 import type Phaser from 'phaser';
 import {worldText} from './world-text';
@@ -23,15 +25,16 @@ export function drawAnimalShopFront(scene:Phaser.Scene,g:Phaser.GameObjects.Grap
  const t=worldText(scene,a.x+w/2,a.y+30,'GAZDAUDVAR',{fontFamily:'Georgia,serif',fontSize:'11px',color:'#f9ebc6',backgroundColor:'#4a5e4b',padding:{x:8,y:5}}).setOrigin(.5).setDepth(5);scene.events.once('shutdown',()=>t.destroy());
 }
 export class AnimalShopDisplayArt{
- private arts:{g:Phaser.GameObjects.Graphics;y:number}[]=[];
+ private arts:{g:Phaser.GameObjects.RenderTexture;y:number}[]=[];
+ private gateOpen:boolean|null=null;
  private fences:Phaser.GameObjects.Graphics[]=[];
  constructor(scene:Phaser.Scene){
   for(const p of animalShopDisplays){const g=scene.add.graphics();g.fillStyle(0x40583b,.22).fillEllipse(p.x+2,p.y+8,71,22);
    for(const [dx,dy]of [[-13,0],[14,8],[-10,-17]]){const x=p.x+dx,y=p.y+dy;g.fillStyle(0x927247).fillRoundedRect(x-18,y-17,36,20,2);g.fillStyle(0xc4a366).fillRect(x-17,y-16,34,17);g.fillStyle(0xe1c383).fillPoints([{x:x-18,y:y-17},{x:x-11,y:y-24},{x:x+22,y:y-24},{x:x+18,y:y-17}],true);g.fillStyle(0xab864e).fillPoints([{x:x+18,y:y-17},{x:x+22,y:y-24},{x:x+22,y:y-5},{x:x+18,y:y+3}],true);
     for(let i=0;i<12;i++){const xx=x-15+i*2.6;g.lineStyle(.65,i%3?0xdec286:0x9e7a43).lineBetween(xx,y-14,xx+3,y-2);g.lineStyle(.65,0xf0d798).lineBetween(xx,y-19,xx+5,y-22);}for(const xx of [x-8,x+9]){g.lineStyle(1.3,0x716b4d).lineBetween(xx,y-16,xx,y+2).lineBetween(xx,y-17,xx+5,y-24);g.lineStyle(.4,0xb3ac7c).lineBetween(xx+1,y-15,xx+1,y+1);}}
-   this.arts.push({g,y:p.y+10});
+   this.arts.push({g:bakeStaticWorldArt(g,{left:p.x-45,right:p.x+45,top:p.y-48,bottom:p.y+25}),y:p.y+10});
   }
-  for(let i=0;i<animalShopYard.fenceEdges.length;i++)this.fences.push(scene.add.graphics());scene.events.once('shutdown',()=>{this.arts.forEach(a=>a.g.destroy());this.fences.forEach(g=>g.destroy());});
+  for(const edge of animalShopYard.fenceEdges)this.fences.push(cullWorldGraphics(scene.add.graphics(),pointLayerBounds([animalShopYard.boundary[edge],animalShopYard.boundary[(edge+1)%animalShopYard.boundary.length]],60)));scene.events.once('shutdown',()=>{this.arts.forEach(a=>a.g.destroy());this.fences.forEach(g=>g.destroy());});
  }
- update(actor:{x:number;y:number}){for(const a of this.arts)a.g.setDepth(actor.y<a.y?101:3);const poly=animalShopYard.boundary,gate={x:(poly[animalShopYard.gate].x+poly[animalShopYard.gate+1].x)/2,y:(poly[animalShopYard.gate].y+poly[animalShopYard.gate+1].y)/2},open=Math.hypot(actor.x-gate.x,actor.y-gate.y)<30;for(let i=0;i<this.fences.length;i++){const edge=animalShopYard.fenceEdges[i],g=this.fences[i],a=poly[edge],b=poly[(edge+1)%poly.length];drawAnimalFence(g,animalShopYard,open,edge);g.setDepth(actor.y<(a.y+b.y)/2?101:3);}}
+ update(actor:{x:number;y:number}){for(const a of this.arts)a.g.setDepth(actor.y<a.y?101:3);const poly=animalShopYard.boundary,gate={x:(poly[animalShopYard.gate].x+poly[animalShopYard.gate+1].x)/2,y:(poly[animalShopYard.gate].y+poly[animalShopYard.gate+1].y)/2},open=Math.hypot(actor.x-gate.x,actor.y-gate.y)<30;for(let i=0;i<this.fences.length;i++){const edge=animalShopYard.fenceEdges[i],g=this.fences[i],a=poly[edge],b=poly[(edge+1)%poly.length];if(this.gateOpen===null||edge===animalShopYard.gate&&open!==this.gateOpen)drawAnimalFence(g,animalShopYard,open,edge);g.setDepth(actor.y<(a.y+b.y)/2?101:3);}this.gateOpen=open;}
 }
