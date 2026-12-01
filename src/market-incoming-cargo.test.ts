@@ -6,3 +6,5 @@ describe('incoming truck cargo',()=>{
  it('removes a sack or a whole carried hen basket from the bed while Mara unloads',()=>{const s=createLivestock(10);s.feedOrders=[{id:1,count:10,dueDay:10}];s.orders=[{id:2,penId:1,variety:'cream',dueDay:10},{id:3,penId:1,variety:'chestnut',dueDay:10}];expect(incomingMarketCargo(s,10,[1])).toEqual([{kind:'hens',id:'hens:1',count:2}]);expect(incomingMarketCargo(s,10,[2,3])).toEqual([{kind:'feed',id:'feed:1',count:10}]);expect(incomingMarketCargo(s,10,[1,2,3])).toEqual([]);});
  it('keeps an ordinary empty trip empty',()=>{expect(incomingMarketCargo(undefined,10)).toEqual([]);expect(incomingMarketCargo(createLivestock(10),10)).toEqual([]);});
 });
+
+it('distinguishes hay bales from feed sacks on the incoming truck',()=>{const s=createLivestock(10);s.feedOrders=[{id:1,count:10,dueDay:10},{id:2,count:10,dueDay:10,kind:'hay'}];expect(incomingMarketCargo(s,10).map(p=>p.kind)).toEqual(['feed','hay']);});

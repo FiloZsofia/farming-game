@@ -9,7 +9,7 @@ import {marketStandFor} from './market-site';
 import {nearestBasePath} from './garden-path';
 import {pathFootprint} from './garden-path-footprint';
 import type {Snapshot} from './storage';
-import {createLivestock,animalItems,coopWallForBoundary,type AnimalPoint as P,type AnimalItem,type AnimalPen,type AnimalFixture} from './livestock';
+import {createLivestock,animalItems,animalItemNames,coopWallForBoundary,type AnimalPoint as P,type AnimalItem,type AnimalPen,type AnimalFixture} from './livestock';
 export type AnimalBox={x:number;y:number;w:number;h:number};
 export const animalFootprints:Record<Exclude<AnimalItem,'paddock'>,AnimalBox>={coop:{x:-44,y:-66,w:88,h:74},feeder:{x:-17,y:-12,w:34,h:22},drinker:{x:-13,y:-20,w:26,h:30},dustBath:{x:-24,y:-9,w:48,h:25},perch:{x:-24,y:-28,w:48,h:36},shade:{x:-34,y:-45,w:68,h:54},barn:{x:-44,y:-66,w:88,h:74},hayrack:{x:-22,y:-26,w:44,h:36},trough:{x:-22,y:-12,w:44,h:25},climber:{x:-28,y:-28,w:56,h:42},brush:{x:-10,y:-32,w:20,h:42},scratch:{x:-10,y:-32,w:20,h:42},shearing:{x:-25,y:-10,w:50,h:25}};
 export const movedAnimalBox=(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0):AnimalBox=>{const b=rotation&&kind==='perch'?{x:-14,y:-40,w:28,h:58}:rotation&&kind==='dustBath'?{x:-15,y:-19,w:30,h:48}:animalFootprints[kind];return {...b,x:b.x+p.x,y:b.y+p.y};};
@@ -31,18 +31,18 @@ function offStatic(s:Snapshot,poly:P[],forFence=false){if(outsideFarm(s,poly)||f
  return !(s.travel.homestead?.garden.paths??[]).some(p=>animalPolygonsOverlap(poly,pathFootprint(p)));
 }
 export function canPlaceCoop(s:Snapshot,p:P){const poly=boxCorners(movedAnimalBox('coop',p));return offStatic(s,poly)&&!(s.travel.livestock?.pens??[]).some(pen=>animalBoxOverlap(movedAnimalBox('coop',p),movedAnimalBox('coop',pen.coop),12)||pen.boundary.length&&animalPolygonsOverlap(poly,pen.boundary));}
-export function paddockShapeIssue(s:Snapshot,pen:AnimalPen,poly:P[]):string|null{
+export function paddockShapeIssue(s:Snapshot,pen:AnimalPen,poly:P[],resizing=false):string|null{
  if(poly.length<3)return 'Legalább három sarkot jelölj ki.';
  if(poly.length>16)return 'Legfeljebb 16 sarka lehet a kifutónak.';
  for(let i=0;i<poly.length;i++)for(let j=i+2;j<poly.length;j++){if(i===0&&j===poly.length-1)continue;if(segmentsCross(poly[i],poly[(i+1)%poly.length],poly[j],poly[(j+1)%poly.length])||onSegment(poly[i],poly[j],poly[(j+1)%poly.length])||onSegment(poly[j],poly[i],poly[(i+1)%poly.length]))return 'A kerítésvonal keresztezi vagy visszahajtja önmagát.';}
  const area=animalPolygonArea(poly);if(area<1)return 'A kerítés még nem határol körbe területet.';
- if(coopWallForBoundary(pen.coop,poly)===null&&!boxCorners(movedAnimalBox('coop',pen.coop)).every(p=>inAnimalPolygon(p,poly)))return 'Az ól kívül maradna. Csatlakoztasd a kerítést az ól két első sarkához, vagy vedd teljesen körbe az ólat.';
+ if(coopWallForBoundary(pen.coop,poly)===null&&!boxCorners(movedAnimalBox('coop',pen.coop)).every(p=>inAnimalPolygon(p,poly)))return resizing?`${pen.housing?'Az istálló':'A tyúkól'} kívül maradna. Húzd kijjebb ezt az oldalt.`:'Az ól kívül maradna. Csatlakoztasd a kerítést az ól két első sarkához, vagy vedd teljesen körbe az ólat.';
  if(outsideFarm(s,poly))return 'A kerítés a telekhatárhoz túl közel vagy azon kívülre ér.';
  if(fenceHitsTrunk(s,poly))return 'A kerítés egy fa törzsén halad át. A lomb mögött szabadon vezetheted.';
  if(!offStatic(s,poly,true))return 'A kifutó útba, vízbe vagy egy meglévő tárgy helyére ér. Válassz szabad területet.';
  if((s.travel.livestock?.pens??[]).some(other=>other.id!==pen.id&&(other.boundary.length?animalPolygonsOverlap(poly,other.boundary):animalPolygonsOverlap(poly,boxCorners(movedAnimalBox('coop',other.coop))))))return 'A kifutó egy másik ól vagy kifutó helyére ér.';
- if(pen.boundary.length&&pen.boundary.some((a,i)=>{const b=pen.boundary[(i+1)%pen.boundary.length];return !inOrOn(a,poly)||!inOrOn({x:(a.x+b.x)/2,y:(a.y+b.y)/2},poly)||poly.some((c,j)=>segmentsCross(a,b,c,poly[(j+1)%poly.length]));}))return 'Bővítéskor a régi kifutó teljes területének bent kell maradnia.';
- if(!Object.entries(pen.fixtures).every(([k,p])=>boxCorners(movedAnimalBox(k as AnimalFixture,p!,pen.rotations?.[k as AnimalFixture])).every(q=>inAnimalPolygon(q,poly))))return 'Egy berendezés kívül maradna a kifutón.';
+ if(!resizing&&pen.boundary.length&&pen.boundary.some((a,i)=>{const b=pen.boundary[(i+1)%pen.boundary.length];return !inOrOn(a,poly)||!inOrOn({x:(a.x+b.x)/2,y:(a.y+b.y)/2},poly)||poly.some((c,j)=>segmentsCross(a,b,c,poly[(j+1)%poly.length]));}))return 'Bővítéskor a régi kifutó teljes területének bent kell maradnia.';
+ for(const [k,p]of Object.entries(pen.fixtures))if(!boxCorners(movedAnimalBox(k as AnimalFixture,p!,pen.rotations?.[k as AnimalFixture])).every(q=>inAnimalPolygon(q,poly)))return `A ${animalItemNames[k as AnimalFixture].toLocaleLowerCase('hu')} kívül maradna. Bontóvassal beljebb helyezheted.`;
  return null;
 }
 export function canDrawPaddock(s:Snapshot,pen:AnimalPen,poly:P[]){return paddockShapeIssue(s,pen,poly)===null;}
@@ -62,10 +62,10 @@ export function penWalkRoute(pen:AnimalPen,start:P,end:P,trees:readonly P[]=[]):
  if(!found)return null;const route=[end];let p:P|null=found;while(p){route.unshift(p);p=seen.get(key(p))??null;}route.unshift(start);return route;
 }
 export function placeCoop(source:Snapshot,p:P,housing:'coop'|'barn'='coop'):Snapshot|null{if(!source.travel.livestock?.packed[housing]||!canPlaceCoop(source,p))return null;const next=structuredClone(source),s=next.travel.livestock!;if(s.pens.length>=20)return null;s.packed[housing]--;s.pens.push({...(housing==='barn'?{housing:'barn' as const}:{}),id:s.nextId++,name:`${housing==='barn'?'Istálló':'Tyúkól'} ${s.pens.length+1}`,coop:{...p},boundary:[],gate:0,fixtures:{},feed:0,wateredDay:null,cleanedDay:source.clock.day,eggs:0});return next;}
-export function paddockPlacementIssue(source:Snapshot,id:number,poly:P[],gate:number,gateOffset=.5):string|null{
+export function paddockPlacementIssue(source:Snapshot,id:number,poly:P[],gate:number,gateOffset=.5,resizing=false):string|null{
  const old=source.travel.livestock?.pens.find(p=>p.id===id);if(!old)return 'Válaszd ki a kifutóhoz tartozó ólat.';
  if(!old.boundary.length&&!source.travel.livestock?.packed.paddock)return 'Előbb vegyél kifutócsomagot a Gazdaudvarban.';
- const shape=paddockShapeIssue(source,old,poly);if(shape)return shape;
+ const shape=paddockShapeIssue(source,old,poly,resizing);if(shape)return shape;
  if(!Number.isInteger(gate)||gate<0||gate>=poly.length||Math.hypot(poly[gate].x-poly[(gate+1)%poly.length].x,poly[gate].y-poly[(gate+1)%poly.length].y)<42)return 'Válassz hosszabb oldalt, hogy elférjen a kapu.';
  const length=Math.hypot(poly[gate].x-poly[(gate+1)%poly.length].x,poly[gate].y-poly[(gate+1)%poly.length].y);if(!Number.isFinite(gateOffset)||gateOffset*length<20.99||(1-gateOffset)*length<20.99)return 'A kaput a kerítés sarkától kicsit beljebb helyezd.';
  const coopWall=coopWallForBoundary(old.coop,poly);if(gate===coopWall)return 'A kaput egy szabad kerítésszakaszra tedd, az ól fala mellé.';
@@ -74,7 +74,7 @@ export function paddockPlacementIssue(source:Snapshot,id:number,poly:P[],gate:nu
  if(!farmAnimalWalk(next,{x:170,y:620},gatePoint(pen)!,(x,y)=>worldBlocked(x,y,next.travel.estate.pondExpansion,farmBoundsFor(next.clearing.expansions)),pen))return 'A kapu kívülről nem közelíthető meg. Hagyj szabad átjárót a farm felől.';
  return null;
 }
-export function placePaddock(source:Snapshot,id:number,poly:P[],gate:number,gateOffset=.5):Snapshot|null{if(paddockPlacementIssue(source,id,poly,gate,gateOffset))return null;const next=structuredClone(source),s=next.travel.livestock!,pen=s.pens.find(p=>p.id===id)!;if(!pen.boundary.length)s.packed.paddock--;pen.boundary=structuredClone(poly);pen.gate=gate;pen.gateOffset=gateOffset;const wall=coopWallForBoundary(pen.coop,poly);if(wall===null)delete pen.coopWall;else pen.coopWall=wall;if(pen.housing==='barn'){pen.pasture??=[];const xs=poly.map(p=>p.x),ys=poly.map(p=>p.y);for(let y=Math.min(...ys)+30;y<Math.max(...ys)-20;y+=34)for(let x=Math.min(...xs)+24;x<Math.max(...xs)-20;x+=36){if(pen.pasture.length>=200)break;const p={x,y};if(inAnimalPolygon(p,poly)&&penWalkRoute(pen,gatePoint(pen)!,p)&&!pen.pasture.some(q=>Math.hypot(q.x-x,q.y-y)<20))pen.pasture.push({x,y,height:3,grazedDay:0});}}return next;}
+export function placePaddock(source:Snapshot,id:number,poly:P[],gate:number,gateOffset=.5,resizing=false):Snapshot|null{if(paddockPlacementIssue(source,id,poly,gate,gateOffset,resizing))return null;const next=structuredClone(source),s=next.travel.livestock!,pen=s.pens.find(p=>p.id===id)!;if(!pen.boundary.length)s.packed.paddock--;pen.boundary=structuredClone(poly);pen.gate=gate;pen.gateOffset=gateOffset;const wall=coopWallForBoundary(pen.coop,poly);if(wall===null)delete pen.coopWall;else pen.coopWall=wall;if(pen.housing==='barn'){pen.pasture=(pen.pasture??[]).filter(p=>inAnimalPolygon(p,poly));const xs=poly.map(p=>p.x),ys=poly.map(p=>p.y);for(let y=Math.min(...ys)+30;y<Math.max(...ys)-20;y+=34)for(let x=Math.min(...xs)+24;x<Math.max(...xs)-20;x+=36){if(pen.pasture.length>=200)break;const p={x,y};if(inAnimalPolygon(p,poly)&&penWalkRoute(pen,gatePoint(pen)!,p)&&!pen.pasture.some(q=>Math.hypot(q.x-x,q.y-y)<20))pen.pasture.push({x,y,height:3,grazedDay:0});}}return next;}
 export function placeAnimalFixture(source:Snapshot,id:number,kind:AnimalFixture,p:P,rotation=0):Snapshot|null{const old=source.travel.livestock?.pens.find(p=>p.id===id);if(!old||(old.housing==='barn'?!['hayrack','trough','shade','climber','brush','scratch','shearing'].includes(kind):!['feeder','drinker','dustBath','perch','shade'].includes(kind))||old.fixtures[kind]||!source.travel.livestock?.packed[kind]||(rotation!==0&&rotation!==1)||rotation===1&&!['dustBath','perch'].includes(kind)||!canPlaceAnimalFixture(source,old,kind,p,rotation))return null;const next=structuredClone(source),s=next.travel.livestock!,pen=s.pens.find(p=>p.id===id)!;s.packed[kind]--;pen.fixtures[kind]={...p};if(pen.pasture){const b=movedAnimalBox(kind,p,rotation);pen.pasture=pen.pasture.filter(q=>q.x<b.x-14||q.x>b.x+b.w+14||q.y<b.y-14||q.y>b.y+b.h+14);}if(rotation)pen.rotations={...pen.rotations,[kind]:1};return next;}
 export function animalAreaOccupied(s:Snapshot,box:AnimalBox){const poly=boxCorners(box);return (s.travel.livestock?.pens??[]).some(pen=>animalBoxOverlap(box,movedAnimalBox('coop',pen.coop))||pen.boundary.length&&animalPolygonsOverlap(poly,pen.boundary));}
 // A real route through the farm gate, around existing beds and furniture.

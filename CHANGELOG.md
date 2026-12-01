@@ -2,6 +2,11 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Húzással nagyobbítható és kisebbíthető kifutó: az oldalfal két végpontja és a kapcsolódó oldalak együtt mozognak; nincs megmaradó belső kerítés. Menthető előnézet, visszavonás, a berendezések és állatok védelme.
+- Lakott kifutók felszerelései Bontóvassal áthelyezhetők. Az állatgondozóban Áthelyezés eszköz segít; az etető maradéka a Készletbe kerül. A kurzor mozgatása önmagában nem vesz fel tárgyat.
+- A széna bálaként látszik Mara autóján, kezében és a postaládánál. Részletesebb, aranyosabb kecske- és juhikonok, a meglévő színváltozatokkal.
+
+
 - Mara korábban indul a bokroktól, hogy 2:00-ra az átadóhoz érjen. A ritkább képkockafrissítés és az út közbeni újratöltés nem indít új késést; az érkezésig még bepakolható áru a fuvarba kerül.
 
 

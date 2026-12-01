@@ -104,7 +104,9 @@ export class MarketTruckArt{
   this.crates.forEach((_,i)=>{const columns=this.crates.length>9?4:3,dx=columns===4?30:40,dy=columns===4?16:21,x=-118+i%columns*dx,y=-30+Math.floor(i/columns)*dy;box(x,x+dx-4,y,y+dy-3,38,58,0xc7a36a,0xa27a46,0x89633c);box(x+3,x+dx-7,y+2,y+dy-5,58,59,0x715537,0x715537,0x715537);});
   // Incoming sacks and closed transport baskets share the same projected flatbed slots.
   this.incoming.slice(0,Math.max(0,9-this.crates.length)).forEach((item,j)=>{const i=this.crates.length+j,x=-118+i%3*40,y=-30+Math.floor(i/3)*21;
-   if(item.kind==='feed'){
+   if(item.kind==='hay'){
+    box(x+1,x+35,y+1,y+19,38,61,0xc8be77,0xaaa35e,0x8b8749);for(let k=0;k<8;k++){const yy=y+2+k*2;quad([[x+2,yy,61.2],[x+33,yy-1,61.2],[x+33,yy-.3,61.2],[x+2,yy+.7,61.2]],k%2?0xe0d78f:0x969650);box(x+2,x+34,y+19,y+19.3,40+k*2.5,40.5+k*2.5,k%2?0xd9cf83:0x85844a,0xd9cf83,0x85844a);}for(const xx of [x+10,x+26]){box(xx,xx+1.6,y+1,y+20,61.3,62.2,0xe3d4a0,0x817449,0x817449);box(xx,xx+1.6,y+19,y+20,38,61,0x817449,0xe3d4a0,0xe3d4a0);}
+   }else if(item.kind==='feed'){
     const rings=[{z:38,rx:6,ry:4},{z:41,rx:11,ry:7},{z:49,rx:12,ry:8},{z:58,rx:10,ry:7},{z:64,rx:3.5,ry:2.5},{z:66,rx:3,ry:2},{z:72,rx:6,ry:3}],segments=12;
     for(let row=0;row<rings.length-1;row++)for(let k=0;k<segments;k++){const a=k*Math.PI*2/segments,b=(k+1)*Math.PI*2/segments,r=rings[row],t=rings[row+1],point=(ring:typeof r,angle:number)=>({x:x+18+Math.cos(angle)*ring.rx,y:y+9+Math.sin(angle)*ring.ry,z:ring.z});face([point(r,a),point(r,b),point(t,b),point(t,a)],row===4?0x78613e:[0xa68e64,0xb9a177,0xcfb98f,0xc5ae82][k%4]);}
     for(let k=0;k<3;k++){const xx=x+13+k*5;quad([[xx,y+16.5,44],[xx+.5,y+16.5,44],[xx+.3,y+15,58],[xx,y+15,58]],0xa18a5e);}box(x+14,x+23,y+17,y+17.3,49,57,0x718157,0x718157,0x718157);box(x+17,x+19,y+17.4,y+17.6,51,55,0xddbf77,0xddbf77,0xddbf77);
