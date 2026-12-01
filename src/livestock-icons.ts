@@ -23,6 +23,28 @@ export const livestockIcons={
  'animal:shade':`<path d="M6 13v21m24-21v21" stroke="${wood}" stroke-width="3"/><path d="m2 13 8-10h18l7 10z" fill="#7f9c86" stroke="#4f6d5a"/><path d="M3 13h31v4H3z" fill="#b6c3a2"/><ellipse cx="18" cy="33" rx="13" ry="3" fill="#596a4e" opacity=".4"/>`,
  animalFeed:'<path d="m8 5 20 0-2 7 5 19q-12 8-26 0l5-19z" fill="#b69c6b" stroke="#7d6a46"/><path d="M10 11h16" stroke="#655b40" stroke-width="2"/><path d="M18 29V15m0 5-5-3m5 7 5-3" stroke="#e3cf8b" stroke-width="2"/>',
  henEgg:'<path d="M18 3C9 3 3 21 7 29c5 10 20 9 23-1C33 19 25 3 18 3z" fill="#d6b78c" stroke="#a88b68"/><path d="M14 9C7 16 7 26 12 29" fill="none" stroke="#f2dfb9" stroke-width="3" stroke-linecap="round"/>',
- ...Object.fromEntries((['chestnut','cream','speckled'] as const).map((kind,i)=>[`hen:${kind}`,`<path d="m8 25-5-10 8 3" fill="${['#8e583b','#c6bea0','#535d58'][i]}"/><ellipse cx="17" cy="25" rx="12" ry="9" fill="${['#bc8150','#e9dfbd','#929b8d'][i]}"/><ellipse cx="20" cy="22" rx="7" ry="6" fill="${['#d6a16c','#f6edcf','#bbc1ad'][i]}"/><circle cx="26" cy="13" r="6" fill="${['#c68b57','#ede3c1','#a8b09e'][i]}"/><path d="m23 7 1-4 3 2 3-1 1 5" fill="#b85848"/><path d="m31 12 5 2-5 2" fill="#cfac5f"/><circle cx="27" cy="12" r="1.3" fill="#303c30"/><path d="m13 33-1 4m10-4 1 4" stroke="#a68746" stroke-width="2"/>${i===2?'<path d="m10 23 2 2m3-6 2 2m2 5 2 2m-8 1 2 2" stroke="#5e6b60" stroke-width="1.5"/>':''}`]))
+ ...Object.fromEntries((['chestnut','cream','speckled'] as const).map((kind,i)=>{
+  const [body,wing,head,tail,outline,feather]=[
+   ['#bd7f4c','#dca36b','#dfb17a','#8e593e','#895c3d','#edc58e'],
+   ['#e4d8b5','#f7edce','#f7edcf','#bcb398','#a69874','#fff7dd'],
+   ['#919b8c','#bac2ad','#c4cbb6','#59695e','#5c6e60','#dde1c9']
+  ][i];
+  return [`hen:${kind}`,`<ellipse cx="17" cy="34" rx="13" ry="1.7" fill="#344e39" opacity=".23"/>
+   <path d="m12 29-.6 4m9-4 .7 4m-12 .5 2-.7 2 .7m6-.2 2-.5 2 .5" fill="none" stroke="#c5a15b" stroke-width="1.3" stroke-linecap="round"/>
+   <path d="M10 22Q3 23 2 14q4 0 7 4-4-7-2-9 5 1 7 10" fill="${tail}" stroke="${outline}" stroke-width=".7" stroke-linejoin="round"/>
+   <path d="M6 24q-1-8 9-10 5-1 6-5l9 5q-1 4-2 7 3 10-10 11Q7 32 6 24" fill="${body}" stroke="${outline}" stroke-width=".7"/>
+   <path d="M11 18q-5 5 0 9 5 4 12 0-3 5-10 3-8-2-6-8" fill="${wing}" opacity=".55"/>
+   <path d="M11 20q4-5 11-2 6 4 0 9-8 5-12-1-2-3 1-6" fill="${wing}"/>
+   <path d="m12 23q2 3 5 2m0-4q2 3 5 2m-5 4q2 2 4 0" fill="none" stroke="${feather}" stroke-width=".8" stroke-linecap="round"/>
+   ${i===2?'<path d="m9 20 1.5 1m3-4 1 1m-6 7 1.5 1m5 3 1.5 1m2-10 1.5 1m1 4 1.5 1m1-9 1.5 1" stroke="#5d7061" stroke-width="1.5" stroke-linecap="round"/><path d="m12 19 1 .5m1 6 1 .5m5-4 1 .5m0 7 1 .5" stroke="#e1e4ce" stroke-width="1.1" stroke-linecap="round"/>':''}
+   <path d="M21 8q-2-2-.7-3.5 1.8-1 2.8 1.5-.5-5 2-4 2 .3 1.6 4 2-3 3.2-.8.8 2-1.6 4" fill="#cb6d58" stroke="#9d5346" stroke-width=".6"/>
+   <path d="M24 15q5-1 4 4-2 3-3-1" fill="#bc6654"/>
+   <path d="M20 11q0-5 6-5 7 0 7 7-1 6-7 6-7 0-6-8" fill="${head}" stroke="${outline}" stroke-width=".7"/>
+   <path d="M22 10q1-3 5-2" fill="none" stroke="${feather}" stroke-width="1.5" stroke-linecap="round"/>
+   <path d="m31 12 4 1.6-4 2q-2-1 0-3.6" fill="#e2b665" stroke="#b08a46" stroke-width=".5" stroke-linejoin="round"/>
+   <ellipse cx="27.7" cy="11.5" rx="1.9" ry="2.3" fill="#2e3e32"/><circle cx="28.2" cy="10.8" r=".7" fill="#fff8e4"/>
+   <ellipse cx="25.4" cy="15" rx="1.8" ry="1.1" fill="#d68f73" opacity=".6"/>
+   <path d="m30.5 15.1 1.4-.2" stroke="#956f43" stroke-width=".5" stroke-linecap="round"/>`];
+ }))
 };
 export type LivestockIcon=keyof typeof livestockIcons|`animal:${'barn'|'hayrack'|'trough'|'climber'|'brush'|'scratch'|'shearing'}`|`hen:${'chestnut'|'cream'|'speckled'|'goat'|'sheep'}`;

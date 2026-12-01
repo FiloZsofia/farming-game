@@ -1978,3 +1978,7 @@ Az átadó csak a tényleges megérkezéskor rögzíti az elszállítandó árut
 - Ugyanígy kisebbíthető a kifutó. Az otthon és minden berendezés maradjon belül; a konkrét akadály neve megjelenik. A kint maradó állat neve is megjelenik, ilyen terv nem menthető. A ház falához közvetlenül csatlakozó rögzített pontok megmaradnak. A lakók, felszerelések és gondozási adatok megőrzendők; a kisebb területről kifelé vezető állatútvonalak újraterveződnek.
 - Az állatgondozó ideiglenes eszközsávjában az **Áthelyezés** Bontóvasat választ. Kattintással vagy F-fel a berendezés a Készletbe kerül, onnan újra lehelyezhető, lakott és megrendelt állatokra váró kifutóban is. A bent maradt takarmány/széna is visszakerül a Készletbe; feltöltéskor ismét felhasználható. A lakott/megrendelt otthon és maga a lakott kifutó továbbra sem vehető el az állatoktól. Teli Készletnél nincs részleges felvétel vagy veszteség.
 - A mentés elfogadja, ha egy lakott kifutó berendezése átmenetileg a Készletben van. A hiányzó felszerelés visszahelyezéséig a gondozás/termelés feltételei továbbra is érvényesek, a rendelt állat Maránál biztonságban vár. Új állatot továbbra is csak megfelelően berendezett otthonba lehet rendelni.
+
+### Tyúkok ikonjai — 2026-12-01
+
+A kecske- és juhikonokhoz igazodva mindhárom tyúkváltozat részletesebb, aranyosabb közös ikont használ a boltban és az állatgondozásban: kerekded test, rétegzett szárnytollak, kis taraj és lebernyeg, fénylő szem, finom pír. A vörös, krémfehér és kendermagos változat színe és mintázata különböző marad.
