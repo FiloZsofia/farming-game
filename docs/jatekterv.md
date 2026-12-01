@@ -1992,3 +1992,11 @@ A változatlan erdei rajz nem épül újra állatgondozás, legelés vagy kifut�
 ### Kifutóméretezés gombjai — 2026-12-01
 
 A kerítés húzásának befejezése csak a húzási állapotot és a gombok engedélyezését frissíti, nem cseréli le az ablak DOM-elemeit. Egyéb egérfelengedés sem építi újra az ablakot. Így a Módosítás mentése és a Mégsem gomb pointerdown → pointerup → click sorrendje megmarad. Az otthonválasztó és a mentésgomb között 8 px térköz van. Ezt futó játékban, tényleges egéreseményekkel kell ellenőrizni: a programból hívott click() nem reprodukálja a hibás eseménysorrendet.
+
+### Kecske–juh méretek, mozdulatok és otthonválasztás — 2026-12-01
+
+Az istálló a korábbi rajz 1,65-szörös, a kecskék és juhok szénarácsa, nagy itatója, mászóemelvénye, keféje, dörgölőző oszlopa és nyíróhelye 1,4-szeres méretű. Istállóhoz a közös árnyékoló magasabb, 1,7-szeres változata tartozik. Részletesebb faillesztések, vasalatok, tetőlemezek, szálak és fények teszik olvashatóbbá a tárgyakat. A tyúkok felszereléseinek mérete megmarad. A közös `livestock-layout.ts` méretei a rajzolást, helyellenőrzést, megközelítést, mozgási akadályokat, gondozást, gazeltávolítást, kerítéscsatlakozásokat és a térképet együtt vezérlik. A már mentett régi istállóhoz csatlakozó kerítést a betöltés továbbra is elfogadja; a meglévő tárgyak helyadata nem változik.
+
+A kecske a mászó rámpájához lép, látható íven felugrik az emelvényre, ott mozog, majd leugrik és a talajszinti indulóhelyére tér vissza. A tekintet követi az ugrás irányát, az árnyék az alatta lévő felületen marad. A kecske a keféhez, a juh a dörgölőző oszlophoz oldalával odasimul és ringatózik. A pihenő állatok az árnyékoló alatt két sorban helyezkedhetnek el.
+
+Kifutócsomag lehelyezésekor a legutóbb kialakított, még körbe nem kerített otthon az alapértelmezett; ha ilyen nincs, a legutóbbi otthon. Kézzel továbbra is választható másik. A Gazdaudvar minden új megnyitáskor az adott fajhoz tartozó legutóbbi lakhelyet jelöli ki: tyúkoknál tyúkól, kecskéknél és juhoknál közös istálló. Az Új otthon csak akkor lehet automatikus, ha még nincs megfelelő lakhely. A kézi választás továbbra is elérhető.

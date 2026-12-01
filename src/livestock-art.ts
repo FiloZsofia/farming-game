@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import {COOP_CLEAN_INTERVAL,animalItemNames,type AnimalItem,type AnimalPen,type HenVariety} from './livestock';
 import {gatePoint} from './livestock-geometry';
 export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<AnimalItem,'paddock'>,x=0,y=0,day=1,pen?:AnimalPen,rotation=0,fillProgress=1,waterSource?:{x:number;y:number}){
- if(['barn','hayrack','trough','climber','brush','scratch','shearing'].includes(item)){drawGrazerFurniture(g,item,x,y,day,pen,fillProgress);return;}
+ if(['barn','hayrack','trough','climber','brush','scratch','shearing'].includes(item)||item==='shade'&&pen?.housing==='barn'){drawGrazerFurniture(g,item,x,y,day,pen,fillProgress);return;}
  const rect=(xx:number,yy:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRoundedRect(x+xx,y+yy,w,h,.8);
  const line=(xx:number,yy:number,xxx:number,yyy:number,c:number,w=1)=>g.lineStyle(w,c).lineBetween(x+xx,y+yy,x+xxx,y+yyy);
  const oval=(xx:number,yy:number,w:number,h:number,c:number,a=1)=>g.fillStyle(c,a).fillEllipse(x+xx,y+yy,w,h);

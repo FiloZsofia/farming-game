@@ -2,6 +2,10 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Nagyobb, részletesebb istálló és kecske–juh berendezések, magasabb árnyékolóval. A lehelyezés, megközelítés, takarítás, kerítéscsatlakozás és térkép ugyanazokat az új méreteket követi.
+- A kecskék látható íven fel- és leugranak a mászóemelvényről; mindkét dörgölőzőnél a tárgyhoz simuló mozdulat jelenik meg.
+- Új kifutónál a legutóbbi, még kerítés nélküli otthon az alapértelmezett. A Gazdaudvarban fajonként a legutóbbi megfelelő lakhely jelenik meg, nem az Új otthon lehetőség.
+
 - A kifutó méretezésének mentése és Mégsem gombja valódi egérkattintással is működik: az egérfelengedés nem hozza létre újra a gombokat a kattintás előtt. Térköz az otthonválasztó és a mentésgomb között.
 
 - Gyorsabb kifutómentés: a legelő fűfoltjai egy közös bejárhatósági vizsgálatot használnak; célirányosabb állati útvonalkeresés, megőrzött legelési állapot.
