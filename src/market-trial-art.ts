@@ -1,4 +1,4 @@
-import {marketCrateLayout,type StandExpansion} from './market-site';
+import {marketCrateLayout,marketCanopyDepth,type StandExpansion} from './market-site';
 import type {IncomingMarketCargo} from './market-incoming-cargo';
 import {paintCabInterior} from './market-cab-interior';
 import Phaser from 'phaser';
@@ -11,7 +11,7 @@ export {marketCratePoint} from './market-site';
 import {marketCratePoint} from './market-site';
 export async function loadMarketIcons(scene:Phaser.Scene,production=false){await Promise.all((production?farmProducts:marketProducts).map(async kind=>{const key=`market-product-${kind}`;if(scene.textures.exists(key))return;const svg=itemIcon(production?farmProductIcon(kind as FarmProduct):kind as Parameters<typeof itemIcon>[0]);svg.setAttribute('width','72');svg.setAttribute('height','72');const source='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)),img=new Image();await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error('A terményikon nem tölthető be.'));img.src=source;});scene.textures.addImage(key,img);}));}
 export class MarketStandArt{
- readonly root:Phaser.GameObjects.Container;private contents:Phaser.GameObjects.Container;
+ readonly root:Phaser.GameObjects.Container;readonly canopy:Phaser.GameObjects.Container;private contents:Phaser.GameObjects.Container;
  constructor(private scene:Phaser.Scene,private twoSided=false,private expansion:StandExpansion={}){
   this.root=scene.add.container(marketStandOffset,0).setDepth(50);const g=scene.add.graphics();this.root.add(g);const sx=this.expansion.left?351/268:1,sy=this.expansion.upper?165/129:1;g.setScale(sx,sy).setPosition(98*(1-sx),598*(1-sy));
   g.fillStyle(0x293d2d,.24).fillEllipse(-26,595,320,73);
@@ -26,7 +26,8 @@ export class MarketStandArt{
   }
   for(let row=0;row<3;row++){const y=marketCratePoint(row*3).y;g.fillStyle(0x43362a).fillRect(-169,y+18,266,5);g.fillStyle(0xb08e59).fillRect(-169,y+14,266,4);}
   // A shallow pitched canvas roof: curved panels, stitched seams and a scalloped valance.
-  const roof=this.scene.add.graphics().setScale(sx,sy).setPosition(98*(1-sx),598*(1-sy));this.root.add(roof);
+  this.canopy=scene.add.container(marketStandOffset,0).setDepth(marketCanopyDepth(this.expansion));this.root.once('destroy',()=>this.canopy.destroy(true));
+  const roof=this.scene.add.graphics().setScale(sx,sy).setPosition(98*(1-sx),598*(1-sy));this.canopy.add(roof);
   roof.fillStyle(0x283d32,.28).fillPoints([{x:-189,y:458},{x:108,y:438},{x:118,y:459},{x:-187,y:480}],true);
   for(let i=0;i<10;i++){
    const x=-188+i*30,y=425-i*1.5,color=i%2?0xd5c8a0:0x6e8871;

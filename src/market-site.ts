@@ -1,3 +1,4 @@
+import {groundDepth} from './world-depth';
 import type {SavedStand,StandCrate} from './homestead-state';
 export const marketStandOffset=-65;
 export const marketStand={left:-170+marketStandOffset,right:98+marketStandOffset,top:469,bottom:598};
@@ -16,3 +17,5 @@ export function marketCrateOrder(s?:StandExpansion){const slots=marketCrateLayou
 
 /** Tidy occupied piles in visible reading order without merging, changing or dropping their contents. */
 export function compactStandCrates(stand:SavedStand){const order=marketCrateOrder(stand),occupied=order.flatMap(i=>stand.crates[i]?[{...stand.crates[i]!}]:[]),crates:(StandCrate|null)[]=Array(order.length).fill(null);occupied.forEach((crate,i)=>{crates[order[i]]=crate;});return crates;}
+
+export const marketCanopyDepth=(s?:StandExpansion)=>groundDepth(marketStandFor(s).top);

@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A Terményátadó ponyvája a fákkal és szereplőkkel közös, talajhely szerinti rajzsorrendet használ: a hátul álló fát takarja, az elöl álló fa a ponyva előtt marad. Mind a négy átadóméretnél ellenőrizve.
+
+
 - A Terményátadó ponyvája eltakarja a mögötte álló Samet közeli gyümölcsfánál is. Bontóvassal az átadó mögötti fa kattintással és F-fel visszavehető; a fa látható lombja is kijelölhető.
 
 

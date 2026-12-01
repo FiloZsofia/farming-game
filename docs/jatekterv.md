@@ -1960,6 +1960,6 @@ A Terményátadó **Beszélgetés Marával** gombja napközben mindig elérhető
 
 ### Átadó mögötti takarás és Bontóvas — 2026-12-01
 
-Az átadó északi oldalán álló Samet a ponyva és a tartószerkezet takarja, minden bővítési méretnél. A közeli gyümölcsfa mélységrendje nem írhatja ezt felül. Elöl és a ponyván kívül Sam látható marad.
+A ponyva külön rajzrétegként a fákkal és szereplőkkel közös, talajhely szerinti mélységrendbe tartozik, minden bővítési méretnél. A mögötte álló fa törzse és Sam takarásba kerül; az előtte álló fa lombja viszont a ponyva előtt marad. Nem a szereplő vagy a tárgy típusa, hanem a törzs/talp talajhelye dönti el a sorrendet. A rakodóoldalon Mara és a rakomány autóhoz viszonyított takarása megmarad.
 
 Bontóvasnál a tárgyfelvétel megelőzi az átadó és más közeli interakciók megnyitását, kattintásra és F-re is. Gyümölcsfa a látható törzsére vagy lombjára kattintva kiválasztható; Samnek továbbra is a törzs közelében kell állnia. A lomb kijelölhetősége nem változtatja meg a talajszinti ütközést vagy az építési szabályokat.
