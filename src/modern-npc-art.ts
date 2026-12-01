@@ -56,7 +56,7 @@ export function drawModernVillager(scene:Phaser.Scene,root:Phaser.GameObjects.Co
  for(const sign of [-1,1]){line(body,0xe5d5b8,.35,[sign*4.4,-30,sign*4.7,-28.3]);if(!annie)line(body,0x5a6559,.35,[sign*4.8,-19,sign*3.7,-18]);}
  if(leo||simon){line(body,0xd6c198,.35,[-4.6,-14,0,-13.5,4.6,-14]);for(const sign of [-1,1]){body.fillStyle(0xd4b27c).fillCircle(sign*2.9,-28,.45);line(body,0x6c624a,.4,[sign*3.6,-22,sign*3.6,-17]);}line(body,0xbaa382,.35,[-2.5,-15,-1.8,-13.7]);}
  const armX=annie?4.6:mara?5.2:6.2,armY=-30;
- const arm=(x:number)=>{const c=scene.add.container(x,armY);root.add(c);const a=g(c);round(a,shirt,-1.6,-.5,3.2,8,1.5);line(a,0xe5d8bf,.4,[-1,1,-.6,4]);line(a,0x8f9588,.35,[1.1,2,1,5]);round(a,0xb9bba9,-1.8,6,3.6,1.8,.5);line(a,0xf0e7d0,.4,[-1.5,6.3,1.5,6.3]);round(a,skin,-1.15,7.5,2.7,7.3,1.2);line(a,0xffd9b7,.4,[-.5,8,-.5,12]);round(a,mara?0xab916b:skin,-1.4,12.5,3,2.8,1);return c;};
+ const arm=(x:number)=>{const c=scene.add.container(x,armY);root.add(c);const a=g(c);round(a,shirt,-1.6,-.5,3.2,8,1.5);line(a,0xe5d8bf,.4,[-1,1,-.6,4]);line(a,0x8f9588,.35,[1.1,2,1,5]);round(a,0xb9bba9,-1.8,6,3.6,1.8,.5);line(a,0xf0e7d0,.4,[-1.5,6.3,1.5,6.3]);round(a,skin,-1.15,7.5,2.7,7.3,1.2);line(a,0xffd9b7,.4,[-.5,8,-.5,12]);round(a,skin,-1.4,12.5,3,2.8,1);if(mara){round(a,skin,x<0?1:-1.9,12.4,.9,1.8,.4);line(a,0xc49b7b,.25,[-.6,14.4,.9,14.4]);}return c;};
  const leftArm=arm(-armX),rightArm=arm(armX),pony=scene.add.container(0,-39);root.add(pony);
  const head=scene.add.container(0,-40);root.add(head);const face=g(head);
  // Soft jaw, individual hair and readable eyes at actual game size.

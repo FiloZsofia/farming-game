@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A Terményátadó a bal felső rekesztől, látható sorrendben töltődik; a már bent lévő áruk is rendeződnek. Mara bővítései külön-külön visszavonhatók teljes gold- és favisszatérítéssel, az áru megőrzésével, majd újra megvehetők. Pontosabb foglaltsági ellenőrzés és indoklás építéskor.
+- Kidolgozottabb faragott tyúkdísz a Gazdaudvar falán; Mara leengedett, természetesebb szabad kéztartása séta közben.
+
 - Nagyobb állattartó farmok rajzolási terhelésének csökkentése: változatlan legelőképek újrahasználata, csak a látható állatok és berendezések rajzolása, az állatok napirendjének és a fokozatosan rövidülő fűnek a megtartásával. Kamerán kívüli ágyásbeporzók kihagyása és a világfeliratok ismételt sortördelésének megszüntetése.
 
 - Séta/futás közbeni rajzolási terhelés csökkentése: a déli erdő lezáró fasora egyszer kirajzolt képként készül, a kamerán kívüli erdei tárgyak rajzolása kimarad, a feliratok és fények közösen használják a képkocka vászonméreteit.

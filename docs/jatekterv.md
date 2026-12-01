@@ -1939,3 +1939,11 @@ Nagy, változatlan erdei növényzet nem maradhat minden képkockán újra feldo
 ### Nagyobb állattartó farmok teljesítménye
 
 A kamera nélküli rajzolás kihagyása nem állíthatja le az állatok napirendjét, mozgását, legelését vagy gondozási eseményeit. Csak a megjelenítés hagyható ki; visszatéréskor az aktuális állapot látszik. A legelő karámonként újrahasznált képe változatlan fűnél nem készül újra. A harapás közbeni fokozatos rövidüléskor frissül, a mentett legelést pedig nem szabad kétszer levonni a megjelenített magasságból. A legelő felszedésekor a gyorsítótárazott képét is el kell távolítani.
+
+### Terményátadó: rendezett rekeszek és visszavonható fejlesztés
+
+A felső sor és a bal oldali oszlop külön visszavonható Mara vásárlási ablakában: a gomb neve **Bővítés visszavonása**, irányonként teljes **260 gold és 14 fa** jár vissza. Ezután ugyanaz a fejlesztés ismét megvásárolható. A másik irány megmarad. Az áruk megőrzendők; ha a kisebb átadóba nem fér vissza minden, előbb ki kell venni belőle. Rakodás közben vagy a visszajáró fához elégtelen készlethelynél a gomb az okot feltüntetve inaktív.
+
+A rekeszek a látható bal felső saroktól, soronként töltődnek; a meglévő halmok betöltéskor és fejlesztéskor is ebbe a sorrendbe kerülnek, mennyiségváltozás nélkül. Ez felülírja a korábbi, fejlesztés után is az eredeti fizikai rekeszhelyet előnyben részesítő pakolást. A világ és az ablak ugyanazt a rekeszállapotot mutatja.
+
+A foglalt bővítési sávba nem készül átadó: az akadály megnevezése megjelenik, gold és fa nem vonódik le, tárgy nem törlődik vagy mozdul el automatikusan. Talajon elfoglalt területet vizsgálunk; a gyümölcsfa lombja és a gaz nem akadály.
