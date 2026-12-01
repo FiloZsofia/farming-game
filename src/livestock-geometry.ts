@@ -48,11 +48,31 @@ export function paddockShapeIssue(s:Snapshot,pen:AnimalPen,poly:P[],resizing=fal
 }
 export function canDrawPaddock(s:Snapshot,pen:AnimalPen,poly:P[]){return paddockShapeIssue(s,pen,poly)===null;}
 export function animalApproach(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0,housing?:'barn'){const b=movedAnimalBox(kind,p,rotation,housing);return {x:p.x,y:b.y+b.h+10};}
-export function canPlaceAnimalFixture(s:Snapshot,pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0){
- const box=movedAnimalBox(kind,p,rotation,pen.housing);if(!pen.boundary.length||!boxCorners(box).every(q=>inAnimalPolygon(q,pen.boundary))||!inAnimalPolygon(animalApproach(kind,p,rotation,pen.housing),pen.boundary)||animalBoxOverlap(box,movedAnimalBox(pen.housing??'coop',pen.coop),8))return false;
- if(Object.entries(pen.fixtures).some(([k,q])=>animalBoxOverlap(box,movedAnimalBox(k as AnimalFixture,q!,pen.rotations?.[k as AnimalFixture],pen.housing),7)))return false;
- const next={...pen,fixtures:{...pen.fixtures,[kind]:p},rotations:{...pen.rotations,...(rotation?{[kind]:rotation as 1}:{})}};const gate=gatePoint(next);return !!gate&&[animalApproach(pen.housing??'coop',pen.coop),...Object.entries(next.fixtures).map(([k,q])=>animalApproach(k as AnimalFixture,q!,next.rotations?.[k as AnimalFixture],next.housing))].every(q=>!!penWalkRoute(next,gate,q,[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)]));
+/** Front access is preferred, but a fence must not forbid an accessible side. */
+export function animalFixtureApproaches(pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0){
+ const box=movedAnimalBox(kind,p,rotation,pen.housing),front=animalApproach(kind,p,rotation,pen.housing),sides=[{x:box.x-6,y:p.y+2},{x:box.x+box.w+6,y:p.y+2}];
+ return kind==='brush'||kind==='scratch'?[...sides,front]:[front,...sides,{x:p.x,y:box.y-6}];
 }
+export function animalFixtureRoute(pen:AnimalPen,start:P,kind:AnimalFixture,p:P,trees:readonly P[]=[],rotation=0){
+ for(const target of animalFixtureApproaches(pen,kind,p,rotation)){const route=penWalkRoute(pen,start,target,trees);if(route)return route;}return null;
+}
+export function animalFixturePlacementIssue(s:Snapshot,pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0):string|null{
+ if(!pen.boundary.length)return 'Előbb készíts kifutót az otthon körül.';
+ const box=movedAnimalBox(kind,p,rotation,pen.housing);
+ if(!boxCorners(box).every(q=>inAnimalPolygon(q,pen.boundary)))return 'A berendezés egy része a kerítésen kívülre érne.';
+ if(animalBoxOverlap(box,movedAnimalBox(pen.housing??'coop',pen.coop),8))return `A berendezés túl közel kerülne ${pen.housing?'az istállóhoz':'a tyúkólhoz'}.`;
+ const collision=Object.entries(pen.fixtures).find(([k,q])=>animalBoxOverlap(box,movedAnimalBox(k as AnimalFixture,q!,pen.rotations?.[k as AnimalFixture],pen.housing),7));
+ if(collision)return `A lehelyezést akadályozza: ${animalItemNames[collision[0] as AnimalFixture].toLocaleLowerCase('hu')}.`;
+ const next={...pen,fixtures:{...pen.fixtures,[kind]:p},rotations:{...pen.rotations,...(rotation?{[kind]:rotation as 1}:{})}},gate=gatePoint(next),trees=[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)];
+ if(!gate)return 'Előbb alakítsd ki a kifutó kapuját.';
+ if(!animalFixtureRoute(next,gate,kind,p,trees,rotation))return 'A kaputól nem lehet eljutni ehhez a berendezéshez. Hagyj mellette szabad átjárót.';
+ const home=animalApproach(pen.housing??'coop',pen.coop);
+ if(penWalkRoute(pen,gate,home,trees)&&!penWalkRoute(next,gate,home,trees))return 'Ez a hely elzárná az otthon bejáratát.';
+ // A previously blocked, unchanged item must not prevent restoring another item.
+ for(const [k,q]of Object.entries(pen.fixtures))if(animalFixtureRoute(pen,gate,k as AnimalFixture,q!,trees,pen.rotations?.[k as AnimalFixture])&&!animalFixtureRoute(next,gate,k as AnimalFixture,q!,trees,pen.rotations?.[k as AnimalFixture]))return `Ez a hely elzárná a következő berendezés megközelítését: ${animalItemNames[k as AnimalFixture].toLocaleLowerCase('hu')}.`;
+ return null;
+}
+export function canPlaceAnimalFixture(s:Snapshot,pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0){return animalFixturePlacementIssue(s,pen,kind,p,rotation)===null;}
 function penNavigation(pen:AnimalPen,trees:readonly P[]=[]){
  const step=8,minX=Math.floor(Math.min(...pen.boundary.map(p=>p.x))/step)*step,minY=Math.floor(Math.min(...pen.boundary.map(p=>p.y))/step)*step;
  const boxes=[...trees.map(p=>({x:p.x-7,y:p.y-5,w:14,h:10})),movedAnimalBox(pen.housing??'coop',pen.coop),...Object.entries(pen.fixtures).filter(([k])=>k!=='dustBath'&&k!=='shade').map(([k,p])=>movedAnimalBox(k as AnimalFixture,p!,pen.rotations?.[k as AnimalFixture],pen.housing))];

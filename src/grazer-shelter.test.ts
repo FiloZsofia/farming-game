@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {updateGrazerBehavior} from './grazer-behavior';
+import {grazerShelterPose} from './grazer-shelter';
+import type {AnimalPen,Hen} from './livestock';
+import type {HenMotion} from './hen-behavior';
+const pen:AnimalPen={id:1,name:'Istálló',housing:'barn',coop:{x:0,y:-50},boundary:[{x:-180,y:-180},{x:180,y:-180},{x:180,y:200},{x:-180,y:200}],gate:2,fixtures:{},feed:0,eggs:0,wateredDay:1,cleanedDay:1};
+const animal=(id:number):Hen=>({id,penId:1,variety:id%2?'goat':'sheep',name:'Lakó',arrivedDay:1,lastLayDay:0,careDays:0,personality:'curious'});
+const motion=(x=60,y=140):HenMotion=>({p:{x,y},route:[],activity:'stand',choice:-1,look:1,dwell:0});
+it('walks both species into the barn at night and walks out again at dawn',()=>{for(let id=1;id<=4;id++){const h=animal(id),m=motion();let entered=false;for(let i=0;i<300;i++){updateGrazerBehavior(pen,h,m,.1,370,1,[]);const pose=grazerShelterPose(pen,id,m,true);if(pose?.walking)entered=true;}expect(entered).toBe(true);expect(m.shelter?.phase).toBe('inside');expect(grazerShelterPose(pen,id,m,true)?.hidden).toBe(true);updateGrazerBehavior(pen,h,m,.1,0,2,[]);expect(m.shelter?.phase).toBe('leaving');expect(grazerShelterPose(pen,id,m,false)?.hidden).toBe(false);for(let i=0;i<14;i++)updateGrazerBehavior(pen,h,m,.1,0,2,[]);expect(m.shelter).toBeUndefined();}});
+it('does not hide an animal that cannot reach the entrance',()=>{const m=motion(900,900);for(let i=0;i<50;i++)updateGrazerBehavior(pen,animal(1),m,.1,370,1,[]);expect(m.shelter).toBeUndefined();expect(grazerShelterPose(pen,1,m,true)).toBeNull();});
+it('can call a sheltered animal back out for husbandry',()=>{const m=motion(0,-26.8);m.shelter={phase:'inside',elapsed:0};const target={x:100,y:100};for(let i=0;i<300;i++)updateGrazerBehavior(pen,animal(1),m,.1,370,1,[],target);expect(m.shelter).toBeUndefined();expect(m.p.x).toBeCloseTo(target.x);expect(m.p.y).toBeCloseTo(target.y);});

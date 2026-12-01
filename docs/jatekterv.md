@@ -2000,3 +2000,11 @@ Az istálló a korábbi rajz 1,65-szörös, a kecskék és juhok szénarácsa, n
 A kecske a mászó rámpájához lép, látható íven felugrik az emelvényre, ott mozog, majd leugrik és a talajszinti indulóhelyére tér vissza. A tekintet követi az ugrás irányát, az árnyék az alatta lévő felületen marad. A kecske a keféhez, a juh a dörgölőző oszlophoz oldalával odasimul és ringatózik. A pihenő állatok az árnyékoló alatt két sorban helyezkedhetnek el.
 
 Kifutócsomag lehelyezésekor a legutóbb kialakított, még körbe nem kerített otthon az alapértelmezett; ha ilyen nincs, a legutóbbi otthon. Kézzel továbbra is választható másik. A Gazdaudvar minden új megnyitáskor az adott fajhoz tartozó legutóbbi lakhelyet jelöli ki: tyúkoknál tyúkól, kecskéknél és juhoknál közös istálló. Az Új otthon csak akkor lehet automatikus, ha még nincs megfelelő lakhely. A kézi választás továbbra is elérhető.
+
+### Berendezések visszarakása és éjszakai istálló — 2026-12-01
+
+A közös berendezés-lehelyezési ellenőrzés az elölről történő megközelítés mellett az oldalsó megközelítést is elfogadja. Egy változatlan, már korábban nehezen megközelíthető berendezés nem tilthatja le egy másik tárgy visszahelyezését. Az új tárgyhoz szabad út kell, és nem zárhatja el az otthon vagy egy eddig elérhető berendezés megközelítését. Valódi ütközés, kifutón kívüli hely, hiányzó tárgy vagy túl nagy távolság esetén az ablak röviden kiírja az okot. A szereplők ugyanazokat az alternatív megközelítéseket használják; a kerítés melletti nyíróhely oldalán Sam és a juh is elfér. A tyúkoknál az eredeti használati pont az elsődleges, szabad oldal esetén van tartalék megközelítés.
+
+A nyíróhely magas rögzítőkeretet, fejtartó hurkot, látható nyíróollót, merevített deszkaasztalt és gyapjúkosarat kapott. A magas keret nem növeli a talajon fenntartott helyet.
+
+A kecskék és juhok éjszaka az istálló ajtajához sétálnak, rövid belépési mozdulattal eltűnnek az épületben, reggel pedig kilépnek. Nem ülnek egymásra az ajtó előtt. Elzárt bejárat esetén nem teleportálnak be. Éjszakai betöltéskor bent pihennek; a gondozó adatlap ezt jelzi. Gondozáshoz szükség esetén kijönnek, a művelet csak az állat megérkezése után történhet meg. A bent tartózkodás futásidejű, a mentett napból és időből visszaálló állapot; nem változtatja a mentésformátumot, a gondozási ritmust vagy a férőhelyeket.

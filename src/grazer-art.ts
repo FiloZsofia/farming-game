@@ -27,7 +27,25 @@ function drawGrazerFurnitureBase(g:Phaser.GameObjects.Graphics,kind:string,x:num
  if(kind==='hayrack'){for(const a of [-19,16]){rect(a,-23,3,32,0x715a3d);line(a+1,-21,a+1,7,0xd2b382);}rect(-20,-20,40,22,0x8a7048);rect(-18,-19,36,18,0x564d32);if((pen?.feed??0)>0)for(let i=0;i<50*fill;i++){const a=-17+i*7%34;line(a,-2-i*3%17,a+4,-12-i*5%12,i%2?0xd8bc70:0xa58e50,.9);}for(let a=-18;a<=18;a+=6)line(a,-20,a+2,4,0xb19a6c,2);line(-21,-21,21,-21,0xdfc28a,2);line(-20,3,20,3,0x6a573a,2);for(const a of [-18,18])for(const yy of [-20,3])oval(a,yy,1.2,1.2,0x4c5c49);line(-17,5,17,5,0xc5ac78,.7);return;}
  if(kind==='trough'){rect(-19,-5,38,12,0x7b8f82);oval(0,-5,44,16,0xa5b5a1);oval(0,-6,37,11,0x4e655b);if(pen?.wateredDay===day){oval(0,-6,34,9,0x7eb8b2);line(-11,-7,5,-7,0xc7e3d4);if(fill<1)for(let i=0;i<4;i++)oval(-3+i*2,-22+(fill*20+i*4)%16,1.2,3,0xc1ddd1);}for(const a of [-17,15])rect(a,3,3,7,0x5d705e);line(-15,-2,-12,5,0xaec0ab,1);line(14,-2,12,5,0x526d61,.7);for(const a of [-18,18])oval(a,0,1.3,1.5,0xbcc9b2);return;}
  if(kind==='climber'){for(const a of [-22,17])rect(a,-23,5,28,0x73593b);rect(-25,-26,50,7,0xb79b66);for(let a=-22;a<24;a+=7)line(a,-25,a,-20,0x776041);g.fillStyle(0xaa8e5d).fillPoints([{x:x-20,y:y-20},{x:x-8,y:y-20},{x:x+20,y:y+13},{x:x+5,y:y+13}],true);for(let i=0;i<6;i++)line(-18+i*4,-17+i*5,-7+i*4,-17+i*5,0xd4ba82,1.7);line(-20,-20,17,3,0x7d6948,1.3);for(const a of [-22,20]){oval(a,-23,1.2,1.2,0x5b6250);line(a,-17,a,-3,0xc4a97b,.7);}return;}
- if(kind==='shearing'){rect(-24,-4,48,8,0xb5a077);for(let a=-23;a<24;a+=8)line(a,-4,a,3,0x816b47);for(const a of [-20,17])rect(a,4,4,8,0x7c6647);line(-20,-4,-20,-16,0x937750,3);line(-20,-16,-6,-16,0xc5ab7a,2);line(-22,0,22,0,0xd6c197,.8);for(const a of [-20,19])oval(a,2,1.2,1.2,0x646953);return;}
+ if(kind==='shearing'){
+  // Raised timber stand, head rail, hanging hand shears and a fleece basket.
+  for(const [a,b]of [[-21,-1],[17,-3],[-16,4],[21,3]]){rect(a,b,3,11,0x6d563c);line(a+.7,b+1,a+.7,b+9,0xc0a276,.7);}
+  line(-20,8,19,7,0x887044,2);line(-19,7,17,6,0xc2a575,.7);
+  g.fillStyle(0x75603f).fillPoints([{x:x-25,y:y-6},{x:x+17,y:y-10},{x:x+25,y:y-5},{x:x-17,y:y}],true);
+  g.fillStyle(0xc0a779).fillPoints([{x:x-25,y:y-8},{x:x+17,y:y-12},{x:x+25,y:y-7},{x:x-17,y:y-2}],true);
+  for(let i=0;i<6;i++)line(-23+i*7,-8-i*.65,-16+i*7,-3-i*.65,0x89724d,.7);
+  line(-17,-2,25,-7,0xe2c999,1.2);line(-17,0,24,-5,0x5e5038,1.3);
+  rect(-22,-36,3,34,0x755b3d);line(-21,-35,-21,-4,0xd4b485,.8);line(-21,-35,-5,-35,0x9b7e54,3);line(-21,-36,-5,-36,0xe0c492,.8);
+  line(-19,-20,-9,-33,0xb1986b,1.7);line(-5,-35,-5,-29,0x786447,1.4);g.lineStyle(1.2,0xd8c6a0).strokeEllipse(x-5,y-25,8,11);line(-8,-20,-3,-19,0x7d6241,1.2);oval(-20,-17,1.7,1.7,0x465b4c);
+  line(15,-9,15,-26,0x9b825a,2);line(14,-26,20,-26,0xd0b98b,1.4);g.lineStyle(.8,0x5e705e).strokeCircle(x+19,y-23,2);
+  // Two blades and two open handles remain legible at normal camera size.
+  g.fillStyle(0xcbd1ba).fillTriangle(x+17,y-21,x+13,y-12,x+20,y-16);g.fillStyle(0x94a798).fillTriangle(x+18,y-21,x+23,y-13,x+17,y-16);
+  g.lineStyle(1.1,0x6e6245).strokeCircle(x+16,y-9,2.4).strokeCircle(x+22,y-9,2.2);oval(18,-16,1.5,1.5,0x586e5c);
+  oval(14,7,18,8,0x8e7048);rect(5,1,18,6,0xb09159);oval(14,1,18,6,0xd4b77c);for(let i=0;i<6;i++)line(7+i*2.7,2,8+i*2.4,8,0x80663e,.7);line(6,5,23,5,0xe0c692,.8);
+  for(let i=0;i<7;i++){const a=8+i*7%13,b=-1-i*3%5;oval(a,b,6,5,i%2?0xe9dfbd:0xc9bb99);g.lineStyle(.5,0xb3a585).strokeEllipse(x+a,y+b,3,2);}
+  return;
+ }
+
  rect(-3,-30,6,35,0x836443);line(-2,-29,-2,3,0xccac74);oval(0,5,16,7,0x9d8a5a);if(kind==='brush'){rect(-10,-26,20,13,0x62563e);for(let i=-9;i<=9;i+=2){line(i,-27,i+1,-11,0xc4a76f,1.3);line(i,-26,i,-23,0xe2cc9c,.6);}for(const yy of [-25,-13])oval(0,yy,1.2,1.2,0x374f40);}else{for(let yy=-28;yy<1;yy+=3){line(-4,yy,4,yy+2,0xb9a277,1.5);line(-3,yy,2,yy+1,0xe1cba0,.6);}for(const yy of [-29,0])line(-4,yy,4,yy,0x596f5a,1.8);}
 }
 
