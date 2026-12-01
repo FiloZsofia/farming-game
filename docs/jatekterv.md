@@ -1935,3 +1935,7 @@ Mara a fejlesztési beszélgetés lezárásakor a teljes, akadályokat elkerül�
 ### Mozgás közbeni rajzolási teljesítmény
 
 Nagy, változatlan erdei növényzet nem maradhat minden képkockán újra feldolgozott vektoros Graphics. A déli lezárt erdő egyszer kirajzolt RenderTexture, a figyelmeztető felirata továbbra is a közös HTML-szövegrétegen marad. A változó, újragyűjthető erdei és falusi növényzet a frissítési útvonalát megtartja, de kamerán kívüli teljes rétege nem rajzolódik. A kamerához kötött HTML-feliratok és fények ugyanabban a képkockában közösen mérik meg a vásznat és a szülőelemeket, a postrender kamerakövetés megőrzésével.
+
+### Nagyobb állattartó farmok teljesítménye
+
+A kamera nélküli rajzolás kihagyása nem állíthatja le az állatok napirendjét, mozgását, legelését vagy gondozási eseményeit. Csak a megjelenítés hagyható ki; visszatéréskor az aktuális állapot látszik. A legelő karámonként újrahasznált képe változatlan fűnél nem készül újra. A harapás közbeni fokozatos rövidüléskor frissül, a mentett legelést pedig nem szabad kétszer levonni a megjelenített magasságból. A legelő felszedésekor a gyorsítótárazott képét is el kell távolítani.

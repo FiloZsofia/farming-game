@@ -1,3 +1,4 @@
+import {worldBoundsVisible} from './world-cull';
 import {farmBoundsFor} from './layout';
 import {catalogBedGaps} from './catalog-bed-gaps';
 import {animalAreaOccupied} from './livestock-geometry';
@@ -329,7 +330,7 @@ export class LivingBedController{
   const dt=Math.min(100,Math.max(0,time-this.lastSprayTime));this.lastSprayTime=time;this.sprayArt.clear();
   if(!dialogueOpen)for(const bed of this.garden.beds){const remaining=this.sprayRemaining.get(bed.id)??0,p=bed.irrigation,a=bed.area,view=this.scene.cameras.main.worldView;if(!p||remaining<=0)continue;if(this.garden.weather==='rain'||bed.state.weather==='rain'){this.sprayRemaining.delete(bed.id);continue;}this.sprayRemaining.set(bed.id,Math.max(0,remaining-dt));if(remaining-dt<=0)this.paint();if(a.x+a.w<view.x||a.x>view.right||a.y+a.h<view.y||a.y>view.bottom)continue;drawBedSpray(this.sprayArt,p,a,BED_SPRAY_DURATION-remaining);}
 
-  this.visitors.clear();for(const bed of this.committed())if(livingFlowers(bed.state))paintBedVisitors(this.visitors,bed.state,time,bed.area,false);
+  this.visitors.clear();for(const bed of this.committed())if(worldBoundsVisible({left:bed.area.x-24,right:bed.area.x+bed.area.w+24,top:bed.area.y-60,bottom:bed.area.y+bed.area.h+24},this.scene.cameras.main.worldView)&&livingFlowers(bed.state))paintBedVisitors(this.visitors,bed.state,time,bed.area,false);
  }
 
  destroy(){if(this.closed)return;this.closed=true;window.removeEventListener('keydown',this.onKey,true);this.scene.events.off('shutdown',this.destroy,this);for(const art of this.bedsArt.values())art.destroy();for(const sign of this.signs.values())sign.destroy();this.sprayArt.destroy();this.pathsArt.destroy();this.decorations.destroy();this.visitors.destroy();this.preview.destroy();this.panel.remove();this.progressUI.remove();this.learningHelp.destroy();this.addBedButton.remove();this.modal.destroy();this.seedControl?.remove();for(const {button,hidden,disabled,pressed}of this.toolbarState){button.hidden=hidden;button.disabled=disabled;if(pressed===null)button.removeAttribute('aria-pressed');else button.setAttribute('aria-pressed',pressed);}this.placementUI.remove();document.documentElement.style.removeProperty('--garden-panel-bottom');document.documentElement.style.removeProperty('--garden-feedback-bottom');}
