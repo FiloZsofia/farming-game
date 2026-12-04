@@ -52,3 +52,16 @@ it('varies ramp and jump choices independently across visits and avoids an obstr
  expect(seen.size).toBe(4);
  const m:HenMotion={p:{x:-150,y:120},route:[],activity:'stand',choice:2,look:1,dwell:0};updateGrazerBehavior(pen,goat,m,0,20,2,[{x:pen.fixtures.climber!.x-38*1.4,y:pen.fixtures.climber!.y+15*1.4}]);expect(m.climbPath).toBeUndefined();expect(m.climbJumpUp).toBeUndefined();expect(m.climbJumpDown).toBeUndefined();
 });
+it('accepts a shade with its roof over the fence while rejecting a base outside the paddock',async()=>{
+ const {animalFixturePlacementIssue,animalGroundBox,movedAnimalBox}=await import('./livestock-geometry');const s=home(),packed=packAnimalItem(s,1,'shade')!,pen=packed.travel.livestock!.pens[0],p={x:-280,y:-315};
+ expect(movedAnimalBox('shade',p,0,'barn').y).toBeLessThan(-330);expect(animalGroundBox('shade',p,0,'barn').y).toBeGreaterThan(-330);expect(animalFixturePlacementIssue(packed,pen,'shade',p)).toBeNull();expect(placeAnimalFixture(packed,1,'shade',p)).toBeTruthy();expect(animalFixturePlacementIssue(packed,pen,'shade',{...p,y:-325})).toContain('kerítés');
+});
+it('grows and harvests fleece after four cared days even while the shearing stand is packed',()=>{
+ let s=residents();const id=s.travel.livestock!.hens.find(h=>h.variety==='sheep')!.id;s=packAnimalItem(s,1,'shearing')!;
+ for(let day=2;day<6;day++){const pen=s.travel.livestock!.pens[0];pen.wateredDay=day;pen.cleanedDay=day;pen.feed=12;s.clock=createClock(day+1,()=>.5);s.travel.livestock=advanceLivestock(s.travel.livestock!,day+1);expect(s.travel.livestock.hens.find(h=>h.id===id)!.woolDays).toBe(day-1);s=decodeSnapshot(JSON.parse(JSON.stringify(s)))!;}
+ s.travel.livestock!.pens[0].wateredDay=6;expect(tendPen(s,1,'shear',id)).toBeNull();s=placeAnimalFixture(s,1,'shearing',{x:-45,y:90})!;const out=tendPen(s,1,'shear',id)!;expect(out.travel.livestock!.wool).toBe(1);expect(out.travel.livestock!.hens.find(h=>h.id===id)!.woolDays).toBe(0);
+});
+it('milks only the selected ready goat and does not consume another goats milk',()=>{
+ const s=residents(),l=s.travel.livestock!,goat=l.hens.find(h=>h.variety==='goat')!;goat.milkReady=true;goat.careDays=2;const other={...goat,id:l.nextId++,name:'Másik'};l.hens.push(other);l.pens[0].wateredDay=2;
+ const n=tendPen(s,1,'milk',other.id)!;expect(n.travel.livestock!.hens.find(h=>h.id===other.id)!.milkReady).toBe(false);expect(n.travel.livestock!.hens.find(h=>h.id===goat.id)!.milkReady).toBe(true);expect(tendPen(n,1,'milk',other.id)).toBeNull();
+});

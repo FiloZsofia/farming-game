@@ -2,6 +2,12 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Az árnyékoló tetője túlnyúlhat a karámkerítésen: a lerakás és az előnézet a talajszinti alapot vizsgálja.
+- A kecskék és juhok az istálló ajtajában hátulnézetre fordulnak. Nagyobb, részletesebb piszkos udvar, alatta letaposott fűvel.
+- Mara az állatokat a roncsok látható területét elkerülő útvonalon vezeti a karámhoz.
+- Egy indítással sorban megfejhető az összes kész kecske; külön várakozóhelyekre sietnek. Egy kész kecskére kattintva csak annak fejése indul.
+- A gyapjú növekedéséhez nem kell lerakva lennie a nyíróhelynek; a nyíráshoz továbbra is szükséges. Az állat adatlapja jelzi a még hiányzó napi gondozást.
+
 - A megnövelt állati berendezések teljes rajza kattintható áthelyezéskor; az elérési távolságot a talajon elfoglalt helyüktől mérjük.
 - Berendezés felvétele után visszatér a fű a felszabadult legelőre; a meglévő lelegelt foltok állapota megmarad.
 - A kecskék felfelé és lefelé is váltogatják a rámpázást és a mászó másik oldaláról történő ugrást; fent játékosan szökkennek. Ugrás csak szabad érkezési hely mellett történhet.

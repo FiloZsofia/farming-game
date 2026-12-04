@@ -14,6 +14,8 @@ import {createLivestock,animalItems,animalItemNames,coopWallForBoundary,type Ani
 export type AnimalBox={x:number;y:number;w:number;h:number};
 export const animalFootprints:Record<Exclude<AnimalItem,'paddock'>,AnimalBox>={coop:{x:-44,y:-66,w:88,h:74},feeder:{x:-17,y:-12,w:34,h:22},drinker:{x:-13,y:-20,w:26,h:30},dustBath:{x:-24,y:-9,w:48,h:25},perch:{x:-24,y:-28,w:48,h:36},shade:{x:-34,y:-45,w:68,h:54},barn:{x:-44,y:-66,w:88,h:74},hayrack:{x:-22,y:-26,w:44,h:36},trough:{x:-22,y:-12,w:44,h:25},climber:{x:-28,y:-28,w:56,h:42},brush:{x:-10,y:-32,w:20,h:42},scratch:{x:-10,y:-32,w:20,h:42},shearing:{x:-25,y:-10,w:50,h:25}};
 export const movedAnimalBox=(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0,housing?:'barn'):AnimalBox=>{const b=kind==='shade'&&housing==='barn'?{x:-37,y:-52,w:74,h:62}:rotation&&kind==='perch'?{x:-14,y:-40,w:28,h:58}:rotation&&kind==='dustBath'?{x:-15,y:-19,w:30,h:48}:animalFootprints[kind];const scale=animalItemScale(kind,housing);return {x:b.x*scale+p.x,y:b.y*scale+p.y,w:b.w*scale,h:b.h*scale};};
+/** Tall shade roofs may overhang fences; only the posts/base occupy the ground. */
+export function animalGroundBox(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0,housing?:'barn'):AnimalBox{if(kind==='barn'||kind==='coop'){const scale=animalItemScale(kind,housing);return{x:p.x-35*scale,y:p.y-13*scale,w:70*scale,h:22*scale};}if(kind!=='shade')return movedAnimalBox(kind,p,rotation,housing);const scale=animalItemScale(kind,housing);return{x:p.x-32*scale,y:p.y-5*scale,w:64*scale,h:15*scale};}
 /** Artwork hit area and ground-level reach are separate for tall/wide furniture. */
 export function animalPickupBounds(kind:Exclude<AnimalItem,'paddock'>,p:P,rotation=0,housing?:'barn'){
  const b=movedAnimalBox(kind,p,rotation,housing),scale=animalItemScale(kind,housing),home=kind==='coop'||kind==='barn';
@@ -65,10 +67,10 @@ export function animalFixtureRoute(pen:AnimalPen,start:P,kind:AnimalFixture,p:P,
 }
 export function animalFixturePlacementIssue(s:Snapshot,pen:AnimalPen,kind:AnimalFixture,p:P,rotation=0):string|null{
  if(!pen.boundary.length)return 'Előbb készíts kifutót az otthon körül.';
- const box=movedAnimalBox(kind,p,rotation,pen.housing);
+ const box=animalGroundBox(kind,p,rotation,pen.housing);
  if(!boxCorners(box).every(q=>inAnimalPolygon(q,pen.boundary)))return 'A berendezés egy része a kerítésen kívülre érne.';
- if(animalBoxOverlap(box,movedAnimalBox(pen.housing??'coop',pen.coop),8))return `A berendezés túl közel kerülne ${pen.housing?'az istállóhoz':'a tyúkólhoz'}.`;
- const collision=Object.entries(pen.fixtures).find(([k,q])=>animalBoxOverlap(box,movedAnimalBox(k as AnimalFixture,q!,pen.rotations?.[k as AnimalFixture],pen.housing),7));
+ if(animalBoxOverlap(box,animalGroundBox(pen.housing??'coop',pen.coop),8))return `A berendezés túl közel kerülne ${pen.housing?'az istállóhoz':'a tyúkólhoz'}.`;
+ const collision=Object.entries(pen.fixtures).find(([k,q])=>animalBoxOverlap(box,animalGroundBox(k as AnimalFixture,q!,pen.rotations?.[k as AnimalFixture],pen.housing),7));
  if(collision)return `A lehelyezést akadályozza: ${animalItemNames[collision[0] as AnimalFixture].toLocaleLowerCase('hu')}.`;
  const next={...pen,fixtures:{...pen.fixtures,[kind]:p},rotations:{...pen.rotations,...(rotation?{[kind]:rotation as 1}:{})}},gate=gatePoint(next),trees=[...s.travel.estate.trees,...expansionTrees(s.clearing.expansions)];
  if(!gate)return 'Előbb alakítsd ki a kifutó kapuját.';
@@ -126,9 +128,9 @@ export function animalAreaOccupied(s:Snapshot,box:AnimalBox){const poly=boxCorne
 // A real route through the farm gate, around existing beds and furniture.
 export function farmAnimalWalk(s:Snapshot,start:P,end:P,blockedWorld:(x:number,y:number)=>boolean,targetPen?:AnimalPen):P[]|null{
  const bounds=farmBoundsFor(s.clearing.expansions),step=12,minX=bounds.left+16,minY=bounds.top+24,maxX=bounds.right-12,maxY=708;
- const pens=s.travel.livestock?.pens??[];
+ const pens=s.travel.livestock?.pens??[],solid=[...junkSites.map(site=>junkArtworkBounds(s.clearing,site.id)),...expansionObstacles(s.clearing.expansions)];
  const free=(p:P)=>{const marketStand=marketStandFor(s.travel.homestead?.stand);
-  if(p.x<minX||p.x>maxX||p.y<minY||p.y>maxY||blockedWorld(p.x,p.y))return false;
+  if(p.x<minX||p.x>maxX||p.y<minY||p.y>maxY||blockedWorld(p.x,p.y)||solid.some(b=>p.x+5>b.x&&p.x-5<b.x+b.w&&p.y+5>b.y&&p.y-5<b.y+b.h))return false;
   if(pens.some(pen=>{const b=movedAnimalBox(pen.housing??'coop',pen.coop);return p.x>b.x-3&&p.x<b.x+b.w+3&&p.y>b.y-3&&p.y<b.y+b.h+3;}))return false;
   if(p.x>marketStand.left-8&&p.x<marketStand.right+8&&p.y>marketStand.top-5&&p.y<marketStand.bottom+5)return false;
   if(s.travel.estate.trees.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<14)||s.travel.crafting?.machines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<18)||s.skill.chests?.placed.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<22))return false;

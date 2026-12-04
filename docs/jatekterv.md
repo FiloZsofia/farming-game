@@ -2017,3 +2017,16 @@ A kecskék és juhok éjszaka az istálló ajtajához sétálnak, rövid belép�
 Berendezés felvételekor a felszabadult, bejárható legelőn az eredeti fűrács hiányzó foltjai ismét megjelennek. A többi berendezés alá nem kerül új fű; a megmaradt foltok magassága és legelési napja nem áll vissza. A kifutó kialakítása, méretezése és a felvétel közös legelőfeltöltést használ, egyetlen bejárhatósági vizsgálattal. Újralerakáskor a takart fű ismét eltűnik. Mentésformátum-változás nincs.
 
 A kecskék felfelé és lefelé is váltogatják a rajzolt rámpán sétálást és az emelvény másik oldaláról ugrást. Fent röviden nézelődnek és aprót szökkennek. Az állatazonosító és a látogatásszám külön ütemezi a fel- és lejutás módját, nem minden kecske ugyanazt csinálja. Ugrás csak szabad, a kerítésen belüli talajpontra és onnan járható visszaúttal választható; különben a rámpa marad. A rámpázásnál lábmozgás, ugrásnál ív és leváló árnyék látszik; a felszín és a mozdulat közös tárgyméretből származik. Az állat rendes nappali viselkedési ciklusából választja a mászást, nem teleportál a berendezéshez.
+
+
+### Állatgondozás, tető és kerítés, fejési sor — 2026-12-04
+
+Az árnyékoló tetője átfedheti a kerítés képi helyét: a lehelyezésnél a talajon álló oszlopok/alap számítanak. A teljes alap maradjon a karámon belül, az istálló talajszinti alapját és más berendezést ne fedje, szabad megközelítéssel. Az előnézet ugyanezt az `animalGroundBox()` alapot keretezi, a felvételhez a teljes rajz kattintható marad.
+
+Az istálló ajtajában az éjszakára befelé haladó kecske és juh hátulról látszik, a hátsó lábak, farok, fülek, szarvak és visszanövő gyapjú saját rajzával. A piszok nagyobb, patanyomos, szalmás, trágyás folt. A piszkos talaj alatt a fű letaposottként látszik; a mentett legelési magasság nem változik. Takarítás után az a fűállapot tér vissza, amelyet az állatok ténylegesen meghagytak.
+
+Mara állatszállításának farmon vezető útja a roncsok közös `junkArtworkBounds()` alakját és a bővítések akadályait is elkerüli. A kecskék és juhok ugyanazt a nyomvonalat követik, a visszaút ennek fordítottja. Az akadályalakokat útvonalkeresésenként egyszer készítjük elő, nem minden vizsgált pontnál.
+
+A Fejés kiválasztása és az istállóra kattintás az összes fejésre kész kecskét egy sorba rendezi. Sam megközelítése alatt külön, járható várakozóhelyre sietnek. Sam egymás után, további kattintás nélkül fej; minden állat saját műveletet, animációt, mentést és tejhozamot kap. Kész kecskére kattintva külön fejés indul a kecske mellett, nem kell előbb az istállóhoz menni. Más gondozási eszköz aktív használatakor nem indul véletlenül fejés. Kézi mozgás, ablakbezárás vagy eszközváltás megszakítja a további sort; már átadott termék nem ismétlődik. A művelet a kiválasztott állat azonosítóját kezeli, nem egy másik kész állatot fogyaszt el.
+
+A juh gyapja továbbra is négy gondozott nap alatt nő vissza. A növekedéshez nem szükséges a nyíróhely, annak hiánya csak a tényleges nyírást tiltja. Eleség/legelés, napi friss víz, tisztaság, árnyékoló és a gondozáshoz szükséges berendezések továbbra is kellenek; naptári napok puszta átléptetése nem helyettesíti a gondozást. Az adatlap a gyapjú százaléka mellett kiírja az aznap még hiányzó gondozást. A négy napos ritmus, a tej/gyapjú hozama, az árak és a mentésformátum változatlan.

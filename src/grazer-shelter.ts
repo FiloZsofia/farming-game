@@ -10,5 +10,5 @@ export function grazerShelterPose(pen:AnimalPen,id:number,m:HenMotion,night:bool
  if(m.shelter?.phase==='leaving'){const t=Math.min(1,m.shelter.elapsed/SHELTER_WALK_SECONDS);return {x:inside.x+(m.p.x-inside.x)*t,y:inside.y+(m.p.y-inside.y)*t,hidden:false,walking:true};}
  if(!night||m.choice!==-2||m.route.length||m.activity!=='rest')return null;
  const t=Math.max(0,Math.min(1,(8-m.dwell-shelterEntryDelay(id))/SHELTER_WALK_SECONDS));
- return {x:m.p.x+(inside.x-m.p.x)*t,y:m.p.y+(inside.y-m.p.y)*t,hidden:t>=1,walking:t>0};
+ return {x:m.p.x+(inside.x-m.p.x)*t,y:m.p.y+(inside.y-m.p.y)*t,hidden:t>=1,walking:t>0,facing:'back' as const};
 }

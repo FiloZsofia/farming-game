@@ -1,0 +1,5 @@
+import {expect,it} from 'vitest';
+import {milkingPlan} from './milking-plan';
+import {createLivestock,type AnimalPen,type Hen} from './livestock';
+const pen:AnimalPen={id:1,name:'Istálló',housing:'barn',coop:{x:0,y:-100},boundary:[{x:-200,y:-220},{x:200,y:-220},{x:200,y:220},{x:-200,y:220}],gate:2,fixtures:{},feed:4,wateredDay:2,cleanedDay:2,eggs:0};
+it('calls every ready goat to distinct waiting points and supports a single selected goat',()=>{const s=createLivestock(2);s.pens=[pen];s.hens=[2,3].map(id=>({id,penId:1,variety:'goat',name:'Kecske',arrivedDay:1,lastLayDay:1,careDays:2,milkReady:true,personality:'curious'} satisfies Hen));const positions=new Map([[2,{x:-70,y:100}],[3,{x:80,y:160}]]),all=milkingPlan(s,pen,{x:100,y:-60},positions,[])!;expect(all.ids).toEqual([2,3]);expect(all.waiting.get(2)).not.toEqual(all.waiting.get(3));const one=milkingPlan(s,pen,{x:112,y:160},positions,[],3)!;expect(one.ids).toEqual([3]);expect(one.waiting.get(3)).toEqual(positions.get(3));s.hens[1].milkReady=false;expect(milkingPlan(s,pen,{x:112,y:160},positions,[],3)).toBeNull();});
