@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A gyümölcsfák termései alakjukról is felismerhetők: páros cseresznyék, karéjos almák, hosszúkás szilvák és nyakas körték. Szellősebb citromfűlomb, külön kivehető krémszínű virágokkal.
+
 - A szomszédos ágyások földje többé nem takarja el a virágokat: külön talaj- és növényréteg. Részletesebb Esti teakert, erezett citromfűlevelekkel, finom kamillalombbal és saját virág-/magérlelő rajzokkal.
 
 - Részletesebb Epres méhlegelő: erezett eperlevelek, kocsányon csüngő eperszemek, réteges körömvirágok és kék csillagvirágú borágó; saját bimbós és magérlelő állapotokkal.

@@ -17,7 +17,20 @@ export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
   g.lineStyle(.9*s,0x493e30,.7).lineBetween(x+2*s,y-3*s,x+2*s,y-29*s);
   g.lineStyle(.7*s,0xb09463,.8).lineBetween(x-2*s,y-8*s,x-2*s,y-24*s);
   if(grown)drawTreeBlossomGaps(g,x,y,s,t.fruit>0,t.bloomState);
-  if(t.fruit)for(let i=0;i<t.fruit;i++){const xx=x+Math.cos(i*2.4)*19*s,yy=y-48*s+Math.sin(i*2.4)*14*s;g.fillStyle(t.fruitDay!==undefined&&day-t.fruitDay>=2?(t.kind==='cherry'?0xa26b59:t.kind==='plum'?0x81738a:0xa99a6f):t.kind==='cherry'?0xb94f49:t.kind==='plum'?0x776187:t.kind==='apple'?0xbe5146:0xc1b566);if(t.kind==='pear'){g.fillEllipse(xx,yy+1.4*s,6.5*s,6*s).fillEllipse(xx,yy-2*s,3.6*s,6*s);}else g.fillEllipse(xx,yy,6*s,6*s);g.lineStyle(s,0x65583a).lineBetween(xx,yy-3*s,xx+s,yy-6*s);}
+  if(t.fruit)for(let i=0;i<t.fruit;i++){
+   const xx=x+Math.cos(i*2.4)*19*s,yy=y-48*s+Math.sin(i*2.4)*14*s,old=t.fruitDay!==undefined&&day-t.fruitDay>=2;
+   if(t.kind==='cherry'){
+    // Two small hanging drupes share a forked stalk; never an apple-sized red disc.
+    g.lineStyle(.65*s,0x9ca66a).strokePoints([{x:xx+s,y:yy-7*s},{x:xx-s,y:yy-3*s},{x:xx-2.5*s,y:yy}]);g.lineStyle(.65*s,0x9ca66a).lineBetween(xx+s,yy-7*s,xx+3*s,yy+1.5*s);
+    for(const [dx,dy]of [[-2.5,0],[3,1.5]]){g.fillStyle(old?0x986552:0x8e3546).fillCircle(xx+dx*s,yy+dy*s,2.4*s);g.fillStyle(old?0xb48769:0xc9575b).fillEllipse(xx+(dx-.4)*s,yy+(dy-.6)*s,3*s,2.8*s);g.fillStyle(old?0xd4b18b:0xf0aaa0).fillEllipse(xx+(dx-.9)*s,yy+(dy-1)*s,.8*s,1*s);}
+   }else if(t.kind==='apple'){
+    g.fillStyle(old?0xa38b60:0xb94f46).fillPoints([[-3,-2],[-1.5,-3],[0,-2.5],[1.5,-3],[3,-2],[3.5,0],[2.5,3],[.8,3.8],[0,3.3],[-1,3.8],[-2.8,2],[-3.4,0]].map(([a,b])=>({x:xx+a*s,y:yy+b*s})),true);g.fillStyle(old?0xc0a67a:0xdf8061).fillEllipse(xx-1.2*s,yy-.6*s,2.7*s,3.5*s);g.lineStyle(.7*s,0x796343).lineBetween(xx,yy-2.5*s,xx+.7*s,yy-5*s);g.fillStyle(0x9cab64).fillEllipse(xx+2*s,yy-4*s,3.2*s,1.4*s);
+   }else if(t.kind==='plum'){
+    g.fillStyle(old?0x81738a:0x66527f).fillEllipse(xx,yy,5*s,8*s);g.fillStyle(old?0xa0929e:0x9588b3).fillEllipse(xx-s,yy-s,2.7*s,5*s);g.lineStyle(.5*s,old?0xc0adb2:0xb9acd0,.8).lineBetween(xx+.5*s,yy-2.7*s,xx+.7*s,yy+2.6*s);g.lineStyle(.7*s,0x8d8a57).lineBetween(xx,yy-4*s,xx+s,yy-6*s);
+   }else{
+    g.fillStyle(old?0xa99a6f:0xb5ab59).fillEllipse(xx,yy+1.4*s,6.5*s,6*s).fillEllipse(xx,yy-2*s,3.6*s,6*s);g.fillStyle(old?0xc3b58a:0xd9cc7b).fillEllipse(xx-s,yy+.7*s,2.6*s,4*s);g.lineStyle(.75*s,0x796343).lineBetween(xx,yy-4*s,xx+s,yy-6*s);
+   }
+  }
   if(t.fruit)drawRipeMarker(g,x+25*s,y-65*s);
  }
  for(const p of estate.pond){if(p.kind==='lily'){drawLily(g,p.x,p.y);}

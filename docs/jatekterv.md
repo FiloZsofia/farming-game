@@ -2103,3 +2103,10 @@ Az ágyások talaja és a növényzet külön, újrahasznált grafikus rétegre 
 Az Esti teakert citromfüve fogazott, széles leveleket kap, közép- és oldalerekkel; a leveles szárak virágzáskor apró, krémszínű ajakos virágokat, magérleléskor száraz termésképleteket mutatnak. A kamilla finoman szeldelt, elágazó lombot és külön kocsányos virágzatokat kap: keskeny fehér sugárvirágok, domború, árnyalt sárga közép, fiatalon zárt bimbók, magérleléskor száraz fejek. Az általános virágrajz ezeket nem kettőzi.
 
 Csak rajzolás és rétegzés változik. Növekedés, gondozás, szüret, magérlelés, legelőfű és mentésformátum változatlan.
+
+
+### Felismerhető gyümölcsök a fán, tisztább citromfűrajz — 2026-12-04
+
+A fán a cseresznye két kisebb, fényfoltos szemként, közös elágazó hosszú kocsányon jelenik meg; nem az alma kerek rajzát használja. Az alma enyhén karéjos, rövid száras, kis leveles, a szilva hosszúkás lila szem világos viaszfénnyel és finom varrattal, a körte keskeny nyakú, telt alsó részű. A régi, túlérett színezés a különböző formákat is követi. A dekoratív cseresznyepár nem módosítja a tényleges hozamot vagy a begyűjthető darabszámot.
+
+A citromfű három, tágasabban álló szárat, kevesebb, kisebb levélpárt és visszafogottabb erezést kap. A fogazott levélszél sötétebb körvonala és az üres helyek elkülönítik a leveleket. A krémszínű ajakos virágok a felső hajtás lombból kiemelkedő részén jelennek meg, sötétebb csészével, jobban elkülönülő felső és alsó ajakkal. A száradt magképletek is ugyanezt a hajtást követik. Növekedés, virágzási feltétel, magérlelés, hozam, ár, mentés és fűműködés változatlan.
