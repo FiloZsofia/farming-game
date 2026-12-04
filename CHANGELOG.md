@@ -2,6 +2,11 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Részletesebb legelőfű hajló, hegyes levelekkel, fényekkel és ritka kalászokkal; a legelés, visszanövés és letaposás továbbra is ugyanazt a mentett magasságot követi.
+- Kedvesebb kecske- és juhrajz, fényesebb szemekkel, puhább pofával és göndör gyapjúval. Nappali haladás közben is elöl-, hátul- és oldalnézetre fordulnak.
+- Dinamikusabb odasietés fejéshez és nyíráshoz. A nyírás is egy indítással végigmegy az összes kész juhon.
+- Nyíráskor a juh láthatóan fellép a nyíróasztalra, ott fokozatosan elveszíti a gyapját, majd lelép; a hulló gyapjúdarabok megmaradnak.
+
 - Az árnyékoló tetője túlnyúlhat a karámkerítésen: a lerakás és az előnézet a talajszinti alapot vizsgálja.
 - A kecskék és juhok az istálló ajtajában hátulnézetre fordulnak. Nagyobb, részletesebb piszkos udvar, alatta letaposott fűvel.
 - Mara az állatokat a roncsok látható területét elkerülő útvonalon vezeti a karámhoz.

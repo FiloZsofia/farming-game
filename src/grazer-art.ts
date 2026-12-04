@@ -3,34 +3,47 @@ import {animalItemScale} from './livestock-layout';
 import type Phaser from 'phaser';
 import type {AnimalPen} from './livestock';
 /** Original drawings; the body, face, legs and growing fleece share the same anchor. */
-export function drawGrazer(g:Phaser.GameObjects.Graphics,species:'goat'|'sheep',time:number,activity:string,look=1,wool=1,coat='natural',shadowDrop=0,facing:'side'|'back'='side'){
- if(facing==='back'){drawGrazerBack(g,species,time,activity,wool,coat);return;}g.clear();const walk=activity==='walk',rest=activity==='rest',bend=['eat','graze','drink'].includes(activity),step=walk?Math.sin(time*9)*3:0,bob=walk?Math.abs(Math.sin(time*9))*.8:Math.sin(time*2)*.3;
+export function drawGrazer(g:Phaser.GameObjects.Graphics,species:'goat'|'sheep',time:number,activity:string,look=1,wool=1,coat='natural',shadowDrop=0,facing:'side'|'back'|'front'='side'){
+ if(facing!=='side'){drawGrazerEnd(g,species,time,activity,wool,coat,facing);return;}g.clear();const walk=activity==='walk'||activity==='trot',rest=activity==='rest',bend=['eat','graze','drink'].includes(activity),step=walk?Math.sin(time*(activity==='trot'?13:9))*(activity==='trot'?3.8:3):0,bob=walk?Math.abs(Math.sin(time*(activity==='trot'?13:9)))*(activity==='trot'?1.1:.8):Math.sin(time*2)*.3;
  g.fillStyle(0x344c35,.2).fillEllipse(0,2+shadowDrop,43,13);g.save();g.scaleCanvas(look,1);g.translateCanvas(activity==='rub'?Math.sin(time*8)*1.8:0,bob+(rest?5:0));if(activity==='rub')g.translateCanvas(0,-16).rotateCanvas(Math.sin(time*8)*.075).translateCanvas(0,16);
  const sheep=species==='sheep',base=sheep?(coat==='dark'?0x695449:0xd4c5a5):(coat==='spotted'?0xe4dcc3:0xb9976d),light=sheep?(coat==='dark'?0x957868:0xf0e6ca):(coat==='spotted'?0xf4ead0:0xd6bd93);
  for(const [x,phase]of [[-13,-1],[-8,1],[9,1],[14,-1]]){const y=rest?-6:-1;g.lineStyle(4,0x685d49).lineBetween(x,-12,x+step*phase,y);g.lineStyle(2,sheep?0x8a8572:0xd1b58c).lineBetween(x-.6,-12,x+step*phase-.6,y-2);g.fillStyle(0x414b3e).fillRoundedRect(x+step*phase-2,y-2,4,3,1);}
  g.fillStyle(base).fillEllipse(0,-18,37,23);g.fillStyle(light).fillEllipse(-2,-21,33,18);
- if(sheep){const size=2.4+Math.max(0,Math.min(1,wool))*3.8;for(let i=0;i<23;i++){const a=i*2.4,r=Math.sqrt(i/23);const x=Math.cos(a)*16*r,y=-20+Math.sin(a)*9*r;g.fillStyle(coat==='dark'?(i%3?0x896d5c:0x5d4d43):(i%3?0xe9ddbf:0xc8ba98)).fillCircle(x+.5,y+1,size);g.fillStyle(coat==='dark'?(i%4?0xa08772:0x806756):(i%4?0xf2e8cd:0xe2d4b4)).fillCircle(x,y-1,size-1);}}
+ if(sheep)drawFleece(g,wool,coat,16,9,-20);
  else{if(coat==='spotted'){g.fillStyle(0x9b7555).fillEllipse(-10,-20,13,15);g.fillStyle(0x997050).fillEllipse(8,-23,12,12);}g.lineStyle(1,0xa48762).lineBetween(-13,-15,10,-15);g.fillStyle(0xe7d0a6).fillEllipse(-5,-24,17,6);g.lineStyle(2,0xcab18b).lineBetween(-17,-22,-22,-28);}
- const hx=19,hy=bend?-14:-29;g.lineStyle(11,sheep?0x87806d:0xc1a176).lineBetween(12,-21,hx,hy+4);
- g.fillStyle(sheep?0x807a67:0xd8c29c).fillEllipse(hx,hy,13,18);g.fillStyle(sheep?0xaaa18a:0xead4ae).fillEllipse(hx+2,hy+4,12,9);
- for(const side of [-1,1]){g.fillStyle(sheep?0x8a826e:0xb39268).fillEllipse(hx+side*6,hy-4,12,5);g.fillStyle(sheep?0xb2a68c:0xd9bfa0).fillEllipse(hx+side*7,hy-4,7,2.3);}
+ const hx=18,hy=bend?-14:-29;g.lineStyle(11,sheep?0x87806d:0xc1a176).lineBetween(12,-21,hx,hy+4);
+ g.fillStyle(sheep?0x807a67:0xd8c29c).fillEllipse(hx,hy,16,18);g.fillStyle(sheep?0xaaa18a:0xead4ae).fillEllipse(hx+2,hy+4,14,10);
+ for(const side of [-1,1]){g.fillStyle(sheep?0x8a826e:0xb39268).fillEllipse(hx+side*6,hy-4,12,5);g.fillStyle(sheep?0xb2a68c:0xd9bfa0).fillEllipse(hx+side*7,hy-3.6,7,2.3);}
  if(!sheep){g.lineStyle(2.5,0x8d7c60).beginPath().moveTo(hx-3,hy-7).lineTo(hx-6,hy-15).lineTo(hx-9,hy-17).strokePath();g.lineStyle(2.5,0xb0a080).beginPath().moveTo(hx+2,hy-7).lineTo(hx,hy-16).lineTo(hx-3,hy-18).strokePath();g.fillStyle(0xa68b64).fillTriangle(hx+1,hy+9,hx+7,hy+9,hx+4,hy+17);}
- g.fillStyle(0xf5ebd0).fillEllipse(hx+3,hy-2,4.1,4.7);g.fillStyle(0x263e32).fillEllipse(hx+3.5,hy-1.5,2.5,3);g.fillStyle(0xfff9e4).fillCircle(hx+3,hy-2.4,.6);g.fillStyle(0x786b58).fillEllipse(hx+7,hy+5,1.6,1.2);g.lineStyle(.7,0x786b58).lineBetween(hx+3,hy+8,hx+6,hy+8);
+ g.fillStyle(0xfff6df).fillEllipse(hx+3,hy-2.5,5.6,5.9);g.fillStyle(0x263e32).fillEllipse(hx+3.5,hy-2,3.3,4);g.fillStyle(0xffffff).fillCircle(hx+2.9,hy-3.1,1);g.fillStyle(0xe4b69c,.45).fillEllipse(hx+5,hy+3,3.6,2);g.lineStyle(.7,0x806d52).lineBetween(hx+.2,hy-6.5,hx+3.7,hy-7.3);g.fillStyle(0x786b58).fillEllipse(hx+7,hy+5,1.6,1.2);g.lineStyle(.7,0x786b58).beginPath().moveTo(hx+2,hy+7.5).lineTo(hx+4,hy+8.5).lineTo(hx+6,hy+7.8).strokePath();if(sheep)for(let i=0;i<3;i++)g.fillStyle(coat==='dark'?0xb2957a:0xf3e9ce).fillCircle(hx-4+i*3,hy-7,1.8+wool*1.1);
  if(activity==='graze'||activity==='eat')for(let i=0;i<3;i++)g.lineStyle(1,0x9caa61).lineBetween(23+i,-5,24+i,-9-Math.abs(Math.sin(time*7+i))*3);
  if(activity==='drink')g.fillStyle(0xb2d9d0,.8).fillCircle(25,-5+Math.sin(time*6)*2,1.2);
  g.restore();
 }
-/** Rear silhouette for walking through the doorway: rump, tail, rear legs and ears. */
-function drawGrazerBack(g:Phaser.GameObjects.Graphics,species:'goat'|'sheep',time:number,activity:string,wool:number,coat:string){
- const sheep=species==='sheep',dark=coat==='dark',step=activity==='walk'?Math.sin(time*9)*2:0,base=dark?0x806454:sheep?0xe0d4b8:0xd9c5a1,light=dark?0xa38a74:0xf0e3c3;
- g.clear().fillStyle(0x344c35,.2).fillEllipse(0,3,33,12);
- for(const x of [-10,10]){g.lineStyle(4,0x776a51).lineBetween(x,-16,x,x<0?step:-step);g.fillStyle(0x414b3e).fillRoundedRect(x-2,(x<0?step:-step)-2,4,3,1);}
- g.fillStyle(base).fillEllipse(0,-37,13,16);for(const x of [-8,8])g.fillStyle(light).fillEllipse(x,-39,12,5);
- if(!sheep)for(const x of [-4,4])g.lineStyle(2,0xa18e6d).lineBetween(x,-41,x*1.6,-51);
+/** Small curls merge into soft fleece and disappear gradually during shearing. */
+function drawFleece(g:Phaser.GameObjects.Graphics,wool:number,coat:string,rx:number,ry:number,cy:number){
+ const w=Math.max(0,Math.min(1,wool)),dark=coat==='dark',n=w<.08?7:26;
+ for(let i=0;i<n;i++){const a=i*2.4,r=Math.sqrt(i/n),x=Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r,size=1.1+w*4.6;
+  g.fillStyle(dark?0x72594c:0xc9bb9a).fillCircle(x+.5,y+.8,size);g.fillStyle(dark?0x9b806c:0xeee3c5).fillCircle(x,y-.4,size*.88);g.fillStyle(dark?0xb39a81:0xfff4d8,.65).fillEllipse(x-.5,y-size*.4,size*.9,size*.55);
+  if(w>.45&&i%4===0)g.lineStyle(.55,dark?0x6d5549:0xb8a783,.65).beginPath().arc(x,y,size*.45,-1.2,2).strokePath();
+ }
+}
+/** Symmetric front/back views retain the same coat, growing fleece and stepping feet. */
+function drawGrazerEnd(g:Phaser.GameObjects.Graphics,species:'goat'|'sheep',time:number,activity:string,wool:number,coat:string,facing:'front'|'back'){
+ const sheep=species==='sheep',dark=coat==='dark',front=facing==='front',walk=activity==='walk'||activity==='trot',step=walk?Math.sin(time*(activity==='trot'?13:9))*2.2:0,base=dark?0x806454:sheep?0xded0b0:0xd9c5a1,light=dark?0xa38a74:0xf0e3c3;
+ g.clear().fillStyle(0x344c35,.18).fillEllipse(0,3,33,12);
+ for(const x of [-10,10]){g.lineStyle(4,0x776a51).lineBetween(x,-16,x,x<0?step:-step);g.lineStyle(1.3,0xc3b08a).lineBetween(x-.7,-13,x-.7,(x<0?step:-step)-2);g.fillStyle(0x414b3e).fillRoundedRect(x-2,(x<0?step:-step)-2,4,3,1);}
+ if(!front){g.fillStyle(base).fillEllipse(0,-37,13,16);for(const x of [-8,8])g.fillStyle(light).fillEllipse(x,-39,12,5);if(!sheep)for(const x of [-4,4])g.lineStyle(2,0xa18e6d).lineBetween(x,-41,x*1.6,-51);}
  g.fillStyle(base).fillEllipse(0,-21,31,32);g.fillStyle(light).fillEllipse(-2,-24,26,27);
- if(!sheep&&coat==='spotted')g.fillStyle(0x997552).fillEllipse(6,-22,13,19);
- if(sheep)for(let i=0;i<24;i++){const a=i*2.4,r=Math.sqrt(i/24),x=Math.cos(a)*12*r,y=-23+Math.sin(a)*13*r,size=2+Math.max(0,Math.min(1,wool))*3;g.fillStyle(dark?0x947762:0xe4d7b6).fillCircle(x,y,size);g.fillStyle(light).fillCircle(x-.6,y-1,size*.7);}
- g.lineStyle(sheep?4:3,dark?0xb89c7c:0xf3e7c7).lineBetween(0,-15,Math.sin(time*3)*2,-8);g.lineStyle(1,dark?0x6a5142:0xab9673).lineBetween(-8,-6,-5,-5);
+ if(!sheep&&coat==='spotted')g.fillStyle(0x997552).fillEllipse(6,-22,13,19);if(sheep)drawFleece(g,wool,coat,12,13,-23);
+ if(front){
+  for(const x of [-10,10]){g.fillStyle(sheep?0x8e8470:0xc1a27d).fillEllipse(x,-32,14,6);g.fillStyle(0xd5ad99,.7).fillEllipse(x,-31.6,8,2.4);}
+  if(!sheep)for(const x of [-5,5]){g.lineStyle(2.4,0x9e8d70).beginPath().moveTo(x,-35).lineTo(x*1.3,-44).lineTo(x*1.1,-48).strokePath();g.lineStyle(.7,0xd3c5a5).lineBetween(x-.5,-37,x*1.3-.5,-44);}
+  g.fillStyle(sheep?0x8e8874:0xd8c19a).fillEllipse(0,-28,18,23);g.fillStyle(sheep?0xb2aa8d:0xf0d8ad).fillEllipse(0,-21,16,10);
+  for(const side of [-1,1]){g.fillStyle(0xfff7df).fillEllipse(side*4.7,-30,5.4,6);g.fillStyle(0x293f34).fillEllipse(side*4.6,-29.6,3,4);g.fillStyle(0xffffff).fillCircle(side*4.6-.6,-31,1);g.fillStyle(0xe2ad94,.45).fillEllipse(side*6,-24,3.6,2);g.fillStyle(0x72654d).fillEllipse(side*2.1,-21,1.7,1);}
+  g.lineStyle(.7,0x75664e).beginPath().moveTo(-3,-18).lineTo(0,-17).lineTo(3,-18).strokePath();
+  if(sheep)for(let i=0;i<4;i++)g.fillStyle(dark?0xb99f83:0xfff0cc).fillCircle(-5+i*3.3,-38,2+wool*1.2);else g.fillStyle(0xae9670).fillTriangle(-3,-17,3,-17,0,-10);
+ }else g.lineStyle(sheep?4:3,dark?0xb89c7c:0xf3e7c7).lineBetween(0,-15,Math.sin(time*3)*2,-8);
 }
 function drawGrazerFurnitureBase(g:Phaser.GameObjects.Graphics,kind:string,x:number,y:number,day:number,pen?:AnimalPen,fill=1){
  const rect=(a:number,b:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRoundedRect(x+a,y+b,w,h,1),line=(a:number,b:number,c:number,d:number,color:number,w=1)=>g.lineStyle(w,color).lineBetween(x+a,y+b,x+c,y+d),oval=(a:number,b:number,w:number,h:number,c:number,alpha=1)=>g.fillStyle(c,alpha).fillEllipse(x+a,y+b,w,h);

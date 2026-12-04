@@ -30,7 +30,7 @@ export function updateGrazerBehavior(pen:AnimalPen,animal:Hen,m:HenMotion,dt:num
   if(route&&m.activity==='climb'&&pen.fixtures.climber){const p=pen.fixtures.climber,scale=animalItemScale('climber'),landing={x:p.x-38*scale,y:p.y+15*scale},approach=route.at(-1)!,path=penWalkRoute(pen,approach,landing,trees)?.reverse(),visit=m.climbVisits??0;m.climbVisits=visit+1;if(path){m.climbPath=path;m.climbJumpUp=(animal.id+visit)%2===0;m.climbJumpDown=(animal.id+Math.floor(visit/2))%2===0;}}
   if(!route){m.activity='stand';m.dwell=1;}
  }
- const speed=workTarget?55:25;let remaining=Math.max(0,Math.min(dt,.1)),walking=false;
- while(m.route.length&&remaining>0){const q=m.route[0],distance=Math.hypot(q.x-m.p.x,q.y-m.p.y);if(distance<.01){m.p={...q};m.route.shift();continue;}m.look=q.x<m.p.x?-1:q.x>m.p.x?1:m.look;const step=Math.min(distance,remaining*speed);m.p.x+=(q.x-m.p.x)/distance*step;m.p.y+=(q.y-m.p.y)/distance*step;remaining-=step/speed;if(step===distance)m.route.shift();walking=true;}
+ const speed=workTarget?72:25;let remaining=Math.max(0,Math.min(dt,.1)),walking=false;
+ while(m.route.length&&remaining>0){const q=m.route[0],distance=Math.hypot(q.x-m.p.x,q.y-m.p.y);if(distance<.01){m.p={...q};m.route.shift();continue;}m.facing=Math.abs(q.y-m.p.y)>Math.abs(q.x-m.p.x)?q.y<m.p.y?'back':'front':'side';m.look=q.x<m.p.x?-1:q.x>m.p.x?1:m.look;const step=Math.min(distance,remaining*speed);m.p.x+=(q.x-m.p.x)/distance*step;m.p.y+=(q.y-m.p.y)/distance*step;remaining-=step/speed;if(step===distance)m.route.shift();walking=true;}
  if(!m.route.length){m.dwell=Math.max(0,m.dwell-remaining);if(restingNight&&m.choice===-2&&m.activity==='rest'&&8-m.dwell>=SHELTER_WALK_SECONDS+shelterEntryDelay(animal.id))m.shelter={phase:'inside',elapsed:0};if(m.activity==='rub'){const p=pen.fixtures[animal.variety==='goat'?'brush':'scratch'];m.look=p&&m.p.x>p.x?1:-1;}}return walking;
 }

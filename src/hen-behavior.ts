@@ -1,6 +1,6 @@
 import {animalApproach,gatePoint,inAnimalPolygon,penWalkRoute,animalFixtureRoute} from './livestock-geometry';
 import type {AnimalPen,AnimalPoint as P,Hen} from './livestock';
-export type HenMotion={p:P;route:P[];activity:string;choice:number;look:number;dwell:number;climbVisits?:number;climbPath?:P[];climbJumpUp?:boolean;climbJumpDown?:boolean;shelter?:{phase:'inside'|'leaving';elapsed:number}};
+export type HenMotion={facing?:'side'|'front'|'back';p:P;route:P[];activity:string;choice:number;look:number;dwell:number;climbVisits?:number;climbPath?:P[];climbJumpUp?:boolean;climbJumpDown?:boolean;shelter?:{phase:'inside'|'leaving';elapsed:number}};
 /** Finish the journey, then spend time using the fixture before selecting another task. */
 export function updateHenBehavior(pen:AnimalPen,hen:Hen,m:HenMotion,dt:number,night:boolean,actor:P,day:number,trees:readonly P[]=[]){
  const choice=night?-2:m.choice<0?hen.id%5:m.route.length||m.dwell>0?m.choice:(m.choice+1)%5;
