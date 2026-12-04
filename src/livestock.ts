@@ -64,7 +64,7 @@ export function tendPen(source:Snapshot,id:number,action:'feed'|'water'|'clean'|
  if(action==='water'){if(!(pen.housing?pen.fixtures.trough:pen.fixtures.drinker)||pen.wateredDay===source.clock.day)return null;pen.wateredDay=source.clock.day;pen.dryDays=0;}
  if(action==='clean'){if(pen.cleanedDay===source.clock.day)return null;pen.cleanedDay=source.clock.day;}
  if(action==='eggs'){if(!pen.eggs||s.eggs+pen.eggs>999999)return null;s.eggs+=pen.eggs;pen.eggs=0;}
- if(action==='milk'||action==='shear'){if(!pen.housing||action==='shear'&&!pen.fixtures.shearing)return null;const animal=penResidents(s,id).find(h=>(animalId===undefined||h.id===animalId)&&(action==='milk'?h.variety==='goat'&&h.milkReady:h.variety==='sheep'&&(h.woolDays??0)>=4));if(!animal||pen.wateredDay!==source.clock.day||source.clock.day-pen.cleanedDay>=COOP_CLEAN_INTERVAL)return null;if(action==='milk'){animal.milkReady=false;animal.careDays=0;s.milk=(s.milk??0)+1;}else{animal.woolDays=0;s.wool=(s.wool??0)+1;}}
+ if(action==='milk'||action==='shear'){if(!pen.housing||action==='shear'&&!pen.fixtures.shearing)return null;const animal=penResidents(s,id).find(h=>(animalId===undefined||h.id===animalId)&&(action==='milk'?h.variety==='goat'&&h.milkReady:h.variety==='sheep'&&(h.woolDays??0)>=4));if(!animal)return null;if(action==='milk'){animal.milkReady=false;animal.careDays=0;s.milk=(s.milk??0)+1;}else{animal.woolDays=0;s.wool=(s.wool??0)+1;}}
  return next;
 }
 export function renameHen(source:Snapshot,id:number,name:string):Snapshot|null{const clean=name.trim().replace(/\s+/g,' ');if(!clean||[...clean].length>24||/[\u0000-\u001f\u007f]/.test(clean))return null;const next=structuredClone(source),hen=next.travel.livestock?.hens.find(h=>h.id===id);if(!hen)return null;hen.name=clean;return next;}

@@ -2,6 +2,12 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A már elkészült tej és gyapjú itatás vagy takarítás előtt is begyűjthető; nincs kötelező gondozási sorrend. Az eszközsáv a kész állatok számát már reggel jelzi.
+- A tyúkok napközben elöl- és hátulnézetre is fordulnak, a haladási irányhoz igazodva.
+- Szélesebb Terményátadó-ablak, tágasabb jobb oldali termékkártyákkal és mobilos elrendezéssel.
+- Mara a csomagok teljes alakjának szabad helyet keres a postaládánál, a bővített átadó és a kerítés figyelembevételével. Az átadóra került régi csomagok tartalmuk megőrzésével helyrekerülnek.
+- Lágyabb, ívelt, rétegzett legelőfű a meglévő gyorsítótárazott rajzban.
+
 - Részletesebb legelőfű hajló, hegyes levelekkel, fényekkel és ritka kalászokkal; a legelés, visszanövés és letaposás továbbra is ugyanazt a mentett magasságot követi.
 - Kedvesebb kecske- és juhrajz, fényesebb szemekkel, puhább pofával és göndör gyapjúval. Nappali haladás közben is elöl-, hátul- és oldalnézetre fordulnak.
 - Dinamikusabb odasietés fejéshez és nyíráshoz. A nyírás is egy indítással végigmegy az összes kész juhon.

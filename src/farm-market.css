@@ -5,3 +5,10 @@
 .market-transfer[data-expanded=true]{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .market-crate>span,.market-product>span{display:block;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25}
 @media(max-width:600px){.market-transfer[data-expanded=true]{grid-template-columns:1fr}}
+
+/* Keep crate sizes and give the carried goods their own roomy column. */
+#app #dialogue:has(#research-panel:not([hidden])>.market-transfer){width:min(1120px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.market-transfer[data-expanded=true]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}
+.market-stock{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));max-height:430px;align-content:start}
+.market-product{min-height:110px;gap:8px}
+@media(max-width:600px){#app #dialogue:has(#research-panel:not([hidden])>.market-transfer){width:calc(100vw - 16px);max-width:calc(100vw - 16px)}.market-transfer[data-expanded=true]{grid-template-columns:1fr;gap:12px}.market-stock{grid-template-columns:repeat(3,minmax(0,1fr));max-height:240px}.market-product{min-height:88px}}

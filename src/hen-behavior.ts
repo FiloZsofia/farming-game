@@ -14,7 +14,7 @@ export function updateHenBehavior(pen:AnimalPen,hen:Hen,m:HenMotion,dt:number,ni
   const kind=night&&pen.fixtures.perch?'perch':!night&&choice===0&&pen.fixtures.feeder?'feeder':!night&&choice===1&&pen.fixtures.drinker?'drinker':!night&&choice===2&&pen.fixtures.dustBath?'dustBath':!night&&choice===3&&pen.fixtures.shade?'shade':null;const route=penWalkRoute(pen,m.p,target,trees)??(kind?animalFixtureRoute(pen,m.p,kind,pen.fixtures[kind]!,trees,pen.rotations?.[kind]):null);m.route=route?.slice(1)??[];if(!route){m.activity='stand';m.dwell=1;}
  }
  let remaining=Math.max(0,Math.min(dt,.1)),walking=false;
- while(m.route.length&&remaining>0){const p=m.route[0],distance=Math.hypot(p.x-m.p.x,p.y-m.p.y);if(distance<.001){m.p={...p};m.route.shift();continue;}m.look=p.x<m.p.x?-1:p.x>m.p.x?1:m.look;const seconds=distance/17;if(seconds<=remaining){m.p={...p};m.route.shift();remaining-=seconds;}else{m.p.x+=(p.x-m.p.x)/distance*remaining*17;m.p.y+=(p.y-m.p.y)/distance*remaining*17;remaining=0;}walking=true;}
+ while(m.route.length&&remaining>0){const p=m.route[0],distance=Math.hypot(p.x-m.p.x,p.y-m.p.y);if(distance<.001){m.p={...p};m.route.shift();continue;}m.facing=Math.abs(p.y-m.p.y)>Math.abs(p.x-m.p.x)?p.y<m.p.y?'back':'front':'side';m.look=p.x<m.p.x?-1:p.x>m.p.x?1:m.look;const seconds=distance/17;if(seconds<=remaining){m.p={...p};m.route.shift();remaining-=seconds;}else{m.p.x+=(p.x-m.p.x)/distance*remaining*17;m.p.y+=(p.y-m.p.y)/distance*remaining*17;remaining=0;}walking=true;}
  if(!m.route.length){m.dwell=Math.max(0,m.dwell-remaining);if(['eat','drink'].includes(m.activity)){const p=pen.fixtures[m.activity==='eat'?'feeder':'drinker'];m.look=p&&m.p.x>p.x? -1:1;}}
  return walking;
 }

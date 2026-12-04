@@ -1,3 +1,4 @@
+import {repairStandFeedDrops} from './feed-drop-placement';
 import {RelocationController} from './relocation-controller';
 import {relocationName} from './relocation';
 import {introduceStandUpgrade,standOfferDue} from './stand-expansion';
@@ -1430,7 +1431,7 @@ class Farm extends Phaser.Scene {
   const progress=reduced?1:Math.max(0,Math.min(1,(elapsed-1100)/1800));return income.from+Math.round(income.amount*(1-(1-progress)**3))+(this.economy.gold-income.from-income.amount);
  }
  private initHomestead(){
-  if(!this.travel.homestead||this.store.testMode||this.gardenController)return;this.scenery?.destroy();this.scenery=null;this.redrawScenery();
+  if(!this.travel.homestead||this.store.testMode||this.gardenController)return;const repairedDrops=repairStandFeedDrops(this.currentSnapshot());if(repairedDrops)this.travel.livestock=repairedDrops.travel.livestock;this.scenery?.destroy();this.scenery=null;this.redrawScenery();
   document.querySelector<HTMLElement>('#game')!.dataset.homestead='true';
   const active=()=>this.ready&&!this.choosingFarm&&!this.transitioning&&!this.store.testMode;
   this.gardenController=new LivingBedController(this,{production:true,commit:next=>this.commitChest(next,()=>{}),progress:(xp,previous,level,current,required)=>this.showGardening(previous,{xp,level,current,required}),actor:()=>this.actor,ready:()=>active()&&this.canInteract()&&this.actor.y<600&&this.actor.y>=this.farmArea.top,uiReady:()=>active()&&!this.avatar.isWorking(),day:this.clock.day,snapshot:()=>this.currentSnapshot(),gain:(kind,count,p,label,seed)=>this.harvestPop(kind,p.x,p.y,count,label,seed),goals:()=>this.goalEntries(),rest:()=>void this.finishDay(false),equip:tool=>this.avatar.equip(tool),showWindow:(title,label)=>showDialogue(title,'',label),thought:text=>{this.thought.setText(text);this.thoughtRemaining=8;},celebrate:(level,mix)=>this.queueGardenReward(level,mix),work:(p,tool)=>this.avatar.use(p.x-this.actor.x,p.y-this.actor.y,tool),panelChanged:()=>this.fitCamera(),notice:text=>this.notice(text),advanceDay:()=>{}});

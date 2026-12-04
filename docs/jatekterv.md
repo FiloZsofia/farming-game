@@ -2041,3 +2041,16 @@ A kecskék és juhok nagyobb fényfoltos szemeket, finomabb szájat/pofát és p
 A gondozáshoz hívott állatok 72 egység/másodperc sebességgel, élénkebb lábmozgással közelítenek a korábbi 55 helyett. Rendes sétájuk 25 marad. A fejés és a nyírás ugyanazt a sorba hívást használja: csak az adott műveletre kész állatok külön, járható helyekre állnak, és Sam egy indítással sorban elvégzi a műveleteket. Kézi mozgás, bezárás és másik eszköz választása továbbra is megszakítja a további sort.
 
 A nyíróhely már nem csupán egy közeli célpont. A juh a megközelítési pontjáról rövid fellépéssel a megrajzolt deszkaasztalra áll, fejével a fejtartó felé. A gyapjú az asztalon zajló mozdulat alatt fokozatosan eltűnik, az olló és a hulló gyapjú ugyanazt a megjelenített állathelyet követi. Ezután a juh visszalép a járható talajpontra, és a következő lakó jön. A talajszinti útvonalat, a berendezés helyét és a mentést a megjelenítési mozdulat nem módosítja. A hozam, ár, termelési ritmus és mentésformátum változatlan.
+
+
+### Szabad gondozási sorrend, tyúkirányok és kiszállítás — 2026-12-04
+
+A játékos maga választja a gondozás sorrendjét. A fejésre kész kecske és a nyírásra kész juh terméke itatás és takarítás előtt is begyűjthető. Sem az eszközsáv, sem a tényleges `tendPen()` művelet nem köti a begyűjtést a napi vízfeltöltéshez vagy tisztasághoz. Az ellátás továbbra is a további termelési napokat befolyásolja. A kész állatok számát az eszközsáv külön jelvényben mutatja, a kész művelet meleg keretet kap. A nyíróhely szükségessége és a már begyűjtött termék ismétlésének kizárása megmarad.
+
+A tyúkok rendes nappali mozgása a kecskék/juhok közös futásidejű irányjelzőjét használja. Észak felé hátulról, dél felé elölről, oldalirányban oldalról látszanak. Mindhárom színváltozatban megmarad a tollazat, taraj, csőr és lépegető lábak; evés, ivás, kapirgálás és porfürdőzés saját iránya nem változik.
+
+A Terményátadó ablaka asztali nézetben legfeljebb 1120 px széles; a jobb oldali termékek külön, tágas, automatikusan oszlopozott rácsban vannak. A szélesítés csak a látható átadófelületre érvényes, más beszélgetésre nem marad rajta. Mobilon a két rész egymás alá kerül, vízszintes túllógás nélkül. A fizikai és felületi rekeszsorrend és a megvett kapacitás változatlan.
+
+A kiszállított takarmányzsákok és szénabálák közös `feed-drop-placement.ts` ellenőrzése a teljes látható alakot vizsgálja, nem csak a középpontot. A csomagok maradjanak a bővített Terményátadó, a postaláda, a festett utak, ágyások, gépek, tárolók, fák, karámok, roncsok, a déli kerítés és egymás mellett szabadon. Több rendeléshez további szabad pontok kereshetők a postaláda környezetében. Ha nincs elérhető lerakóhely, az áru Maránál marad. Betöltéskor az átadóra került régi csomagok új szabad helyre kerülnek; az azonosító, mennyiség, fajta és kézbesítési állapot megmarad. Mentésformátum-változás nincs.
+
+A legelőfű finomabb, ívelt, egymásra rétegzett levéllegyező, eltérő dőléssel és hosszal. A meglévő gyorsítótárazott rajzot és a mentett magasságot használja, új képkockánkénti fűanimáció nélkül.

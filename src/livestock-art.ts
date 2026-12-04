@@ -55,9 +55,9 @@ export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<Animal
 
  }
 }
-export function drawHen(g:Phaser.GameObjects.Graphics,variety:HenVariety,time:number,activity='stand',look=1,wool=1){
+export function drawHen(g:Phaser.GameObjects.Graphics,variety:HenVariety,time:number,activity='stand',look=1,wool=1,facing:'side'|'front'|'back'='side'){
  if(variety==='goat'||variety==='sheep'){drawGrazer(g,variety,time,activity,look,wool);return;}
- g.clear();const white=variety==='cream',speckled=variety==='speckled',base=white?0xe5dcc0:speckled?0x939f90:0xb67e50,shade=white?0xb4ae91:speckled?0x596b61:0x805538,light=white?0xf4edcf:speckled?0xc0c7b0:0xd8a66c;
+ if(facing!=='side'){drawHenEnd(g,variety,time,activity,facing);return;}g.clear();const white=variety==='cream',speckled=variety==='speckled',base=white?0xe5dcc0:speckled?0x939f90:0xb67e50,shade=white?0xb4ae91:speckled?0x596b61:0x805538,light=white?0xf4edcf:speckled?0xc0c7b0:0xd8a66c;
  const walking=activity==='walk',peck=activity==='peck'?Math.max(0,Math.sin(time*5))*5:activity==='eat'?Math.sin(time*9)*3:activity==='drink'?Math.sin(time*4)*4:0,step=walking?Math.sin(time*13)*2:0;
  const dusting=activity==='dust';if(dusting){g.save();g.translateCanvas(0,-5).rotateCanvas(Math.sin(time*8)*.24).translateCanvas(0,5);}
  const bob=walking?Math.abs(Math.sin(time*6.5))*.6:Math.sin(time*1.8)*.15;
@@ -95,4 +95,17 @@ export function drawAnimalFence(g:Phaser.GameObjects.Graphics,pen:Pick<AnimalPen
   for(let j=0;j<=n;j++){const d=length*j/n;if(i===pen.gate&&Math.abs(d-center)<23)continue;upright(a.x+dx*d,a.y+dy*d);}
 
  }
+}
+
+/** Matching front/back silhouettes keep the three hen coats readable during daytime walks. */
+function drawHenEnd(g:Phaser.GameObjects.Graphics,variety:HenVariety,time:number,activity:string,facing:'front'|'back'){
+ const white=variety==='cream',speckled=variety==='speckled',base=white?0xe5dcc0:speckled?0x939f90:0xb67e50,shade=white?0xb4ae91:speckled?0x596b61:0x805538,light=white?0xf4edcf:speckled?0xc0c7b0:0xd8a66c,step=activity==='walk'?Math.sin(time*13)*1.5:0,front=facing==='front';
+ g.clear().fillStyle(0x354a31,.18).fillEllipse(0,0,17,5);for(const x of [-3,3]){const dy=x<0?step:-step;g.lineStyle(1.1,0xb29959).lineBetween(x,-4,x,1+dy);g.lineStyle(.75,0x9c844d).lineBetween(x-2,1+dy,x+2,1+dy);}
+ if(!front)for(let i=-1;i<=1;i++)g.fillStyle(i?shade:light).fillEllipse(i*2,-14,4,9);
+ g.fillStyle(shade).fillEllipse(0,-8,17,15);g.fillStyle(base).fillEllipse(-.3,-9,16,14);g.fillStyle(light,.65).fillEllipse(-1,-10,11,10);
+ for(const side of [-1,1]){g.fillStyle(shade).fillEllipse(side*6,-7.5,4,8);g.lineStyle(.5,light,.7).lineBetween(side*6,-10,side*7,-6);}
+ if(speckled)for(let i=0;i<8;i++)g.fillStyle(i%2?light:shade,.8).fillEllipse(-5+i*3%10,-12+i*5%9,1.4,1);
+ g.fillStyle(base).fillEllipse(0,-17,9,10);g.fillStyle(light,.7).fillEllipse(-.5,-17,7,8);
+ g.fillStyle(0xb9604f).fillCircle(-1.5,-22,1.4).fillCircle(0,-23,1.8).fillCircle(1.5,-22,1.4);
+ if(front){for(const x of [-2.2,2.2]){g.fillStyle(0x293d30).fillEllipse(x,-17.5,2,2.6);g.fillStyle(0xfff4d7).fillCircle(x-.25,-18,.55);}g.fillStyle(0xe2bb65).fillTriangle(-1.8,-15.6,1.8,-15.6,0,-12.7);g.fillStyle(0xb9604f).fillEllipse(-.9,-12.4,1.5,2.3).fillEllipse(.9,-12.4,1.5,2.3);}else{g.fillStyle(shade,.7).fillEllipse(0,-6,5,4);for(let i=-1;i<=1;i++)g.lineStyle(.5,light,.65).lineBetween(i,-8,i*.7,-4);}
 }
