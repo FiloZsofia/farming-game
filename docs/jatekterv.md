@@ -2110,3 +2110,12 @@ Csak rajzolás és rétegzés változik. Növekedés, gondozás, szüret, magér
 A fán a cseresznye két kisebb, fényfoltos szemként, közös elágazó hosszú kocsányon jelenik meg; nem az alma kerek rajzát használja. Az alma enyhén karéjos, rövid száras, kis leveles, a szilva hosszúkás lila szem világos viaszfénnyel és finom varrattal, a körte keskeny nyakú, telt alsó részű. A régi, túlérett színezés a különböző formákat is követi. A dekoratív cseresznyepár nem módosítja a tényleges hozamot vagy a begyűjthető darabszámot.
 
 A citromfű három, tágasabban álló szárat, kevesebb, kisebb levélpárt és visszafogottabb erezést kap. A fogazott levélszél sötétebb körvonala és az üres helyek elkülönítik a leveleket. A krémszínű ajakos virágok a felső hajtás lombból kiemelkedő részén jelennek meg, sötétebb csészével, jobban elkülönülő felső és alsó ajakkal. A száradt magképletek is ugyanezt a hajtást követik. Növekedés, virágzási feltétel, magérlelés, hozam, ár, mentés és fűműködés változatlan.
+
+
+### Paprikás konyhakert növényrajzai — 2026-12-04
+
+A paprika önálló, elágazó szárrajzot, keskeny erezett leveleket, növekedéskor apró fehér virágokat, éretten a kocsányokhoz kapcsolódó, árnyalt piros paprikákat kap. Magérleléskor a rajta hagyott termés szárazabb színű. A karó csak a már megtámasztott töveknél jelenik meg, finom kötözéssel. A paradicsom korábbi rajza a közös ágból különválasztva megmarad.
+
+A hagyma gumójából csak a felső váll látszik, a többit a talaj takarja. A levelek csöves, világos peremű hajtások; virágzáskor hosszú száron apró virágokból álló gömbös ernyő, magérleléskor száraz termésképletek jelennek meg. A bazsalikom páros, erezett leveleket és különálló hajtáscsúcsokat kap, virágzáskor világos-lilás virágfüzérrel, magérleléskor száraz örvökkel. Saját virágzataikat az általános virágrajz nem kettőzi.
+
+Kizárólag megjelenés változik. Növekedési idő, karózási feltétel, szüret, újratermés, magérlelés, hozam, ár, legelőfű és mentésformátum változatlan.

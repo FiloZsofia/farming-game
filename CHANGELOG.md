@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Részletesebb Paprikás konyhakert: elágazó, erezett paprikatövek kocsányhoz kapcsolódó terméssel, földben maradó hagymagumók, csöves hagymalevelek és erezett bazsalikom; saját virág-/magérlelő állapotokkal.
+
 - A gyümölcsfák termései alakjukról is felismerhetők: páros cseresznyék, karéjos almák, hosszúkás szilvák és nyakas körték. Szellősebb citromfűlomb, külön kivehető krémszínű virágokkal.
 
 - A szomszédos ágyások földje többé nem takarja el a virágokat: külön talaj- és növényréteg. Részletesebb Esti teakert, erezett citromfűlevelekkel, finom kamillalombbal és saját virág-/magérlelő rajzokkal.
