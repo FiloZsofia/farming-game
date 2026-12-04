@@ -2137,3 +2137,10 @@ A paradicsom elágazó, összetett, fogazott levélzetet kap. Növekedéskor sá
 A bársonyvirág finoman osztott, erezett levélzetet és három réteg keskeny, fodros hatású, narancssárga-arany sziromlevelet kap. Fiatalon zárt bimbó, éretten telt virágfej, magérleléskor száraz, világos végű magképletek jelennek meg. A burgonya összetett, erezett, telt zöld levélzetet és halványlila-fehér csillagvirágokat kap sárga porzókkal. A gumók éretten is teljesen a talaj alatt maradnak; nincs a föld tetejére rajzolt burgonya. A saját virágzatokat az általános virágrajz nem kettőzi.
 
 Kizárólag rajzi változás. Növekedési idő, karózás, hozam, szüret, újratermés, maggyűjtési lehetőség, legelőfű és mentésformátum változatlan.
+
+
+### Bogyós menedék második rajzi finomítása — 2026-12-04
+
+A málna és szeder vesszői enyhén megtörő, eltérő magasságú hajtások; a levélcsoportok nem pontos vízszintes sorban állnak. A levélkék teltebb, lekerekített, fogazott körvonalat, visszafogottabb erezést és sötétebb szegélyt kapnak. Az alsó hajtásokon is megjelenik lomb. A málna bogyója kúp felé keskenyedő, a szederé hosszúkásabb; apró részterméseik fényfoltjai és árnyalatai kevésbé egyformák, a sötét szeder mélyebb színű. A szüret utáni kocsányok apró maradványai megmaradnak. A menta magassága és levélpárjai enyhén váltakoznak.
+
+Kizárólag megjelenés változik, a támrendszer helye, mérete és működése, továbbá növekedés, beporzás, terméshozam, szüret, újratermés, fű és mentésformátum változatlan.
