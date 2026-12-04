@@ -96,3 +96,5 @@
 - Az új állatfajok a közös állattartási, ideiglenes eszközsávos és bolti útvonalat használják. Kecskék és juhok egy közös, négy férőhelyes istállóban is élhetnek; a saját berendezésüket fajonként ellenőrizd, a közös tárgyakat nem kell kétszer megvenni. A legelés és a gyapjú fejlődése mentett, napi állapot; ne csak újratöltéskor eltűnő dekoráció legyen.
 
 - A földben fejlődő termést a növényen a talaj takarja: sárgarépából, retekből és minden későbbi hasonló növényből csak a valóságban is kilátszó felső rész jelenjen meg. Ne rajzolj teljes gyökeret/gumót a föld tetejére; a teljes termés külön tárgyikonon látható.
+
+- A részletes, álló növényrajzot ne dolgozza fel újra a renderer képkockánként. Az ágyások külön talaj- és növényrétegét a `CachedBedArt` gyorsítótárazza; vizuális állapotváltozáskor frissüljön, kameramozgástól ne rajzolódjon újra. Nagyításkor őrizd meg a részleteket, távoli területen engedd el a textúrákat. Új növényrészleteknél normál sétával/futással és ágyásművelet utáni frissüléssel is ellenőrizd a teljesítményt.

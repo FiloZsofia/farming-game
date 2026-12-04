@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-04",
+  "fixture": "Nine mature beds, native Chromium WebGL with SwiftShader, protected SaveStore.beginTest",
+  "isolatedRender": {
+    "before": {
+      "frames": 48,
+      "bedRenderMsPerFrame": 34.0875,
+      "topCpuSamples": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "samples": 1492
+        },
+        {
+          "fn": "batchFillPath",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 203
+        },
+        {
+          "fn": "earcut",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 148
+        },
+        {
+          "fn": "GraphicsWebGLRenderer",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 131
+        },
+        {
+          "fn": "indexCurve",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 117
+        },
+        {
+          "fn": "isEarHashed",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 109
+        },
+        {
+          "fn": "g.renderWebGL",
+          "url": "",
+          "samples": 89
+        },
+        {
+          "fn": "linkedList",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 85
+        }
+      ]
+    },
+    "after": {
+      "frames": 91,
+      "bedRenderMsPerFrame": 0.0374,
+      "topCpuSamples": [
+        {
+          "fn": "(program)",
+          "url": "",
+          "samples": 2073
+        },
+        {
+          "fn": "isEarHashed",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 92
+        },
+        {
+          "fn": "indexCurve",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 74
+        },
+        {
+          "fn": "GraphicsWebGLRenderer",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 56
+        },
+        {
+          "fn": "batchFillPath",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 53
+        },
+        {
+          "fn": "isEarHashed",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 39
+        },
+        {
+          "fn": "isEarHashed",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 36
+        },
+        {
+          "fn": "earcut",
+          "url": "deps/phaser.js?v=193db460",
+          "samples": 35
+        }
+      ]
+    }
+  },
+  "movement": {
+    "before": [
+      {
+        "running": false,
+        "left": {
+          "x": -155.00000000000026,
+          "y": 45,
+          "walking": "true"
+        },
+        "frames": 24,
+        "bedRenderMsPerFrame": 35.44166666657353,
+        "updateMsPerFrame": 0,
+        "p50": 152.40000000223517,
+        "p95": 200.39999999850988,
+        "end": {
+          "x": -69.5,
+          "y": 45
+        },
+        "dialog": false
+      },
+      {
+        "running": true,
+        "left": {
+          "x": -201.07499999999962,
+          "y": 45,
+          "walking": "true"
+        },
+        "frames": 25,
+        "bedRenderMsPerFrame": 30.62,
+        "updateMsPerFrame": 0,
+        "p50": 147.80000000074506,
+        "p95": 164.69999999925494,
+        "end": {
+          "x": -60.00000000000001,
+          "y": 45
+        },
+        "dialog": false
+      }
+    ],
+    "after": [
+      {
+        "running": false,
+        "left": {
+          "x": -201.34100000007075,
+          "y": 45,
+          "walking": "true"
+        },
+        "frames": 37,
+        "bedRenderMsPerFrame": 0.027027026926343505,
+        "updateMsPerFrame": 2.5027027028436595,
+        "p50": 89,
+        "p95": 104.80000000074506,
+        "end": {
+          "x": -73.51849999971677,
+          "y": 45
+        },
+        "dialog": false
+      },
+      {
+        "running": true,
+        "left": {
+          "x": -277.58467500023335,
+          "y": 45,
+          "walking": "true"
+        },
+        "frames": 37,
+        "bedRenderMsPerFrame": 0.018918918999465736,
+        "updateMsPerFrame": 2.345945945664032,
+        "p50": 91.89999999850988,
+        "p95": 125.10000000149012,
+        "end": {
+          "x": -64.9376250000002,
+          "y": 45
+        },
+        "dialog": false
+      }
+    ]
+  },
+  "checks": {
+    "watering": {
+      "moisture": 3,
+      "cacheInvalidated": true
+    },
+    "harvest": {
+      "plantRemoved": true,
+      "cacheInvalidated": true,
+      "snapshotValid": true
+    },
+    "saveProtection": true
+  },
+  "limits": "Wall frame times include SwiftShader and the entire scene; these are not expected hardware FPS figures. CPU improvement is scoped to the bed rendering work."
+}

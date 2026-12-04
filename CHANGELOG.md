@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Az ágyások részletes talaj- és növényrajza állapotváltozásig gyorsítótárazott képet használ: mozgás közben elmarad a sokszögek újrafeldolgozása. Nagyítás, rétegzés és ágyásműveletek frissülése megmarad, távoli ágyások textúrái felszabadulnak.
+- Felismerhetőbb bársonyvirág: telt, pamacsszerű virágfej fodros szirmokkal és keskeny, hosszúkás levélkékkel.
+
 - A málna és a szeder az uborkáéhoz közeli magasságot kapott: hosszabb vesszők, nagyobb függőleges tér a levélcsoportok és bogyók között. Szélességük és a részletek rajza változatlan.
 
 - A Bogyós menedék újabb finomítása: teltebb, lekerekített levélkék, lombosabb alsó hajtások, természetesebb vesszők, eltérő formájú málna/szeder és finomabb fényfoltok.

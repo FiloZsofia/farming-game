@@ -2151,3 +2151,10 @@ Kizárólag megjelenés változik, a támrendszer helye, mérete és működése
 A zsúfoltság csökkentésére a málna és szeder vesszőinek, levélcsoportjainak és terméskocsányainak függőleges helyadatai 1,35-szörös távolságot követnek a talajtól. A legmagasabb vessző így körülbelül 63 egység, az uborka felső lombjának nagyjából 64 egységes magasságához közel. Ez nem a teljes növény arányos nagyítása: a szélesség, az egyes levelek, virágok és bogyók mérete, alakja és színe megmarad. A változás a különböző növekedési és szüret utáni állapotokat is követi.
 
 A menta, ágyásméret, tőtávolság, támrendszer és kötözés, növekedés, szüret, terméshozam, legelőfű és mentésformátum változatlan.
+
+
+### Ágyásrajzok gyorsítótára és felismerhetőbb bársonyvirág — 2026-12-04
+
+A részletes növényrajzok külön talaj- és növényrétegen, ágyásonként gyorsítótárazott képként jelennek meg. A sokszögeket nem dolgozza fel újra a renderer minden képkockán. Öntözés, növekedés, szüret, karózás, takarás vagy kijelölés változásakor frissül a rajz; puszta készletmennyiség- vagy kameraváltozás nem építi újra. A talaj minden ágyás növénye alatt marad. A méhek és a locsoló vízpermete külön mozgó rétegen maradnak. Nagyításkor 2–4-szeres felbontás őrzi a részleteket. Képernyőn kívül a képek nem rajzolódnak ki; távoli ágyások textúrái felszabadulnak, visszaérkezéskor helyreállnak. Az interakció és mozgási akadály továbbra is az eredeti ágyásadatot használja.
+
+A bársonyvirág a felhasználó fényképe alapján telt, pamacsszerű, hullámos körvonalú virágfejet kap. Szélesebb, sűrűn fedő, fodros szélű narancssárga-arany szirmok alkotják, sötétebb szirmok közötti árkokkal és világos visszahajló peremekkel. Az összetett levelek apró, keskeny, hosszúkás levélkéket kapnak. A bimbó és magérlelő állapot megmarad. Növekedés, szüret, hozam, ár, fű és mentésformátum változatlan.

@@ -46,9 +46,17 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
   }break;}
  case 'marigold':{
   for(let i=0;i<3;i++){const dx=(i-1)*10,top=-28-i%2*7;stem(0,0,dx*.55,-16,0x5d8040,1.2);stem(dx*.55,-16,dx,top,0x83a04c,.9);
-   for(let j=1;j<4;j++){const xx=dx*j/4,yy=-j*6;for(const side of [-1,1]){stem(xx,yy,xx+side*7,yy-3,0x78984a,.7);for(let q=1;q<4;q++){const bx=xx+side*q*1.8,by=yy-q*.7;leaf(bx,by,side<0?-2.4:-.75,3.6-q*.35,1.8,(i+j)%2?0x699248:0x8eaa57,true);leaf(bx,by,side<0?2.7:.4,3-q*.3,1.6,0x7ca14b,true);}}}
+   for(let j=1;j<4;j++){const xx=dx*j/4,yy=-j*6;for(const side of [-1,1]){stem(xx,yy,xx+side*8.5,yy-3.5,0x628441,.65);for(let q=1;q<5;q++){const bx=xx+side*q*1.65,by=yy-q*.65;leaf(bx,by,side<0?-2.65:-.5,5.4-q*.3,1.45,(i+j)%2?0x547f3e:0x7d9d4c,true);leaf(bx,by,side<0?2.8:.35,4.7-q*.25,1.3,0x6a9242,true);}}}
    if(stage==='seed'){g.fillStyle(0x88744d).fillPoints([[-2.8,-1],[-2,3],[0,4],[2,3],[2.8,-1]].map(([a,b])=>({x:x+(dx+a)*s,y:y+(top+b)*s})),true);for(let j=0;j<7;j++){const off=(j-3)*.65;stem(dx+off*.6,top+2,dx+off,top-3-j%2,0xc0a67a,.6);g.fillStyle(0xe0cfa0).fillCircle(x+(dx+off)*s,y+(top-3-j%2)*s,.45*s);}}
-   else if(ready||p.flowering){g.fillStyle(0x658442).fillEllipse(x+dx*s,y+(top+2)*s,4*s,4*s);for(let ring=0;ring<3;ring++)for(let j=0;j<12;j++){const a=j*Math.PI/6+ring*.24,r=5.5-ring*1.5,ux=Math.cos(a),uy=Math.sin(a),w=.9-ring*.1;g.fillStyle([j%2?0xc7772d:0xdd8b32,j%2?0xeaa83d:0xf0bc53,j%2?0xe2a03c:0xf4cb6a][ring]).fillPoints([[ux*(r-2)-uy*w,uy*(r-2)+ux*w],[ux*r-uy*w*.8,uy*r+ux*w*.8],[ux*(r+.7)-uy*.3,uy*(r+.7)+ux*.3],[ux*(r+.2)+uy*w,uy*(r+.2)-ux*w],[ux*(r-2)+uy*w,uy*(r-2)-ux*w]].map(([xx,yy])=>({x:x+(dx+xx)*s,y:y+(top+yy)*s})),true);}g.fillStyle(0xcc8e35).fillCircle(x+dx*s,y+top*s,1.5*s);g.fillStyle(0xf0ca68).fillCircle(x+(dx-.4)*s,y+(top-.5)*s,.8*s);}
+   else if(ready||p.flowering){
+    g.fillStyle(0x5d7b3b).fillEllipse(x+dx*s,y+(top+3.8)*s,4.3*s,4.5*s);
+    // A solid scalloped head, packed with broad curled petals rather than thin rays.
+    const outline=Array.from({length:36},(_,j)=>{const a=j*Math.PI/18,r=5.8+(j%3===1?.5:0);return{x:x+(dx+Math.cos(a)*r)*s,y:y+(top+Math.sin(a)*r*.86)*s};});g.fillStyle(0xc87824).fillPoints(outline,true);
+    for(let ring=0;ring<3;ring++){const count=12-ring*2,r=5.1-ring*1.55;for(let j=0;j<count;j++){const a=j*Math.PI*2/count+ring*.27,ux=Math.cos(a),uy=Math.sin(a),w=ring===0?1.25:ring===1?1.05:.8,at=(u:number,v:number)=>({x:x+(dx+ux*u-uy*v)*s,y:y+(top+(uy*u+ux*v)*.86-ring*.35)*s});
+     const petal=[[r-2,-w*.6],[r-.25,-w],[r+.45,-w*.75],[r+.2,-w*.3],[r+.65,0],[r+.25,w*.35],[r+.45,w*.75],[r-.2,w],[r-2,w*.65]].map(([u,v])=>at(u,v));g.fillStyle(ring===0?(j%2?0xd28224:0xe6962c):ring===1?(j%2?0xe9a332:0xf2b544):(j%2?0xf0b73e:0xf7cd5d)).fillPoints(petal,true);
+     g.lineStyle(.5,ring===0?0xf2b344:0xffd66b,.9).strokePoints([[r+.45,-w*.75],[r+.2,-w*.3],[r+.65,0],[r+.25,w*.35],[r+.45,w*.75]].map(([u,v])=>at(u,v)));const f=at(r-1.6,0),z=at(r-.25,0);g.lineStyle(.45,ring===0?0xa66023:0xc78625,.7).lineBetween(f.x,f.y,z.x,z.y);
+    }}g.fillStyle(0xf4c247).fillEllipse(x+(dx-.4)*s,y+(top-1.2)*s,2.4*s,2.7*s);g.lineStyle(.4,0xffdc73).lineBetween(x+(dx-.8)*s,y+(top-2.1)*s,x+(dx-.2)*s,y+(top-.7)*s);
+   }
    else{g.fillStyle(0x6e8d42).fillEllipse(x+dx*s,y+(top+1)*s,3.7*s,4.7*s);if(p.growth>=1)g.fillStyle(0xc69b47).fillEllipse(x+dx*s,y+(top-.5)*s,2.5*s,2.4*s);}
   }break;}
  case 'radish':{
