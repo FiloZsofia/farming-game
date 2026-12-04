@@ -26,15 +26,22 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
  case 'marigold':
   for(let i=0;i<3;i++){const dx=(i-1)*9;stem(0,0,dx,-25-i%2*7,0x65884a,1.4);for(let j=1;j<4;j++){const yy=-j*6;for(let n=0;n<3;n++){leaf(dx*.5-n*2,yy-n,-2.7,5,2.5,0x668c48);leaf(dx*.5+n*2,yy-n,-.45,5,2.5,0x86a454);}}if(ready){flower(dx,-25-i%2*7,0xb67636,10,4.5);flower(dx,-25-i%2*7,0xe5b451,9,3.1);flower(dx,-25-i%2*7,0xd89035,7,1.8);}}break;
  case 'radish': if(ready)g.fillStyle(0xc16c83).fillEllipse(x,y-2,10,9);for(let i=0;i<5;i++)leaf(0,-2,-2.7+i*.57,15+i%2*2,8,i%2?0x8ca658:0x62874d);break;
- case 'carrot': if(ready)g.fillStyle(0xcf8c48).fillTriangle(x-4,y-3,x+4,y-3,x,y+6);for(let i=0;i<5;i++){const dx=(i-2)*5,dy=-22-Math.abs(i-2)*-3;stem(0,0,dx,dy);for(let j=1;j<5;j++){const xx=dx*j/5,yy=dy*j/5;leaf(xx,yy,-2.8,6,2,0x7ba157);leaf(xx,yy,-.6,6,2,0x93b467);}}break;
- case 'lettuce': for(let i=0;i<10;i++){const a=i*2.4;leaf(Math.cos(a)*2,-3+Math.sin(a)*2,a,13-i*.55,13-i*.5,[0x73974e,0x92af60,0xb4c57c][i%3]);}break;
- case 'pea': stem(-8,1,-5,-34,0xa48c61);stem(0,0,-2,-30,0x729353,1.5);for(let i=0;i<4;i++){leaf(-1,-8-i*5,Math.PI+(i%2?-.4:.3),11,6,0x7d9e5a);leaf(-1,-8-i*5,-.4,10,5,0x91ae64);}if(ready||p.flowering)for(let i=0;i<3;i++){
-  const xx=x+(-5+i*6)*s,yy=y+(-16-i%2*7)*s,dried=p.flowering,body=dried?0xb49b64:0xacc767,shade=dried?0x8b774f:0x729748;
-  g.lineStyle(.7,0x6b8a4c).lineBetween(xx,yy-8*s,xx+2*s,yy-11*s);
-  g.fillStyle(shade).fillPoints([[-2,-7],[1,-8],[3,-4],[3,4],[0,8],[-2,4]].map(([a,b])=>({x:xx+a*s,y:yy+b*s})),true);
-  g.fillStyle(body).fillEllipse(xx,yy,4.4*s,13*s);g.lineStyle(.6,dried?0xddc997:0xe0e8a3).lineBetween(xx-s,yy-5*s,xx-s,yy+5*s);
-  for(let j=0;j<3;j++){g.fillStyle(dried?0xc9b17a:0xc6d987).fillCircle(xx+.4*s,yy+(-4+j*4)*s,1.5*s);g.lineStyle(.4,shade,.65).lineBetween(xx+1.7*s,yy+(-5+j*4)*s,xx+2*s,yy+(-3+j*4)*s);}
- }break;
+ case 'carrot':{
+  if(ready){g.fillStyle(0xad6835).fillPoints([[-4,-3],[3.5,-3],[3,1],[1,7],[-.7,9],[-2.8,3]].map(([a,b])=>({x:x+a*s,y:y+b*s})),true);g.fillStyle(0xe4a056).fillEllipse(x-.5*s,y-2.5*s,6.3*s,4.5*s);for(let i=0;i<3;i++)g.lineStyle(.55,0xb57740).lineBetween(x+(-2+i*.55)*s,y+(i*2)*s,x+(1.4-i*.2)*s,y+(i*2+.5)*s);g.lineStyle(.5,0xecc17a).lineBetween(x-s,y-s,x+.2*s,y+5*s);}
+  for(let i=0;i<5;i++){const dx=(i-2)*4.7,tip=-24+(i%2)*3+Math.abs(i-2)*2;stem(0,-2,dx*.4,tip*.55,0x4e7e45,1.15);stem(dx*.4,tip*.55,dx,tip,0x739c54,.85);for(let j=1;j<5;j++){const xx=dx*j/5,yy=-2+(tip+2)*j/5;leaf(xx,yy,-2.8-j*.035,5.4-j*.45,2.1,j%2?0x7da85b:0x5d934d,true);leaf(xx,yy,-.35+j*.035,5.7-j*.45,2.2,j%2?0x97b96a:0x6da052,true);}leaf(dx,tip+2,-1.7,4.3,1.9,0xa0bc70);}
+  break;}
+ case 'lettuce':{
+  for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,ux=Math.cos(a),uy=Math.sin(a),cx=ux*2,cy=-3+uy*2,len=12.5-i%3*.7,w=9.5;
+   const outline=[[0,0],[.12,-.28],[.28,-.38],[.34,-.53],[.5,-.46],[.66,-.56],[.82,-.38],[1,-.12],[.98,.14],[.83,.4],[.65,.5],[.47,.43],[.3,.49],[.15,.27]];
+   const points=outline.map(([u,v])=>({x:x+(cx+ux*u*len-uy*v*w)*s,y:y+(cy+uy*u*len+ux*v*w+dry)*s}));g.fillStyle([0x648f46,0x82a755,0x96b363][i%3]).fillPoints(points,true);stem(cx,cy,cx+ux*len*.8,cy+uy*len*.8,0xc0cf88,.55);for(const t of [.4,.65]){const xx=cx+ux*len*t,yy=cy+uy*len*t;stem(xx,yy,xx-uy*w*.25+ux*2,yy+ux*w*.25+uy*2,0xa7c077,.4);}}
+  for(let i=0;i<5;i++)leaf(Math.sin(i*2.4)*1.6,-4+Math.cos(i*2.4),i*2.4-1.6,7-i*.5,7-i*.4,[0xa4be70,0xb9cc87,0x91af5b][i%3]);g.fillStyle(0xccd995,.6).fillEllipse(x,y-4*s,3*s,2*s);break;}
+ case 'pea':{
+  stem(-8,1,-7,-43,0x8c7855,1.55);stem(-8.5,0,-7.5,-42,0xc3ac78,.5);
+  const nodes=[{x:0,y:0},{x:-3,y:-11},{x:1,y:-22},{x:-2,y:-33},{x:1,y:-41}];for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i];stem(a.x,a.y,b.x,b.y,0x5b8949,1.6-i*.15);stem(a.x-.4,a.y,b.x-.4,b.y,0xa4bd71,.4);}
+  for(let i=1;i<5;i++){const n=nodes[i],yy=n.y+2;stem(n.x,yy,n.x-6,yy-2,0x799d52,.8);stem(n.x,yy,n.x+5,yy-1,0x799d52,.8);leaf(n.x-5,yy-1,-2.8,8.5-i*.45,5.6,0x6f9c56);leaf(n.x+4,yy,-.6,8.5-i*.45,5.5,0x8fb267);if(i>1){const points=[[0,0],[3,-2],[6,-1],[7,1],[5,3],[3,2],[4,0]].map(([a,b])=>({x:x+(n.x+6+a)*s,y:y+(n.y-2+b)*s}));g.lineStyle(.55,0xa5bc78).strokePoints(points);}}
+  if(!ready&&!p.flowering&&p.growth>=2)for(const [dx,dy]of [[-6,-30],[6,-38]]){stem(dx<0?-2:1,dy+5,dx,dy,0x759b55,.7);g.fillStyle(0xf1ead7).fillEllipse(x+dx*s,y+(dy-1)*s,6*s,5*s);g.fillStyle(0xdacada).fillEllipse(x+(dx-1.3)*s,y+(dy+1)*s,3.8*s,3*s);g.fillStyle(0xe7d7e5).fillEllipse(x+(dx+1.5)*s,y+(dy+1.2)*s,3.8*s,3*s);g.fillStyle(0xcbb1ca).fillEllipse(x+dx*s,y+(dy+2)*s,2.2*s,2.5*s);}
+  if(ready||p.flowering)for(const [i,pod]of [{x:-7,y:-14,from:1},{x:8,y:-24,from:2},{x:-6,y:-34,from:3}].entries()){const n=nodes[pod.from],xx=x+pod.x*s,yy=y+pod.y*s,dried=p.flowering,body=dried?0xb7a06c:0x90b75d,shade=dried?0x8d7954:0x527f43;stem(n.x,n.y,pod.x,pod.y-4,0x6e944c,.8);const outline=[[-2,-4],[.5,-5],[2.8,-2],[3,3],[1.5,8],[-.2,10],[-2.6,7],[-3,1]].map(([a,b])=>({x:xx+a*s,y:yy+b*s}));g.fillStyle(shade).fillPoints(outline,true);g.fillStyle(body).fillEllipse(xx,yy+2*s,4.4*s,12*s);g.lineStyle(.55,dried?0xddcb9e:0xd9e5a0).lineBetween(xx-s,yy-2*s,xx-.8*s,yy+7*s);for(let j=0;j<3;j++){g.fillStyle(dried?0xcfb981:0xb8ce7e).fillCircle(xx+.3*s,yy+(-1+j*3)*s,1.35*s);g.fillStyle(dried?0xe0cea4:0xe1e9ad,.6).fillCircle(xx,yy+(-1.4+j*3)*s,.45*s);}}
+  break;}
  case 'thyme': for(let i=0;i<6;i++){const dx=(i-2.5)*4;stem(0,0,dx,-10-Math.abs(dx)*.3,0x8c8052);for(let j=1;j<4;j++){leaf(dx*j/4,-j*3,Math.PI+.2,4,3,0x91a578);leaf(dx*j/4,-j*3,-.3,4,3,0x748f67);}}break;
  case 'oregano': for(let i=0;i<3;i++){const dx=(i-1)*7;stem(dx,0,dx,-24);for(let j=1;j<4;j++){leaf(dx,-j*6,Math.PI+.2,8,6,0x789657);leaf(dx,-j*6,-.3,8,6,0x91ac68);}}break;
  case 'sage': for(let i=0;i<7;i++)leaf((i%2?1:-1)*2,-i%3*4,-2.8+i*.43,20,8,i%2?0x93a58e:0xaab69e);break;

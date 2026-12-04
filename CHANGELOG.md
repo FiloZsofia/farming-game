@@ -2,6 +2,11 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Egy kiválasztott növény külön kiszedhető az ágyásból, rövid megerősítéssel. Csak az a hely szabadul fel; nincs mag-/termés-visszatérítés vagy kiszedésért járó pont.
+- Az időjárás 20 napos ciklusában 16 napos, 2 felhős és 2 esős nap van, stabil mentett sorsolással.
+- Kompaktabb Terményátadó-ablak; az egyetlen jobb oldali termékkártya sem nyúlik szét.
+- Lágyabb, visszafogottabb piszkos istállóudvar. Részletesebb borsó, saláta és sárgarépa: levelek, hüvelyek, gyökér és borsóvirágok.
+
 - A már elkészült tej és gyapjú itatás vagy takarítás előtt is begyűjthető; nincs kötelező gondozási sorrend. Az eszközsáv a kész állatok számát már reggel jelzi.
 - A tyúkok napközben elöl- és hátulnézetre is fordulnak, a haladási irányhoz igazodva.
 - Szélesebb Terményátadó-ablak, tágasabb jobb oldali termékkártyákkal és mobilos elrendezéssel.

@@ -41,7 +41,7 @@ export class LivingGarden{
   if(this.persistent&&weatherOnDay(this.snapshot.travel.weatherSeed??0,this.snapshot.clock.day)==='rain'&&bed.state.prepared){bed.state=waterLivingBed(bed.state)??bed.state;bed.watered=true;}
   this.syncQuestFlowers();
   const stamp=`trial:${bed.id}:${next.day}:${action}`;
-  this.credit([`${stamp}:${action==='harvest'||action==='seeds'||action==='replant'||action==='flower'||action==='support'?index:''}`]);
+  if(action!=='remove')this.credit([`${stamp}:${action==='harvest'||action==='seeds'||action==='replant'||action==='flower'||action==='support'?index:''}`]);
   if(action==='water'){bed.watered=true;const memory=this.memory(bed);if(old.moisture===0&&memory.dryDay!==undefined)memory.waterDay=next.day;}
   if((action==='harvest'||action==='seeds')&&!bed.completed.includes(index))bed.completed.push(index);
   // Cycle history remains available for observations; level unlocks use points only.

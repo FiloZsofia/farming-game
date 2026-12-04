@@ -459,7 +459,7 @@ Az új farm elnevezésekor és a Menü → Történet felületen az alábbi köz
 
 ## Tavaszi időjárás és a célok tömörítése
 
-- A tavasz 15 napja véletlen sorrendben **9 napos, 3 felhős és 3 esős napból** áll. A farm saját sorsolási magja a mentésbe kerül; frissítés és visszatöltés nem sorsolja újra. Régi mentés az első betöltéskor egyszer kap saját magot. Ez a v17 formátum visszafelé kompatibilis, opcionális bővítése.
+- Az időjárás 20 napos ciklusa véletlen sorrendben **16 napos, 2 felhős és 2 esős napból** áll (2026-12-04-i módosítás). A farm saját sorsolási magja a mentésbe kerül; frissítés és visszatöltés nem sorsolja újra. Régi mentés az első betöltéskor egyszer kap saját magot. Ez a v17 formátum visszafelé kompatibilis, opcionális bővítése.
 - **Napos:** meleg fény, több látható lepke/beporzó. **Felhős:** lágyabb fény és lassan mozgó felhőárnyékok. **Esős:** saját szintetizált esőhang, esőcsíkok, gyűrűk a tó vizén és nedves föld. Az épületek belsejében nem esik az eső.
 - Az eső megöntözi az üres felkapált földet, a veteményt és a vadvirágok földjét is, beleértve az esős napon újonnan felkapált földet. Nem ad külön növekedési bónuszt vagy jártasságpontot: a kézi öntözést helyettesíti, a fejlődés továbbra is egyszer, reggel történik. Száraz napon a következő napi földet újra öntözni kell.
 - **Nincs másnapi időjárás-előrejelzés.** Csak a mai állapot látszik a dátum mellett. Vihar, terméskár és új nyári mechanika nem került bevezetésre.
@@ -2054,3 +2054,18 @@ A Terményátadó ablaka asztali nézetben legfeljebb 1120 px széles; a jobb ol
 A kiszállított takarmányzsákok és szénabálák közös `feed-drop-placement.ts` ellenőrzése a teljes látható alakot vizsgálja, nem csak a középpontot. A csomagok maradjanak a bővített Terményátadó, a postaláda, a festett utak, ágyások, gépek, tárolók, fák, karámok, roncsok, a déli kerítés és egymás mellett szabadon. Több rendeléshez további szabad pontok kereshetők a postaláda környezetében. Ha nincs elérhető lerakóhely, az áru Maránál marad. Betöltéskor az átadóra került régi csomagok új szabad helyre kerülnek; az azonosító, mennyiség, fajta és kézbesítési állapot megmarad. Mentésformátum-változás nincs.
 
 A legelőfű finomabb, ívelt, egymásra rétegzett levéllegyező, eltérő dőléssel és hosszal. A meglévő gyorsítótárazott rajzot és a mentett magasságot használja, új képkockánkénti fűanimáció nélkül.
+
+
+### Egy növény kiszedése, korai zöldségek és ritkább eső — 2026-12-04
+
+Az ágyáskezelőben a kiválasztott növényhez Növény kiszedése művelet tartozik. Rövid megerősítés jelzi, hogy a növény és az esetleges rajta maradó termés elvész, magot nem ad vissza. Elfogadás után csak ez a hely lesz üres; a társítás többi növénye, ajánlott aránya, nedvessége és ágyásadata megmarad. A játékos a társítás bármelyik megengedett növényét vetheti ide a meglévő vetőmagválasztóval. A művelet az újratermő növényeknél is működik, nem kötelező megvárni a szüretet. Nem ad termést, magot, alapanyagot vagy jártasságpontot. A történeti vadvirágokat a kiszedés védi. A közös `removeLivingPlant()` és `LivingGarden.accept()` mentési útvonalát használja.
+
+A Korai veteményes sárgarépája finomabb, osztott lombot és látható gyökérvállat, a saláta erezett, hullámos levélrozettát kapott. A borsó növekvő indája felső leveleket és kacsokat, fejlődés közben apró fehér-rózsaszín virágokat, éretten hozzá kapcsolódó hüvelyeket, magszárításkor barnuló hüvelyeket mutat. Növekedés, szüret és magérlelés szabályai nem változnak.
+
+A piszkos istállóudvar talajszíne áttetszőbb, a patanyomok kisebbek és halványabbak, kevesebb sötét és szalmás részlet szerepel rajta. A letaposott fű és a kétnapos takarítási ritmus megmarad.
+
+A Terményátadó ablaka legfeljebb 920 px széles. A jobb oldali kártyák fix, normál méretű oszlopokba rendeződnek; egyetlen termék sem tölti ki vízszintesen az egész oldalt. A négy rekeszes rész legfeljebb 440 px, három rekeszes rész 330 px; mobilon továbbra is egymás alá kerülnek. A kapacitás, rekeszsorrend és átrakás nem változik.
+
+A korábbi 15 napos időjárási elosztást 20 napos ciklus váltja: 16 napos, 2 felhős, 2 esős nap. A keverés továbbra is a mentett farmmagon és cikluson alapul, újratöltéskor stabil. A sorsolási magot, a naptári előrehaladást és a már mentett gondozási eredményeket nem töröljük. Az esős napok egymás mellé is eshetnek; az eső öntözési működése megmarad.
+
+A legelés jelenlegi fogyási üteme ezen a módosításon nem változik: állatonként naponta egyszer 2 magasságegység, legfeljebb 3 egységes fűfoltból; a következő reggeli visszanövés kimarad, utána reggelenként 1 egység. A szénát a ténylegesen legelt állat nem fogyasztja az éjszakai elszámoláskor. Az elérhető fű feltétlen elsőbbsége egyelőre javaslat, nem új, elfogadott szabály.
