@@ -20,14 +20,23 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
   for(let i=0;i<3;i++){const dx=(i-1)*8,top=-23-i%2*4;stem(dx*.2,0,dx,top,0x608344,1.3);for(let j=1;j<4;j++)for(const side of [-1,1]){const xx=dx*j/4,yy=-j*6,a=side<0?-2.65:-.5,ux=Math.cos(a),uy=Math.sin(a),len=10.5-j*.7,w=7.8-j*.4;leaf(xx,yy,a,len,w,(i+j)%2?0x6e9848:0x92b45c);for(const t of [.35,.64])for(const q of [-1,1]){const bx=xx+ux*len*t,by=yy+uy*len*t;stem(bx,by,bx+ux*1.7-uy*w*.25*q,by+uy*1.7+ux*w*.25*q,0xb7cb83,.4);}}leaf(dx,top+2,-1.65,6,4.7,0xa7bf73);
    if(p.flowering){stem(dx,top+1,dx,top-12,0x8c9c69,.85);for(let j=0;j<4;j++){const yy=top-10+j*3.2;for(const side of [-1,1]){const fx=dx+side*2;g.fillStyle(stage==='seed'?0x887452:0x809262).fillEllipse(x+fx*s,y+yy*s,2.2*s,1.9*s);if(stage!=='seed'){g.fillStyle(j%2?0xeee2dd:0xd8c6df).fillEllipse(x+(fx+side*.4)*s,y+(yy-.7)*s,2.9*s,1.7*s);g.fillStyle(0xf4ead8).fillEllipse(x+(fx+side)*s,y+(yy+.2)*s,2.2*s,1.1*s);}else g.fillStyle(0xc4ad7e).fillCircle(x+(fx-.3)*s,y+(yy-.4)*s,.5*s);}}}
   }break;}
- case 'mint': for(let i=0;i<3;i++){const dx=(i-1)*6,top=-26-i%2*4;stem(dx*.4,0,dx,top,0x697964,1.2);for(let j=1;j<4;j++){leaf(dx,-j*8,-2.7,10,7,0x628f70,true);leaf(dx,-j*8,-.45,10,7,0x8cb390,true);}}break;
+ case 'mint':{
+  for(let i=0;i<3;i++){const dx=(i-1)*8,top=-26-i%2*4;stem(dx*.2,0,dx,top,0x617b62,1.15);stem(dx*.2-.3,0,dx-.3,top,0x96af89,.35);
+   for(let j=1;j<4;j++)for(const side of [-1,1]){const xx=dx*j/4,yy=-j*7,a=side<0?-2.8:-.35,len=8.5-j*.5,w=5.5-j*.3,ux=Math.cos(a),uy=Math.sin(a);leaf(xx,yy,a,len,w,(i+j)%2?0x558a68:0x7fa783,true);for(const t of [.38,.65])for(const q of [-1,1]){const bx=xx+ux*len*t,by=yy+uy*len*t;stem(bx,by,bx+ux*1.4-uy*w*.25*q,by+uy*1.4+ux*w*.25*q,0xb0c69e,.35);}}
+   leaf(dx,top+2,-1.6,5.5,3.8,0x94b492,true);
+   if(p.flowering){stem(dx,top+1,dx,top-12,0x8b9b81,.8);for(let j=0;j<5;j++){const yy=top-10+j*2.7,w=1.6+(j>0&&j<4?.5:0);for(const side of [-1,1]){g.fillStyle(stage==='seed'?0x8b7b63:0x8d819c).fillEllipse(x+(dx+side*w*.5)*s,y+yy*s,w*s,1.7*s);if(stage!=='seed'){g.fillStyle(j%2?0xd4bdda:0xb8a5cb).fillEllipse(x+(dx+side*w)*s,y+(yy-.2)*s,1.8*s,1.4*s);g.fillStyle(0xeee0e5).fillCircle(x+(dx+side*w)*s,y+(yy-.5)*s,.4*s);}else g.fillStyle(0xc3ac85).fillCircle(x+(dx+side*w*.5)*s,y+(yy-.3)*s,.45*s);}}}
+  }break;}
  case 'raspberry':case 'blackberry':{
-  const black=p.kind==='blackberry';
-  for(let i=0;i<3;i++){const dx=(i-1)*11,tip=-39-i%2*7;stem(0,1,dx*.4,-22,black?0x765b46:0x947052,1.8);stem(dx*.4,-22,dx,tip,black?0x765b46:0x947052,1.4);
-   if(black){stem(dx*.4,-21,dx*.4+3,-23,0x6d5843);stem(dx*.7,-30,dx*.7-3,-32,0x6d5843);}
-   for(let j=0;j<2;j++){const yy=-15-j*12,lx=dx*(.4+j*.3);leaf(lx,yy,-2.5,12,8,black?0x527747:0x7b9b68,true);leaf(lx,yy,-1.4,11,7,black?0x72974f:0x96b17c,true);leaf(lx,yy,-.35,12,8,black?0x64884b:0x87a66d,true);}
-   if(ready){const bx=x+(dx+5)*s,by=y+(tip+10)*s;g.fillStyle(black?0x3f3a58:0xa84c5b).fillEllipse(bx,by,7*s,10*s);for(let j=0;j<7;j++){const yy=by+(-3+j%3*2.8)*s,xx=bx+(j%2?-1.5:1.2)*s;g.fillStyle(black?(j%2?0x686482:0x524d6b):(j%2?0xd77b7e:0xc15b6c)).fillCircle(xx,yy,1.6*s);}g.fillStyle(black?0xa2a0ac:0xeab1a2).fillCircle(bx-s,by-3*s,.8*s);}
-   else if(p.growth>=2)flower(dx+3,tip+7,0xe9dfcf,5,2.5);
+  const black=p.kind==='blackberry',spent=!!p.aftermath;
+  for(let i=0;i<3;i++){const dx=(i-1)*12,tip=-40-i%2*7;stem(0,1,dx*.45,-22,black?0x6f5848:0x947252,1.8);stem(dx*.45,-22,dx,tip,black?0x78604f:0xa27d58,1.25);stem(dx*.45-.3,-21,dx-.3,tip,black?0xaa9678:0xc2a17b,.4);
+   if(black)for(const yy of [-20,-30]){const xx=dx*(yy===-20?.45:.7);stem(xx,yy,xx+(i%2?2:-2),yy-2,0x645040,.6);}
+   for(let j=0;j<2;j++){const yy=-15-j*13,lx=dx*(.4+j*.3),len=j?8:9.5;stem(lx,yy,lx,yy-2,0x6c8b4d,.7);for(const [q,a]of [-2.7,-1.55,-.4].entries()){const ll=q===1?len:len-1,w=q===1?5.8:5.1;leaf(lx,yy-2,a,ll,w,black?(q%2?0x72954f:0x4f7c45):(q%2?0x91ad68:0x6d9758),true);const ux=Math.cos(a),uy=Math.sin(a);for(const t of [.38,.65])for(const side of [-1,1]){const xx=lx+ux*ll*t,by=yy-2+uy*ll*t;stem(xx,by,xx+ux*1.2-uy*w*.25*side,by+uy*1.2+ux*w*.25*side,black?0xabc180:0xb9cc91,.35);}}}
+   // The fruit hangs from a branch rather than floating over the foliage.
+   const fx=dx+(i%2?-6:6),fy=tip+8;stem(dx,tip+2,fx,fy-5,0x78934f,.8);stem(fx,fy-5,fx,fy-2,0x5b7a41,.8);
+   if(ready){const xx=x+fx*s,yy=y+fy*s;g.fillStyle(black?0x343448:0x9d3f57).fillPoints([[-2,-3],[0,-4],[2.5,-2],[3.1,1],[2,4],[0,6],[-2,4.5],[-3,1]].map(([a,b])=>({x:xx+a*s,y:yy+b*s})),true);for(let j=0;j<4;j++){const cols=j===3?1:j===0?2:3;for(let q=0;q<cols;q++){const bx=fx+(q-(cols-1)/2)*1.75,by=fy-2+j*1.8;g.fillStyle(black?((q+j)%2?0x55516f:0x706580):((q+j)%2?0xc25e78:0xdb8290)).fillCircle(x+bx*s,y+by*s,1.2*s);g.fillStyle(black?0xb3a7be:0xf0b0af,.65).fillCircle(x+(bx-.35)*s,y+(by-.4)*s,.35*s);}}for(const side of [-1,1])leaf(fx,fy-3,side<0?-2.7:-.5,2.8,1.4,0x7e9853);}
+   else if(spent){g.fillStyle(0x8c7855).fillCircle(x+fx*s,y+(fy-2)*s,1.2*s);for(const side of [-1,1])leaf(fx,fy-2,side<0?-2.7:-.5,2.6,1.2,0x8a9567);}
+   else if(p.growth>=2){flower(fx,fy,black?0xf0dfe4:0xf0e9d8,5,2.3);g.fillStyle(0xc6b566).fillCircle(x+fx*s,y+fy*s,.85*s);g.fillStyle(0xe4d58c).fillCircle(x+(fx-.3)*s,y+(fy-.4)*s,.4*s);}
+   else{g.fillStyle(0x789353).fillEllipse(x+fx*s,y+fy*s,2.6*s,3.4*s);g.fillStyle(black?0xc9aebe:0xd9cdb6).fillEllipse(x+fx*s,y+(fy-.6)*s,1.8*s,2.3*s);}
   }break;}
  case 'marigold':
   for(let i=0;i<3;i++){const dx=(i-1)*9;stem(0,0,dx,-25-i%2*7,0x65884a,1.4);for(let j=1;j<4;j++){const yy=-j*6;for(let n=0;n<3;n++){leaf(dx*.5-n*2,yy-n,-2.7,5,2.5,0x668c48);leaf(dx*.5+n*2,yy-n,-.45,5,2.5,0x86a454);}}if(ready){flower(dx,-25-i%2*7,0xb67636,10,4.5);flower(dx,-25-i%2*7,0xe5b451,9,3.1);flower(dx,-25-i%2*7,0xd89035,7,1.8);}}break;
@@ -168,5 +177,5 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
   if(!needsPlantStake(p.kind)||p.supported){stem(-8,1,-8,-40,0x8b6d49,2);stem(-8,-22,-1,-22,0xb4a27a,.8);}stem(0,0,-2,-32,0x62854a,1.7);for(let i=0;i<4;i++){const yy=-9-i*7,dx=i%2?8:-9;leaf(-1,yy,dx<0?-2.5:-.5,12,8,0x7a9d53,true);if(ready){const xx=x+dx*s,fy=y+(yy+4)*s;g.fillStyle(0xc65d48).fillCircle(xx,fy,3.8*s);g.fillStyle(0xe49b6c).fillEllipse(xx-1.3*s,fy-1.4*s,2.1*s,1.4*s);g.lineStyle(.65,0x638343).lineBetween(xx-2*s,fy-3*s,xx+2*s,fy-3*s);}}break;}
 
  }
- if(p.flowering&&p.kind!=='pea'&&p.kind!=='wildflower'&&p.kind!=='radish'&&p.kind!=='thyme'&&p.kind!=='oregano'&&p.kind!=='sage'&&p.kind!=='strawberry'&&p.kind!=='calendula'&&p.kind!=='borage'&&p.kind!=='lemonBalm'&&p.kind!=='chamomile'&&p.kind!=='pepper'&&p.kind!=='onion'&&p.kind!=='basil')for(let i=0;i<3;i++){const dx=(i-1)*8,dy=-29-i%2*8;stem(0,-4,dx,dy);if(stage==='seed'){g.fillStyle(0xb09a63).fillCircle(x+dx*s,y+dy*s,2.5*s);g.lineStyle(.6,0x685f3e).lineBetween(x+(dx-2)*s,y+(dy-1)*s,x+(dx+2)*s,y+(dy+1)*s);}else flower(dx,dy,0xe6d9b3,6,3);}
+ if(p.flowering&&p.kind!=='pea'&&p.kind!=='wildflower'&&p.kind!=='radish'&&p.kind!=='thyme'&&p.kind!=='oregano'&&p.kind!=='sage'&&p.kind!=='strawberry'&&p.kind!=='calendula'&&p.kind!=='borage'&&p.kind!=='lemonBalm'&&p.kind!=='chamomile'&&p.kind!=='pepper'&&p.kind!=='onion'&&p.kind!=='basil'&&p.kind!=='mint'&&p.kind!=='raspberry'&&p.kind!=='blackberry')for(let i=0;i<3;i++){const dx=(i-1)*8,dy=-29-i%2*8;stem(0,-4,dx,dy);if(stage==='seed'){g.fillStyle(0xb09a63).fillCircle(x+dx*s,y+dy*s,2.5*s);g.lineStyle(.6,0x685f3e).lineBetween(x+(dx-2)*s,y+(dy-1)*s,x+(dx+2)*s,y+(dy+1)*s);}else flower(dx,dy,0xe6d9b3,6,3);}
 }

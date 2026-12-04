@@ -2119,3 +2119,12 @@ A paprika önálló, elágazó szárrajzot, keskeny erezett leveleket, növeked�
 A hagyma gumójából csak a felső váll látszik, a többit a talaj takarja. A levelek csöves, világos peremű hajtások; virágzáskor hosszú száron apró virágokból álló gömbös ernyő, magérleléskor száraz termésképletek jelennek meg. A bazsalikom páros, erezett leveleket és különálló hajtáscsúcsokat kap, virágzáskor világos-lilás virágfüzérrel, magérleléskor száraz örvökkel. Saját virágzataikat az általános virágrajz nem kettőzi.
 
 Kizárólag megjelenés változik. Növekedési idő, karózási feltétel, szüret, újratermés, magérlelés, hozam, ár, legelőfű és mentésformátum változatlan.
+
+
+### Bogyós menedék növényrajzai — 2026-12-04
+
+A málna és szeder fásodó, elágazó vesszőket, három levélkéből álló, fogazott és finoman erezett levélcsoportokat kap. A szeder sötétebb lombja és apró tüskéi megkülönböztetik a málnától. A virág és a termés külön kocsányon kapcsolódik a vesszőhöz. A málnaszemek rózsaszín-piros, a szederszemek lilásfekete résztermésekből állnak, kis fényfoltokkal és zöld csészelevelekkel. Fiatalon bimbók, növekedéskor öt szirmú virágok, éretten bogyók jelennek meg; szüret után száraz virágmaradvány látszik, nem újabb kész gyümölcs. A meglévő támrendszer és kötözés megmarad.
+
+A menta elkülönülő, páros, fogazott leveleket kap közép- és oldalerekkel, hűvösebb zöld árnyalatokban. Virágzáskor a lomb fölött lilás virágfüzérek, magérleléskor száraz termésképletek jelennek meg. A saját virágzatokat az általános virágrajz nem kettőzi.
+
+Kizárólag rajzi változás. Növekedés, beporzás, terméshozam, támrendszer, szüret, újratermés, maggyűjtési lehetőség, legelőfű és mentésformátum változatlan.
