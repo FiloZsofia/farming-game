@@ -1,3 +1,4 @@
+import {restoreAnimalPasture} from './livestock-geometry';
 import {animalItemScale} from './livestock-layout';
 import {advanceGrazers} from './grazer-care';
 import {farmBounds as defaultFarmBounds} from './layout';
@@ -70,7 +71,7 @@ export function renameHen(source:Snapshot,id:number,name:string):Snapshot|null{c
 export function packAnimalItem(source:Snapshot,penId:number,item:AnimalItem):Snapshot|null{
  const next=structuredClone(source),s=next.travel.livestock,pen=s?.pens.find(p=>p.id===penId);if(!s||!pen||item==='paddock')return null;
  if((item==='coop'||item==='barn')){if(penResidents(s,pen.id).length||penReservations(s,pen.id).length)return null;if(pen.eggs||pen.feed||Object.keys(pen.fixtures).length||pen.boundary.length)return null;s.pens=s.pens.filter(p=>p.id!==penId);}else{if(!pen.fixtures[item])return null;if((item==='feeder'||item==='hayrack')&&pen.feed){const key=item==='hayrack'?'hay':'feed';if((s[key]??0)+pen.feed>999999)return null;s[key]=(s[key]??0)+pen.feed;pen.feed=0;pen.emptyFeedDay=source.clock.day;}delete pen.fixtures[item];if(pen.rotations)delete pen.rotations[item];}
- s.packed[item]=(s.packed[item]??0)+1;return next;
+ restoreAnimalPasture(next,pen);s.packed[item]=(s.packed[item]??0)+1;return next;
 }
 export function packEmptyPaddock(source:Snapshot,penId:number):Snapshot|null{const next=structuredClone(source),s=next.travel.livestock,pen=s?.pens.find(p=>p.id===penId);if(!s||!pen||!pen.boundary.length||Object.keys(pen.fixtures).length||penResidents(s,pen.id).length||penReservations(s,pen.id).length)return null;pen.boundary=[];pen.gate=0;delete pen.gateOffset;delete pen.coopWall;s.packed.paddock++;return next;}
 const count=(n:unknown,max=999999):n is number=>Number.isSafeInteger(n)&&(n as number)>=0&&(n as number)<=max;

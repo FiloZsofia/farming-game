@@ -2008,3 +2008,12 @@ A közös berendezés-lehelyezési ellenőrzés az elölről történő megköze
 A nyíróhely magas rögzítőkeretet, fejtartó hurkot, látható nyíróollót, merevített deszkaasztalt és gyapjúkosarat kapott. A magas keret nem növeli a talajon fenntartott helyet.
 
 A kecskék és juhok éjszaka az istálló ajtajához sétálnak, rövid belépési mozdulattal eltűnnek az épületben, reggel pedig kilépnek. Nem ülnek egymásra az ajtó előtt. Elzárt bejárat esetén nem teleportálnak be. Éjszakai betöltéskor bent pihennek; a gondozó adatlap ezt jelzi. Gondozáshoz szükség esetén kijönnek, a művelet csak az állat megérkezése után történhet meg. A bent tartózkodás futásidejű, a mentett napból és időből visszaálló állapot; nem változtatja a mentésformátumot, a gondozási ritmust vagy a férőhelyeket.
+
+
+### Berendezésfelvétel, visszatérő fű és rámpahasználat — 2026-12-04
+
+Áthelyezésnél a berendezés teljes látható rajza kattintható, beleértve a magas tetőt és a szélső oszlopokat. Sam közelségét a talajszinti alaphoz mérjük, ezért a nagy árnyékoló szélénél állva is felvehető, távoli tetőcsúcsról azonban nem. A közös `placed-items.ts` útvonal kezeli a tárgyazonosságot, az egymást takaró állati berendezéseknél a talajhely szerinti előtér választását és a Készletbe vételt. A lakott istálló védelme megmarad.
+
+Berendezés felvételekor a felszabadult, bejárható legelőn az eredeti fűrács hiányzó foltjai ismét megjelennek. A többi berendezés alá nem kerül új fű; a megmaradt foltok magassága és legelési napja nem áll vissza. A kifutó kialakítása, méretezése és a felvétel közös legelőfeltöltést használ, egyetlen bejárhatósági vizsgálattal. Újralerakáskor a takart fű ismét eltűnik. Mentésformátum-változás nincs.
+
+A kecskék felfelé és lefelé is váltogatják a rajzolt rámpán sétálást és az emelvény másik oldaláról ugrást. Fent röviden nézelődnek és aprót szökkennek. Az állatazonosító és a látogatásszám külön ütemezi a fel- és lejutás módját, nem minden kecske ugyanazt csinálja. Ugrás csak szabad, a kerítésen belüli talajpontra és onnan járható visszaúttal választható; különben a rámpa marad. A rámpázásnál lábmozgás, ugrásnál ív és leváló árnyék látszik; a felszín és a mozdulat közös tárgyméretből származik. Az állat rendes nappali viselkedési ciklusából választja a mászást, nem teleportál a berendezéshez.

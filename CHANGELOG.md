@@ -2,6 +2,10 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A megnövelt állati berendezések teljes rajza kattintható áthelyezéskor; az elérési távolságot a talajon elfoglalt helyüktől mérjük.
+- Berendezés felvétele után visszatér a fű a felszabadult legelőre; a meglévő lelegelt foltok állapota megmarad.
+- A kecskék felfelé és lefelé is váltogatják a rámpázást és a mászó másik oldaláról történő ugrást; fent játékosan szökkennek. Ugrás csak szabad érkezési hely mellett történhet.
+
 - Berendezések visszahelyezése: a szabad oldalsó megközelítés is megfelelő, és más, már korábban elzárt berendezés nem tiltja egy tárgy visszarakását. Tényleges ütközésnél az ablak megnevezi az akadályt. Kerítés mellett a gondozás és az állatok megközelítése is működik.
 - Felismerhetőbb nyíróhely rögzítőkerettel, nyíróollóval, merevített asztallal és gyapjúkosárral.
 - A kecskék és juhok éjszakára az istállóba sétálnak, reggel pedig kijönnek; éjszakai betöltéskor már bent pihennek.

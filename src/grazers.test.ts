@@ -33,3 +33,22 @@ it('returns every packed fixture to its saved position in an inhabited pen',()=>
 it('allows side access beside the fence and does not blame a restored item for an unrelated old blockage',()=>{const s=home(),pen=s.travel.livestock!.pens[0];pen.fixtures.brush={x:pen.coop.x,y:pen.coop.y-20};const packed=packAnimalItem(s,1,'shearing')!,p={x:-45,y:168};const placed=placeAnimalFixture(packed,1,'shearing',p);expect(placed).toBeTruthy();expect(placed!.travel.livestock!.pens[0].fixtures.shearing).toEqual(p);expect(placed!.travel.livestock!.pens[0].fixtures.brush).toEqual(pen.fixtures.brush);expect(validSnapshot(placed!)).toBe(true);});
 
 it('keeps Sam and the sheep reachable beside a shearing stand near the front fence',async()=>{const {careApproaches,husbandryApproaches}=await import('./animal-care');const s=home(),packed=packAnimalItem(s,1,'shearing')!,placed=placeAnimalFixture(packed,1,'shearing',{x:-45,y:168})!,p=placed.travel.livestock!.pens[0],start={x:-170,y:-185};const actor=careApproaches(p,'shear').find(q=>!!penWalkRoute(p,start,q));expect(actor).toBeTruthy();expect(husbandryApproaches(p,'shear',actor!).some(q=>!!penWalkRoute(p,start,q))).toBe(true);});
+
+it('restores exposed pasture after each furniture pickup, preserves grazed grass and survives reload',()=>{
+ for(const kind of ['hayrack','trough','shade','climber','brush','scratch','shearing'] as const){
+  const s=home(),pen=s.travel.livestock!.pens[0],before=structuredClone(s),old=pen.pasture!.map(p=>({...p}));
+  pen.pasture![0].height=1;pen.pasture![0].grazedDay=1;const grazed={...pen.pasture![0]};
+  const n=packAnimalItem(s,1,kind)!,out=n.travel.livestock!.pens[0];
+  expect(out.pasture!.length,kind).toBeGreaterThan(old.length);expect(out.pasture).toContainEqual(grazed);
+  expect(out.fixtures[kind]).toBeUndefined();expect(decodeSnapshot(JSON.parse(JSON.stringify(n)))).toEqual(n);
+  const restored=placeAnimalFixture(n,1,kind,before.travel.livestock!.pens[0].fixtures[kind]!)!;
+  expect(restored,kind).toBeTruthy();expect(restored.travel.livestock!.pens[0].pasture!.length).toBe(old.length);
+  expect(pen.fixtures).toEqual(before.travel.livestock!.pens[0].fixtures);
+ }
+});
+it('varies ramp and jump choices independently across visits and avoids an obstructed jump landing',()=>{
+ const s=residents(),pen=s.travel.livestock!.pens[0],goat=s.travel.livestock!.hens.find(h=>h.variety==='goat')!,seen=new Set<string>();
+ for(let visit=0;visit<4;visit++){const m:HenMotion={p:{x:-150,y:120},route:[],activity:'stand',choice:2,look:1,dwell:0,climbVisits:visit};updateGrazerBehavior(pen,goat,m,0,20,2,[]);expect(m.activity).toBe('climb');expect(m.climbPath?.length).toBeGreaterThan(0);seen.add(`${m.climbJumpUp}/${m.climbJumpDown}`);}
+ expect(seen.size).toBe(4);
+ const m:HenMotion={p:{x:-150,y:120},route:[],activity:'stand',choice:2,look:1,dwell:0};updateGrazerBehavior(pen,goat,m,0,20,2,[{x:pen.fixtures.climber!.x-38*1.4,y:pen.fixtures.climber!.y+15*1.4}]);expect(m.climbPath).toBeUndefined();expect(m.climbJumpUp).toBeUndefined();expect(m.climbJumpDown).toBeUndefined();
+});

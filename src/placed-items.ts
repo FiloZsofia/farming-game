@@ -3,20 +3,26 @@ import {packRelocation,bedName,orchardNames} from './relocation';
 import type {Snapshot} from './storage';
 import {packMachine,blueprintNames} from './crafting';
 import {packEmptyChest,canCarryChange} from './chests';
-export type PlacedItem={kind:'bed'|'orchardTree'|'animalFurniture'|'animalGate'|'machine'|'chest'|'birdhouse'|'bedMarker'|'steppingStone'|'gardenPath'|'bedIrrigation';index:number;x:number;y:number;name:string};
+export type PlacedBounds={left:number;right:number;top:number;bottom:number};
+export type PlacedItem={kind:'bed'|'orchardTree'|'animalFurniture'|'animalGate'|'machine'|'chest'|'birdhouse'|'bedMarker'|'steppingStone'|'gardenPath'|'bedIrrigation';index:number;x:number;y:number;name:string;hitBounds?:PlacedBounds;reachBounds?:PlacedBounds};
 export type RuntimePlacedItems={items:PlacedItem[];pickup:(item:PlacedItem)=>Snapshot|null};
 // All movable furniture uses this registry, independently of how it is inspected.
-export function placedItemAt(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePlacedItems):PlacedItem|undefined{
+function placedItems(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePlacedItems){
  const items:PlacedItem[]=[...(runtime?.items??[]),...(s.travel.crafting?.machines??[]).map((m,index)=>({kind:'machine' as const,index,x:m.x,y:m.y,name:m.kind==='basket'?'Nádkosár':blueprintNames[m.kind]})),...(s.skill.chests?.placed??[]).map((c,index)=>({kind:'chest' as const,index,x:c.x,y:c.y,name:'Tárolóláda'}))];
  for(const b of s.travel.homestead?.garden.beds??[])items.push({kind:'bed',index:b.id,x:Math.max(b.area.x,Math.min(b.area.x+b.area.w,p.x)),y:Math.max(b.area.y,Math.min(b.area.y+b.area.h,p.y)),name:bedName(b)});
  s.travel.estate.trees.forEach((t,index)=>items.push({kind:'orchardTree',index,x:t.x,y:t.y,name:orchardNames[t.kind]}));
  if(s.story.birdhouse)items.push({kind:'birdhouse',index:0,...s.story.birdhouse,name:'Madárodú'});
+ return items;
+}
+const boundsDistance=(p:{x:number;y:number},b:PlacedBounds)=>Math.hypot(p.x-Math.max(b.left,Math.min(b.right,p.x)),p.y-Math.max(b.top,Math.min(b.bottom,p.y)));
+export function placedItemAt(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePlacedItems):PlacedItem|undefined{
+ const items=placedItems(s,p,runtime);
  const visibleTree=items.filter(t=>t.kind==='orchardTree'&&orchardTreeHit(s.travel.estate.trees[t.index],s.clock.day,p)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];if(visibleTree)return visibleTree;
- return items.filter(t=>Math.hypot(t.x-p.x,t.y-p.y)<28).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+ return items.filter(t=>t.hitBounds?boundsDistance(p,t.hitBounds)===0:Math.hypot(t.x-p.x,t.y-p.y)<28).sort((a,b)=>a.hitBounds&&b.hitBounds&&a.kind==='animalFurniture'&&b.kind==='animalFurniture'?b.y-a.y||Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y):(a.hitBounds?0:Math.hypot(a.x-p.x,a.y-p.y))-(b.hitBounds?0:Math.hypot(b.x-p.x,b.y-p.y)))[0];
 }
 export function pickPlacedItem(s:Snapshot,t:PlacedItem,runtime?:RuntimePlacedItems):{state:Snapshot}|{error:string}{
- const current=placedItemAt(s,t,runtime);if(!current||current.kind!==t.kind||current.index!==t.index)return {error:'Ez a tárgy már nincs itt.'};
- if(Math.hypot(s.player.x-t.x,s.player.y-t.y)>48)return {error:'Sétálj közelebb.'};
+ const current=t.hitBounds?placedItems(s,t,runtime).find(i=>i.kind===t.kind&&i.index===t.index&&i.x===t.x&&i.y===t.y):placedItemAt(s,t,runtime);if(!current||current.kind!==t.kind||current.index!==t.index)return {error:'Ez a tárgy már nincs itt.'};
+ if((current.reachBounds?boundsDistance(s.player,current.reachBounds):Math.hypot(s.player.x-current.x,s.player.y-current.y))>48)return {error:'Sétálj közelebb.'};
  if(['animalFurniture','animalGate','bedMarker','steppingStone','gardenPath','bedIrrigation'].includes(t.kind)){const state=runtime?.pickup(t);return state?{state}:{error:'A tárgy nem vehető vissza.'};}
  let next:Snapshot|null;
  if(t.kind==='bed'||t.kind==='orchardTree'){next=packRelocation(s,t.kind==='bed'?'bed':'tree',t.index);}

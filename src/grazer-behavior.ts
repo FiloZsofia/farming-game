@@ -1,3 +1,4 @@
+import {animalItemScale} from './livestock-layout';
 import {SHELTER_WALK_SECONDS,shelterEntryDelay} from './grazer-shelter';
 import {animalApproach,penWalkRoute,animalFixtureRoute} from './livestock-geometry';
 import type {AnimalPen,Hen,AnimalPoint as P} from './livestock';
@@ -25,7 +26,9 @@ export function updateGrazerBehavior(pen:AnimalPen,animal:Hen,m:HenMotion,dt:num
    else if(slot===4){const kind=animal.variety==='goat'?'brush':'scratch',p=pen.fixtures[kind];if(p){target={x:p.x-20,y:p.y+2};m.activity='rub';}}
    else if(patch){target=patch;m.activity='graze';}
   }
-  const kind=m.activity==='eat'?'hayrack':m.activity==='drink'?'trough':m.activity==='climb'?'climber':m.activity==='rub'?(animal.variety==='goat'?'brush':'scratch'):null;const route=kind&&pen.fixtures[kind]?animalFixtureRoute(pen,m.p,kind,pen.fixtures[kind]!,trees):penWalkRoute(pen,m.p,target,trees);m.route=route?.slice(1)??[];if(!route){m.activity='stand';m.dwell=1;}
+  const kind=m.activity==='eat'?'hayrack':m.activity==='drink'?'trough':m.activity==='climb'?'climber':m.activity==='rub'?(animal.variety==='goat'?'brush':'scratch'):null;const route=kind&&pen.fixtures[kind]?animalFixtureRoute(pen,m.p,kind,pen.fixtures[kind]!,trees):penWalkRoute(pen,m.p,target,trees);m.route=route?.slice(1)??[];delete m.climbPath;delete m.climbJumpUp;delete m.climbJumpDown;
+  if(route&&m.activity==='climb'&&pen.fixtures.climber){const p=pen.fixtures.climber,scale=animalItemScale('climber'),landing={x:p.x-38*scale,y:p.y+15*scale},approach=route.at(-1)!,path=penWalkRoute(pen,approach,landing,trees)?.reverse(),visit=m.climbVisits??0;m.climbVisits=visit+1;if(path){m.climbPath=path;m.climbJumpUp=(animal.id+visit)%2===0;m.climbJumpDown=(animal.id+Math.floor(visit/2))%2===0;}}
+  if(!route){m.activity='stand';m.dwell=1;}
  }
  let remaining=Math.max(0,Math.min(dt,.1)),walking=false;
  while(m.route.length&&remaining>0){const q=m.route[0],distance=Math.hypot(q.x-m.p.x,q.y-m.p.y);if(distance<.01){m.p={...q};m.route.shift();continue;}m.look=q.x<m.p.x?-1:q.x>m.p.x?1:m.look;const step=Math.min(distance,remaining*25);m.p.x+=(q.x-m.p.x)/distance*step;m.p.y+=(q.y-m.p.y)/distance*step;remaining-=step/25;if(step===distance)m.route.shift();walking=true;}
