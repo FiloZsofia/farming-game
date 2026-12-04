@@ -2085,3 +2085,12 @@ A sárgarépánál és reteknél csak a gyökér felső válla kandikál ki a f�
 A Száraz fűszerszegély kakukkfüve alacsony, fásodó tövű bokor apró, páros levelekkel és tömött rózsaszín-lila virágokkal. A szurokfű erezett, átellenes leveleket és elágazó rózsaszín virágzatokat kap; a zsálya szürkészöld, erezett leveleket és emeletes lila virágfüzért. Fiatalon kisebb lomb/bimbó, éretten részletes virágzat, magérleléskor száraz termés-/magképletek jelennek meg. Saját virágzatuk mellett az általános virágrajz nem kettőződik.
 
 Csak megjelenés változik: a növekedési idők, szüret, újratermés, magérlelés, legelőfű és mentés szabályai megmaradnak.
+
+
+### Epres méhlegelő növényrajzai — 2026-12-04
+
+Az eper három levélkéből álló, fogazott és erezett leveleket kap; a bimbók, fehér virágok és árnyalt piros eperszemek külön kocsányokon kapcsolódnak a tőhöz. A termésen világos aszmagok és zöld csészelevelek láthatók. A magérlelő és a már leszedett állapot a meglévő növényállapothoz igazodik.
+
+A körömvirág hosszúkás leveleket, leveles virágszárakat, két réteg keskeny narancssárga sziromlevelet és részletes virágközepet kap. Magérleléskor ívelt, száraz termésképletek jelennek meg. A borágó széles, erezett, finom szőrökkel jelzett leveleket és elágazó, lehajló virágkocsányokat kap: rózsaszínes bimbók, kék ötágú csillagvirágok sötét középpel, végül apró magképletek. A saját virágzat mellett nem jelenik meg második általános virágrajz.
+
+Kizárólag megjelenés változik; növekedés, beporzás, terméshozam, szüret, újratermés, magérlelés, legelőfű és mentésformátum nem módosul.
