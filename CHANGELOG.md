@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Részletesebb Virágos retekágyás: erezett reteklevelek, árnyalt gumók, elágazó vadvirágok, bimbók és külön magérlelő megjelenés.
+
 - Egy kiválasztott növény külön kiszedhető az ágyásból, rövid megerősítéssel. Csak az a hely szabadul fel; nincs mag-/termés-visszatérítés vagy kiszedésért járó pont.
 - Az időjárás 20 napos ciklusában 16 napos, 2 felhős és 2 esős nap van, stabil mentett sorsolással.
 - Kompaktabb Terményátadó-ablak; az egyetlen jobb oldali termékkártya sem nyúlik szét.

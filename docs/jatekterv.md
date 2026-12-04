@@ -2069,3 +2069,10 @@ A Terményátadó ablaka legfeljebb 920 px széles. A jobb oldali kártyák fix,
 A korábbi 15 napos időjárási elosztást 20 napos ciklus váltja: 16 napos, 2 felhős, 2 esős nap. A keverés továbbra is a mentett farmmagon és cikluson alapul, újratöltéskor stabil. A sorsolási magot, a naptári előrehaladást és a már mentett gondozási eredményeket nem töröljük. Az esős napok egymás mellé is eshetnek; az eső öntözési működése megmarad.
 
 A legelés jelenlegi fogyási üteme ezen a módosításon nem változik: állatonként naponta egyszer 2 magasságegység, legfeljebb 3 egységes fűfoltból; a következő reggeli visszanövés kimarad, utána reggelenként 1 egység. A szénát a ténylegesen legelt állat nem fogyasztja az éjszakai elszámoláskor. Az elérhető fű feltétlen elsőbbsége egyelőre javaslat, nem új, elfogadott szabály.
+
+
+### Virágos retekágyás megjelenése — 2026-12-04
+
+A retek karéjos, erezett leveleket, árnyalt piros-rózsaszín gumót, világos gyökérvéget és vékony gyökeret kap. Virágzáskor apró négyszirmú virágok, magérleléskor száraz becők jelennek meg az elágazó száron. A vadvirág több leveles, elágazó szárból áll: fiatalon zárt bimbókat, virágzáskor krémszínű és halvány rózsaszín virágokat, magérleléskor finom szálas magfejeket mutat. Ezekre nem kerül rá a korábbi általános virágrajz, így nincs kettőzött virágzat.
+
+Kizárólag rajzi változás: a növekedés, szüret, magérlelés, mentés, időjárás és a legelőfű működése nem változik.
