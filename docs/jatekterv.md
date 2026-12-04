@@ -2076,3 +2076,12 @@ A legelés jelenlegi fogyási üteme ezen a módosításon nem változik: állat
 A retek karéjos, erezett leveleket, árnyalt piros-rózsaszín gumót, világos gyökérvéget és vékony gyökeret kap. Virágzáskor apró négyszirmú virágok, magérleléskor száraz becők jelennek meg az elágazó száron. A vadvirág több leveles, elágazó szárból áll: fiatalon zárt bimbókat, virágzáskor krémszínű és halvány rózsaszín virágokat, magérleléskor finom szálas magfejeket mutat. Ezekre nem kerül rá a korábbi általános virágrajz, így nincs kettőzött virágzat.
 
 Kizárólag rajzi változás: a növekedés, szüret, magérlelés, mentés, időjárás és a legelőfű működése nem változik.
+
+
+### Föld alatti termések és Száraz fűszerszegély — 2026-12-04
+
+A sárgarépánál és reteknél csak a gyökér felső válla kandikál ki a földből, a gyökér teste és vége takarásban marad. Ez a későbbi rajzok szabálya is: a valóságban részben vagy teljesen földben fejlődő terméseknél a talaj megfelelően takarja a termést. A különálló készlet-/terményikon továbbra is ábrázolhat teljes gyökeret.
+
+A Száraz fűszerszegély kakukkfüve alacsony, fásodó tövű bokor apró, páros levelekkel és tömött rózsaszín-lila virágokkal. A szurokfű erezett, átellenes leveleket és elágazó rózsaszín virágzatokat kap; a zsálya szürkészöld, erezett leveleket és emeletes lila virágfüzért. Fiatalon kisebb lomb/bimbó, éretten részletes virágzat, magérleléskor száraz termés-/magképletek jelennek meg. Saját virágzatuk mellett az általános virágrajz nem kettőződik.
+
+Csak megjelenés változik: a növekedési idők, szüret, újratermés, magérlelés, legelőfű és mentés szabályai megmaradnak.

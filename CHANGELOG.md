@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A sárgarépa és a retek gyökere a földben marad, csak a felső válla látszik. Részletesebb kakukkfű, szurokfű és zsálya, saját levelekkel, virágokkal és magérlelő állapottal.
+
 - Részletesebb Virágos retekágyás: erezett reteklevelek, árnyalt gumók, elágazó vadvirágok, bimbók és külön magérlelő megjelenés.
 
 - Egy kiválasztott növény külön kiszedhető az ágyásból, rövid megerősítéssel. Csak az a hely szabadul fel; nincs mag-/termés-visszatérítés vagy kiszedésért járó pont.

@@ -94,3 +94,5 @@
 
 - A Terményátadó férőhelye és rekeszpozíciói a mentett `SavedStand` felső/bal bővítéséből, a közös `marketCrateLayout()` útvonalon származzanak. Normál játékbeli felületnél, rakodásnál, tárolásnál vagy elszámolásnál ne égess be 9 rekeszt. Bővítéskor az áru fizikai rekeszhelyét, mennyiségét és a mentés visszatölthetőségét is ellenőrizd mindkét vásárlási sorrendben.
 - Az új állatfajok a közös állattartási, ideiglenes eszközsávos és bolti útvonalat használják. Kecskék és juhok egy közös, négy férőhelyes istállóban is élhetnek; a saját berendezésüket fajonként ellenőrizd, a közös tárgyakat nem kell kétszer megvenni. A legelés és a gyapjú fejlődése mentett, napi állapot; ne csak újratöltéskor eltűnő dekoráció legyen.
+
+- A földben fejlődő termést a növényen a talaj takarja: sárgarépából, retekből és minden későbbi hasonló növényből csak a valóságban is kilátszó felső rész jelenjen meg. Ne rajzolj teljes gyökeret/gumót a föld tetejére; a teljes termés külön tárgyikonon látható.
