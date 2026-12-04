@@ -2094,3 +2094,12 @@ Az eper három levélkéből álló, fogazott és erezett leveleket kap; a bimb�
 A körömvirág hosszúkás leveleket, leveles virágszárakat, két réteg keskeny narancssárga sziromlevelet és részletes virágközepet kap. Magérleléskor ívelt, száraz termésképletek jelennek meg. A borágó széles, erezett, finom szőrökkel jelzett leveleket és elágazó, lehajló virágkocsányokat kap: rózsaszínes bimbók, kék ötágú csillagvirágok sötét középpel, végül apró magképletek. A saját virágzat mellett nem jelenik meg második általános virágrajz.
 
 Kizárólag megjelenés változik; növekedés, beporzás, terméshozam, szüret, újratermés, magérlelés, legelőfű és mentésformátum nem módosul.
+
+
+### Ágyások rétegzése és Esti teakert — 2026-12-04
+
+Az ágyások talaja és a növényzet külön, újrahasznált grafikus rétegre kerül. Minden ágyás talaja az összes ágyás növényzete alatt marad, létrehozási sorrendtől függetlenül. A növényrétegek egymás közti sorrendjét az ágyások talajhelyzete adja. A rétegek csak a meglévő újrarajzolási eseményeknél frissülnek, nem képkockánként; felvételkor és vezérlőbezáráskor a növényrétegek is felszabadulnak.
+
+Az Esti teakert citromfüve fogazott, széles leveleket kap, közép- és oldalerekkel; a leveles szárak virágzáskor apró, krémszínű ajakos virágokat, magérleléskor száraz termésképleteket mutatnak. A kamilla finoman szeldelt, elágazó lombot és külön kocsányos virágzatokat kap: keskeny fehér sugárvirágok, domború, árnyalt sárga közép, fiatalon zárt bimbók, magérleléskor száraz fejek. Az általános virágrajz ezeket nem kettőzi.
+
+Csak rajzolás és rétegzés változik. Növekedés, gondozás, szüret, magérlelés, legelőfű és mentésformátum változatlan.

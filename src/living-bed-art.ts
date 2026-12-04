@@ -15,8 +15,8 @@ export function paintBedMarker(g:Phaser.GameObjects.Graphics,anchor:{x:number;y:
  for(const dx of [-29,29]){const p=point(dx,0);g.fillStyle(0xd2b67d).fillCircle(p.x,p.y,1);}
 }
 
-export function paintLivingBed(g:Phaser.GameObjects.Graphics,s:LivingBed,selected:number,area:LivingBedArea=livingBedArea,valid=true,placing=false,marker=true){
- const {x,y,w,h}=area;g.clear();g.fillStyle(0x304734,.18).fillEllipse(x+w/2,y+h/2+7,w+22,h+14);
+export function paintLivingBed(g:Phaser.GameObjects.Graphics,s:LivingBed,selected:number,area:LivingBedArea=livingBedArea,valid=true,placing=false,marker=true,plants?:Phaser.GameObjects.Graphics){
+ const {x,y,w,h}=area;g.clear();plants?.clear();g.fillStyle(0x304734,.18).fillEllipse(x+w/2,y+h/2+7,w+22,h+14);
 
  if(!s.prepared){g.lineStyle(1,valid?0xc4b480:0xc57662,.85);for(const [a,b]of [[x,y+4],[x+w-5,y],[x+w,y+h],[x+4,y+h-2]]){g.fillStyle(0x755839).fillRect(a-2,b-8,4,13);g.fillStyle(0xc5a777).fillRect(a-2,b-8,4,3);}g.lineStyle(1,valid?0xc7b989:0xd5836b,.8).strokePoints([{x,y:y+4},{x:x+w-5,y},{x:x+w,y:y+h},{x:x+4,y:y+h-2}],true);if(!placing&&marker)paintMarker(g,area);return;}
  g.fillStyle(0x60472f).fillRoundedRect(x-4,y-3,w+8,h+9,17);g.fillStyle([0xb29466,0x9a794f,0x80603f,0x584330][s.moisture]).fillRoundedRect(x,y,w,h,14);
@@ -28,6 +28,8 @@ export function paintLivingBed(g:Phaser.GameObjects.Graphics,s:LivingBed,selecte
 
  if(s.mulched)for(let i=0;i<80;i++){const xx=x+7+i*47%(w-14),yy=y+6+i*31%(h-12);g.lineStyle(1,i%3?0xb79a61:0xd0b87d,.8).lineBetween(xx,yy,xx+4+i%4,yy+(i%3-1)*2);}
  if(s.cover==='gravel')for(let i=0;i<140;i++){const xx=x+7+(i*47%(w-14)),yy=y+6+(i*31%(h-12));g.fillStyle([0xb4ac93,0x8e9580,0xc8bda3][i%3]).fillEllipse(xx,yy,3+i%3,2+i%2);}
+ // All soil remains below every bed's foliage, independent of creation order.
+ if(plants)g=plants;
  for(const kind of ['raspberry','blackberry'] as const)if(hasBerrySupport(s,kind))for(let row=0;row<3;row++){const points=s.plants.flatMap((p,i)=>!p.removed&&Math.floor(i/3)===row&&p.kind===kind?[livingPlantPoint(i,area)]:[]);if(!points.length)continue;const left=Math.min(...points.map(p=>p.x))-17,right=Math.max(...points.map(p=>p.x))+17,base=Math.max(...points.map(p=>p.y))+3;for(const xx of [left,right]){g.lineStyle(3,0x735738).lineBetween(xx,base,xx,base-59);g.lineStyle(1,0xc3a170).lineBetween(xx-.8,base-2,xx-.8,base-58);g.lineStyle(3.5,0xb89968).lineBetween(xx-2,base-59,xx+2,base-59);}for(const dy of [-20,-40]){g.lineStyle(1,0x777e69).lineBetween(left,base+dy,right,base+dy);g.lineStyle(.45,0xd4ceb1).lineBetween(left,base+dy-.8,right,base+dy-.8);}}
 
  for(let i=0;i<s.plants.length;i++){const point=livingPlantPoint(i,area);paintLivingPlant(g,s.plants[i],point.x,point.y,s.moisture,i===selected);}

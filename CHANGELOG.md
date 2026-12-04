@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A szomszédos ágyások földje többé nem takarja el a virágokat: külön talaj- és növényréteg. Részletesebb Esti teakert, erezett citromfűlevelekkel, finom kamillalombbal és saját virág-/magérlelő rajzokkal.
+
 - Részletesebb Epres méhlegelő: erezett eperlevelek, kocsányon csüngő eperszemek, réteges körömvirágok és kék csillagvirágú borágó; saját bimbós és magérlelő állapotokkal.
 
 - A sárgarépa és a retek gyökere a földben marad, csak a felső válla látszik. Részletesebb kakukkfű, szurokfű és zsálya, saját levelekkel, virágokkal és magérlelő állapottal.
