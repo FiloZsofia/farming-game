@@ -2128,3 +2128,12 @@ A málna és szeder fásodó, elágazó vesszőket, három levélkéből álló,
 A menta elkülönülő, páros, fogazott leveleket kap közép- és oldalerekkel, hűvösebb zöld árnyalatokban. Virágzáskor a lomb fölött lilás virágfüzérek, magérleléskor száraz termésképletek jelennek meg. A saját virágzatokat az általános virágrajz nem kettőzi.
 
 Kizárólag rajzi változás. Növekedés, beporzás, terméshozam, támrendszer, szüret, újratermés, maggyűjtési lehetőség, legelőfű és mentésformátum változatlan.
+
+
+### Illatos piroskert növényrajzai — 2026-12-04
+
+A paradicsom elágazó, összetett, fogazott levélzetet kap. Növekedéskor sárga csillagvirágok jelennek meg, éretten a külön kocsányokhoz kapcsolódó piros, árnyalt termések zöld csészelevelekkel. A karó és kötözés csak a már megtámasztott töveknél látszik. Szüret után nincs újabb kész gyümölcs: a meglévő újratermési állapothoz száraz virágmaradvány társul.
+
+A bársonyvirág finoman osztott, erezett levélzetet és három réteg keskeny, fodros hatású, narancssárga-arany sziromlevelet kap. Fiatalon zárt bimbó, éretten telt virágfej, magérleléskor száraz, világos végű magképletek jelennek meg. A burgonya összetett, erezett, telt zöld levélzetet és halványlila-fehér csillagvirágokat kap sárga porzókkal. A gumók éretten is teljesen a talaj alatt maradnak; nincs a föld tetejére rajzolt burgonya. A saját virágzatokat az általános virágrajz nem kettőzi.
+
+Kizárólag rajzi változás. Növekedési idő, karózás, hozam, szüret, újratermés, maggyűjtési lehetőség, legelőfű és mentésformátum változatlan.

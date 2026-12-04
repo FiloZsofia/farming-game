@@ -1,6 +1,6 @@
 import {cucumberVine,cucumberLeaves,cucumberFruits} from './cucumber-plant-layout';
 import type Phaser from 'phaser';
-import {bedKinds,bedPlantStage,bedPlantDays,needsPlantStake,type BedPlant} from './living-bed';
+import {bedPlantStage,bedPlantDays,type BedPlant} from './living-bed';
 // Each plant has its own juvenile silhouette; growth scales its actual leaves, not a generic bush.
 export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:number,y:number,moisture:number,selected:boolean){
  if(p.removed){g.lineStyle(1,0x695133,.6).strokeEllipse(x,y,10,5);return;}
@@ -13,9 +13,12 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
   for(let i=0;i<8;i++){const dx=(i-3.5)*2.5,tip=-24-i%3*4;stem((i%3-1)*1.1,-2,dx*.45,tip*.6,0x3f785c,1.8);stem(dx*.45,tip*.6,dx,tip,i%2?0x83ac86:0x669977,1.3);stem(dx*.45-.3,tip*.6,dx-.3,tip,0xb5c89b,.4);g.fillStyle(0xc0d0a6).fillEllipse(x+dx*s,y+tip*s,1.1*s,.7*s);}
   if(p.flowering)for(const [i,dx]of [-5,5].entries()){const top=-39-i*4;stem(0,-3,dx,top,0x7f9d6d,1.2);g.fillStyle(stage==='seed'?0x9c8b62:0xa7b28a).fillCircle(x+dx*s,y+top*s,3.8*s);for(let j=0;j<13;j++){const a=j*2.4,r=1.2+j%3*1.1,fx=dx+Math.cos(a)*r,fy=top+Math.sin(a)*r;stem(dx,top,fx,fy,0x9ca77a,.4);if(stage==='seed'){g.fillStyle(j%2?0xc1ac7c:0x746b48).fillEllipse(x+fx*s,y+fy*s,1.2*s,1.4*s);}else{g.fillStyle(j%2?0xf4eed7:0xdfe5c6).fillEllipse(x+fx*s,y+fy*s,1.8*s,1.2*s).fillEllipse(x+fx*s,y+fy*s,1.1*s,1.8*s);g.fillStyle(0xc3b77b).fillCircle(x+fx*s,y+fy*s,.25*s);}}}
   break;}
- case 'potato':
-  for(let i=0;i<3;i++){const dx=(i-1)*9;stem(0,0,dx,-26-i%2*5,0x5f7f45,1.4);for(let j=0;j<3;j++){const yy=-7-j*7;leaf(dx*.6,yy,-2.8,10,7,0x628749);leaf(dx*.6,yy,-.35,10,7,0x83a05a);}}
-  if(ready){flower(-9,-25,0xdac6d6,5,2.8);flower(7,-28,0xe8dfcf,5,2.8);g.fillStyle(0xa4875d).fillEllipse(x-6,y+1,8,5);g.fillStyle(0xbda174).fillEllipse(x+5,y+2,9,6);g.fillStyle(0x7b6749).fillCircle(x+6,y+1,.7);}break;
+ case 'potato':{
+  // The tubers remain underground, including at harvest maturity.
+  for(let i=0;i<3;i++){const dx=(i-1)*9,top=-26-i%2*5;stem(0,0,dx*.5,-15,0x597c43,1.35);stem(dx*.5,-15,dx,top,0x7d9853,1);
+   for(let j=1;j<4;j++){const xx=dx*j/4,yy=-j*7;for(const side of [-1,1]){const a=side<0?-2.65:-.5,len=8.5-j*.6,w=5.8-j*.3,ux=Math.cos(a),uy=Math.sin(a);leaf(xx,yy,a,len,w,(i+j)%2?0x648f47:0x91aa58);for(const t of [.4,.67])for(const q of [-1,1]){const bx=xx+ux*len*t,by=yy+uy*len*t;stem(bx,by,bx+ux*1.3-uy*w*.26*q,by+uy*1.3+ux*w*.26*q,0xb7c582,.35);}}}leaf(dx,top+2,-1.55,7,5.3,0x9eb56b);
+   if(p.growth>=2&&!p.aftermath){const fx=dx+(i%2?-4:4),fy=top-1;stem(dx,top+4,fx,fy,0x7d9754,.7);const points=Array.from({length:10},(_,q)=>{const a=-Math.PI/2+q*Math.PI/5,r=q%2?1.9:3.9;return{x:x+(fx+Math.cos(a)*r)*s,y:y+(fy+Math.sin(a)*r)*s};});g.fillStyle(i%2?0xe8dfeb:0xc9b7d4).fillPoints(points,true);for(const side of [-1,1])g.lineStyle(.65,0xe5bd59).lineBetween(x+(fx+side*.5)*s,y+(fy-1)*s,x+(fx+side*.3)*s,y+(fy+1.5)*s);g.fillStyle(0xf1d981).fillCircle(x+(fx-.3)*s,y+(fy-.7)*s,.55*s);}
+  }break;}
  case 'basil':{
   for(let i=0;i<3;i++){const dx=(i-1)*8,top=-23-i%2*4;stem(dx*.2,0,dx,top,0x608344,1.3);for(let j=1;j<4;j++)for(const side of [-1,1]){const xx=dx*j/4,yy=-j*6,a=side<0?-2.65:-.5,ux=Math.cos(a),uy=Math.sin(a),len=10.5-j*.7,w=7.8-j*.4;leaf(xx,yy,a,len,w,(i+j)%2?0x6e9848:0x92b45c);for(const t of [.35,.64])for(const q of [-1,1]){const bx=xx+ux*len*t,by=yy+uy*len*t;stem(bx,by,bx+ux*1.7-uy*w*.25*q,by+uy*1.7+ux*w*.25*q,0xb7cb83,.4);}}leaf(dx,top+2,-1.65,6,4.7,0xa7bf73);
    if(p.flowering){stem(dx,top+1,dx,top-12,0x8c9c69,.85);for(let j=0;j<4;j++){const yy=top-10+j*3.2;for(const side of [-1,1]){const fx=dx+side*2;g.fillStyle(stage==='seed'?0x887452:0x809262).fillEllipse(x+fx*s,y+yy*s,2.2*s,1.9*s);if(stage!=='seed'){g.fillStyle(j%2?0xeee2dd:0xd8c6df).fillEllipse(x+(fx+side*.4)*s,y+(yy-.7)*s,2.9*s,1.7*s);g.fillStyle(0xf4ead8).fillEllipse(x+(fx+side)*s,y+(yy+.2)*s,2.2*s,1.1*s);}else g.fillStyle(0xc4ad7e).fillCircle(x+(fx-.3)*s,y+(yy-.4)*s,.5*s);}}}
@@ -38,8 +41,13 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
    else if(p.growth>=2){flower(fx,fy,black?0xf0dfe4:0xf0e9d8,5,2.3);g.fillStyle(0xc6b566).fillCircle(x+fx*s,y+fy*s,.85*s);g.fillStyle(0xe4d58c).fillCircle(x+(fx-.3)*s,y+(fy-.4)*s,.4*s);}
    else{g.fillStyle(0x789353).fillEllipse(x+fx*s,y+fy*s,2.6*s,3.4*s);g.fillStyle(black?0xc9aebe:0xd9cdb6).fillEllipse(x+fx*s,y+(fy-.6)*s,1.8*s,2.3*s);}
   }break;}
- case 'marigold':
-  for(let i=0;i<3;i++){const dx=(i-1)*9;stem(0,0,dx,-25-i%2*7,0x65884a,1.4);for(let j=1;j<4;j++){const yy=-j*6;for(let n=0;n<3;n++){leaf(dx*.5-n*2,yy-n,-2.7,5,2.5,0x668c48);leaf(dx*.5+n*2,yy-n,-.45,5,2.5,0x86a454);}}if(ready){flower(dx,-25-i%2*7,0xb67636,10,4.5);flower(dx,-25-i%2*7,0xe5b451,9,3.1);flower(dx,-25-i%2*7,0xd89035,7,1.8);}}break;
+ case 'marigold':{
+  for(let i=0;i<3;i++){const dx=(i-1)*10,top=-28-i%2*7;stem(0,0,dx*.55,-16,0x5d8040,1.2);stem(dx*.55,-16,dx,top,0x83a04c,.9);
+   for(let j=1;j<4;j++){const xx=dx*j/4,yy=-j*6;for(const side of [-1,1]){stem(xx,yy,xx+side*7,yy-3,0x78984a,.7);for(let q=1;q<4;q++){const bx=xx+side*q*1.8,by=yy-q*.7;leaf(bx,by,side<0?-2.4:-.75,3.6-q*.35,1.8,(i+j)%2?0x699248:0x8eaa57,true);leaf(bx,by,side<0?2.7:.4,3-q*.3,1.6,0x7ca14b,true);}}}
+   if(stage==='seed'){g.fillStyle(0x88744d).fillPoints([[-2.8,-1],[-2,3],[0,4],[2,3],[2.8,-1]].map(([a,b])=>({x:x+(dx+a)*s,y:y+(top+b)*s})),true);for(let j=0;j<7;j++){const off=(j-3)*.65;stem(dx+off*.6,top+2,dx+off,top-3-j%2,0xc0a67a,.6);g.fillStyle(0xe0cfa0).fillCircle(x+(dx+off)*s,y+(top-3-j%2)*s,.45*s);}}
+   else if(ready||p.flowering){g.fillStyle(0x658442).fillEllipse(x+dx*s,y+(top+2)*s,4*s,4*s);for(let ring=0;ring<3;ring++)for(let j=0;j<12;j++){const a=j*Math.PI/6+ring*.24,r=5.5-ring*1.5,ux=Math.cos(a),uy=Math.sin(a),w=.9-ring*.1;g.fillStyle([j%2?0xc7772d:0xdd8b32,j%2?0xeaa83d:0xf0bc53,j%2?0xe2a03c:0xf4cb6a][ring]).fillPoints([[ux*(r-2)-uy*w,uy*(r-2)+ux*w],[ux*r-uy*w*.8,uy*r+ux*w*.8],[ux*(r+.7)-uy*.3,uy*(r+.7)+ux*.3],[ux*(r+.2)+uy*w,uy*(r+.2)-ux*w],[ux*(r-2)+uy*w,uy*(r-2)-ux*w]].map(([xx,yy])=>({x:x+(dx+xx)*s,y:y+(top+yy)*s})),true);}g.fillStyle(0xcc8e35).fillCircle(x+dx*s,y+top*s,1.5*s);g.fillStyle(0xf0ca68).fillCircle(x+(dx-.4)*s,y+(top-.5)*s,.8*s);}
+   else{g.fillStyle(0x6e8d42).fillEllipse(x+dx*s,y+(top+1)*s,3.7*s,4.7*s);if(p.growth>=1)g.fillStyle(0xc69b47).fillEllipse(x+dx*s,y+(top-.5)*s,2.5*s,2.4*s);}
+  }break;}
  case 'radish':{
   const mature=ready||p.flowering;
   // Only the root shoulder is above ground; the taproot stays buried.
@@ -174,8 +182,17 @@ export function paintLivingPlant(g:Phaser.GameObjects.Graphics,p:BedPlant,x:numb
   }
   break;}
  case 'tomato':{
-  if(!needsPlantStake(p.kind)||p.supported){stem(-8,1,-8,-40,0x8b6d49,2);stem(-8,-22,-1,-22,0xb4a27a,.8);}stem(0,0,-2,-32,0x62854a,1.7);for(let i=0;i<4;i++){const yy=-9-i*7,dx=i%2?8:-9;leaf(-1,yy,dx<0?-2.5:-.5,12,8,0x7a9d53,true);if(ready){const xx=x+dx*s,fy=y+(yy+4)*s;g.fillStyle(0xc65d48).fillCircle(xx,fy,3.8*s);g.fillStyle(0xe49b6c).fillEllipse(xx-1.3*s,fy-1.4*s,2.1*s,1.4*s);g.lineStyle(.65,0x638343).lineBetween(xx-2*s,fy-3*s,xx+2*s,fy-3*s);}}break;}
+  if(p.supported){stem(-8,1,-8,-45,0x806344,2.2);stem(-8.5,0,-8.5,-44,0xc3a77a,.6);for(const yy of [-16,-30]){stem(-8,yy,-1,yy+1,0xc4b180,.7);g.lineStyle(.6,0x8c7953).strokeEllipse(x-s,y+(yy+1)*s,3.6*s,1.8*s);}}
+  const nodes=[{x:0,y:0},{x:-2,y:-13},{x:1,y:-26},{x:-1,y:-39}];for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i];stem(a.x,a.y,b.x,b.y,0x577e42,1.7-i*.2);stem(a.x-.3,a.y,b.x-.3,b.y,0x9cb46c,.35);}
+  for(let i=0;i<4;i++){const yy=-10-i*7,side=i%2?1:-1;stem(0,yy,side*10,yy-5,0x71924a,.9);for(let j=1;j<3;j++){const xx=side*j*3,by=yy-j*1.6;leaf(xx,by,side<0?-2.55:-.6,5.8-j*.3,3.7,(i+j)%2?0x67934a:0x89a957,true);leaf(xx,by,side<0?2.6:.5,4.4-j*.3,3,0x769c50,true);}leaf(side*9,yy-4,side<0?-2.6:-.5,5.8,3.8,0x99b569,true);}
+  leaf(-1,-38,-1.7,6,3.6,0x9ab56b,true);
+  for(const [i,[dx,yy]]of [[-9,-27],[9,-35],[9,-18]].entries()){const from=i===1?nodes[3]:i===0?nodes[2]:nodes[1];stem(from.x,from.y,dx,yy,0x76994d,.8);stem(dx,yy,dx+.5,yy+3,0x61843e,.85);
+   if(ready){const fx=dx+.5,fy=yy+6;g.fillStyle(0xa84639).fillEllipse(x+fx*s,y+fy*s,8.4*s,7.8*s);g.fillStyle(0xd76b4c).fillEllipse(x+(fx-.9)*s,y+(fy-.8)*s,6.2*s,5.9*s);g.fillStyle(0xf1ac7a,.8).fillEllipse(x+(fx-1.6)*s,y+(fy-2)*s,2*s,1.3*s);g.lineStyle(.45,0x943e31,.65).lineBetween(x+(fx+1.4)*s,y+(fy-1.5)*s,x+(fx+1.9)*s,y+(fy+2.1)*s);for(let j=0;j<5;j++){const a=-Math.PI/2+j*Math.PI*2/5;leaf(fx,fy-3,a,2.8,1,0x64823e);}}
+   else if(!p.aftermath&&p.growth>=2){const points=Array.from({length:10},(_,q)=>{const a=-Math.PI/2+q*Math.PI/5,r=q%2?1.1:2.9;return{x:x+(dx+Math.cos(a)*r)*s,y:y+(yy+3+Math.sin(a)*r)*s};});g.fillStyle(0xe3c35c).fillPoints(points,true);g.fillStyle(0xa68e38).fillCircle(x+dx*s,y+(yy+3)*s,.65*s);}
+   else if(p.aftermath){g.fillStyle(0x8d8155).fillEllipse(x+dx*s,y+(yy+3)*s,2*s,1.3*s);}
+   else{g.fillStyle(0x8da257).fillEllipse(x+dx*s,y+(yy+2)*s,1.8*s,2.6*s);}
+  }break;}
 
  }
- if(p.flowering&&p.kind!=='pea'&&p.kind!=='wildflower'&&p.kind!=='radish'&&p.kind!=='thyme'&&p.kind!=='oregano'&&p.kind!=='sage'&&p.kind!=='strawberry'&&p.kind!=='calendula'&&p.kind!=='borage'&&p.kind!=='lemonBalm'&&p.kind!=='chamomile'&&p.kind!=='pepper'&&p.kind!=='onion'&&p.kind!=='basil'&&p.kind!=='mint'&&p.kind!=='raspberry'&&p.kind!=='blackberry')for(let i=0;i<3;i++){const dx=(i-1)*8,dy=-29-i%2*8;stem(0,-4,dx,dy);if(stage==='seed'){g.fillStyle(0xb09a63).fillCircle(x+dx*s,y+dy*s,2.5*s);g.lineStyle(.6,0x685f3e).lineBetween(x+(dx-2)*s,y+(dy-1)*s,x+(dx+2)*s,y+(dy+1)*s);}else flower(dx,dy,0xe6d9b3,6,3);}
+ if(p.flowering&&p.kind!=='pea'&&p.kind!=='wildflower'&&p.kind!=='radish'&&p.kind!=='thyme'&&p.kind!=='oregano'&&p.kind!=='sage'&&p.kind!=='strawberry'&&p.kind!=='calendula'&&p.kind!=='borage'&&p.kind!=='lemonBalm'&&p.kind!=='chamomile'&&p.kind!=='pepper'&&p.kind!=='onion'&&p.kind!=='basil'&&p.kind!=='mint'&&p.kind!=='raspberry'&&p.kind!=='blackberry'&&p.kind!=='tomato'&&p.kind!=='marigold'&&p.kind!=='potato')for(let i=0;i<3;i++){const dx=(i-1)*8,dy=-29-i%2*8;stem(0,-4,dx,dy);if(stage==='seed'){g.fillStyle(0xb09a63).fillCircle(x+dx*s,y+dy*s,2.5*s);g.lineStyle(.6,0x685f3e).lineBetween(x+(dx-2)*s,y+(dy-1)*s,x+(dx+2)*s,y+(dy+1)*s);}else flower(dx,dy,0xe6d9b3,6,3);}
 }

@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Részletesebb Illatos piroskert: elágazó paradicsomlomb, kocsányos piros termések, sárga virágok, fodros bársonyvirágfejek és erezett burgonyalevelek halvány csillagvirágokkal. A burgonyagumók a föld alatt maradnak.
+
 - Részletesebb Bogyós menedék: erezett málna- és szederlevelek, kocsányon csüngő, résztermésekből álló bogyók, külön virágok és szüret utáni maradványok; kidolgozottabb menta és lilás virágfüzérek.
 
 - Részletesebb Paprikás konyhakert: elágazó, erezett paprikatövek kocsányhoz kapcsolódó terméssel, földben maradó hagymagumók, csöves hagymalevelek és erezett bazsalikom; saját virág-/magérlelő állapotokkal.
