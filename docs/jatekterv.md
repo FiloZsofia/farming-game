@@ -2144,3 +2144,10 @@ Kizárólag rajzi változás. Növekedési idő, karózás, hozam, szüret, újr
 A málna és szeder vesszői enyhén megtörő, eltérő magasságú hajtások; a levélcsoportok nem pontos vízszintes sorban állnak. A levélkék teltebb, lekerekített, fogazott körvonalat, visszafogottabb erezést és sötétebb szegélyt kapnak. Az alsó hajtásokon is megjelenik lomb. A málna bogyója kúp felé keskenyedő, a szederé hosszúkásabb; apró részterméseik fényfoltjai és árnyalatai kevésbé egyformák, a sötét szeder mélyebb színű. A szüret utáni kocsányok apró maradványai megmaradnak. A menta magassága és levélpárjai enyhén váltakoznak.
 
 Kizárólag megjelenés változik, a támrendszer helye, mérete és működése, továbbá növekedés, beporzás, terméshozam, szüret, újratermés, fű és mentésformátum változatlan.
+
+
+### Málna és szeder magasítása — 2026-12-04
+
+A zsúfoltság csökkentésére a málna és szeder vesszőinek, levélcsoportjainak és terméskocsányainak függőleges helyadatai 1,35-szörös távolságot követnek a talajtól. A legmagasabb vessző így körülbelül 63 egység, az uborka felső lombjának nagyjából 64 egységes magasságához közel. Ez nem a teljes növény arányos nagyítása: a szélesség, az egyes levelek, virágok és bogyók mérete, alakja és színe megmarad. A változás a különböző növekedési és szüret utáni állapotokat is követi.
+
+A menta, ágyásméret, tőtávolság, támrendszer és kötözés, növekedés, szüret, terméshozam, legelőfű és mentésformátum változatlan.

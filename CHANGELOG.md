@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A málna és a szeder az uborkáéhoz közeli magasságot kapott: hosszabb vesszők, nagyobb függőleges tér a levélcsoportok és bogyók között. Szélességük és a részletek rajza változatlan.
+
 - A Bogyós menedék újabb finomítása: teltebb, lekerekített levélkék, lombosabb alsó hajtások, természetesebb vesszők, eltérő formájú málna/szeder és finomabb fényfoltok.
 
 - Részletesebb Illatos piroskert: elágazó paradicsomlomb, kocsányos piros termések, sárga virágok, fodros bársonyvirágfejek és erezett burgonyalevelek halvány csillagvirágokkal. A burgonyagumók a föld alatt maradnak.
