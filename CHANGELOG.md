@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Javítva a régi farmok napzárási hibája: az új tárgyakhoz még hiányzó készletmezők nulla darabnak számítanak, így a hátizsák helyellenőrzése nem tiltja le tévesen a mentést.
+
 - Kacsabúvó a Kertitó Szaküzletben 170 goldért, egyszeri példánnyal; új kacsapárnak fészek és búvó szükséges. A meglévő párokhoz Annie gyors reggeli látogatással ajándékot hoz, majd a kapuig sétál.
 - A vadkacsák változatos nappali mozdulatokat, tényleges fészek- és menedékhasználatot, esti bevonulást és Samre adott reakciókat kaptak. A fészek és a búvó Bontóvassal áthelyezhető, a pár és a tojások megőrzésével.
 

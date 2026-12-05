@@ -2217,3 +2217,8 @@ Az ajándék és a vásárlás is beleszámít az egyetlen példányba: a búvó
 A nappali viselkedés: reggeli előbújás, nőstény a fészken, parti táplálékkeresés, közös vagy elkülönülő úszás és víz alá bukás, parti tollászkodás vízcseppekkel, pihenés lehetőleg a nádas mellett, valamint közeli ágyás melletti csigakeresés, ha szabad út vezet oda. Ez utóbbi csak látvány, nem termelési bónusz. Sam közelében figyelnek és halk kapcsolattartó hangot adnak, futáskor biztonságos szabad területen kissé arrébb húzódnak. Este visszatérnek a partra és besétálnak a búvóba; éjszakai betöltéskor már bent vannak. A vízgyűrűk és úszásnyomok külön mozgó rétegen látszanak. A fészken ülő kacsa takarja a tojásokat; az aznapi új tojások csak a reggeli fészekhasználat után látszanak. A meglévő négy napos, 2–4 tojásos termelési ritmus változatlan.
 
 Fészek és búvó Bontóvassal visszavehető és újra lehelyezhető. A fészek eredeti napja, az érkezett pár, a tojások és a termelési nap megmaradnak. Ideiglenesen felvett fészeknél a kacsák nem vesznek el, de amíg nincs lehelyezett fészek, nem keletkezik új tojás. A térkép a fészket és a búvót is jelöli. A tárolt útvonalak és a búvó nagy felbontású álló képe nem számolódnak újra képkockánként.
+
+
+### Régi készletmezők és a napzárás mentése — 2026-12-05
+
+A közös készletkönyvelés az új tárgyakhoz még hiányzó mezőket nulla darabként olvassa. Így a régi, kacsabúvó-mező nélküli mentés is véges rekeszszámot ad, és a napzárás, Annie ajándéka és a ládából kivétel nem áll meg téves hátizsákteltség miatt. A valódi kapacitáskorlát és az érvénytelen mentések szigorú ellenőrzése változatlan.
