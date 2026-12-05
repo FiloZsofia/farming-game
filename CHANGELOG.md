@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Mindhárom roncs hat ponton bontható; az új pontok a jóváhagyott fogaskerék-, rézcső-, ócskavas-, fa- és kőjutalmakat adják. A külön háromnapos újratermelődés a hatodik pont után indul, a régi mentések állapota és megszerzett jutalmai megmaradnak.
+
 - Újabb roncsfinomítás: térbeli lemez- és deszkaperemek, árnyékos oldalak, nyitott munkapadfiók, változatosabb hasadt deszkák és szabálytalan kövek.
 
 - Részletesebb roncsrajzok: bordázott gumik és kerékcsavarok, ajtóillesztések, motoralkatrészek, kopott festék, faerezet, sarokvasak, vonófej, munkapadsatu és fiókszerelvények.

@@ -1,7 +1,7 @@
 import {bakeStaticWorldArt} from './static-world-art';
 import Phaser from 'phaser';
 import type {Clearing} from './cleanup';
-import {junkSites,junkPoint,junkProgress,junkVisualScale,junkWorkPoint} from './junk-sites';
+import {junkSites,junkParts,junkPoint,junkProgress,junkVisualScale,junkWorkPoint} from './junk-sites';
 export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
  const root=scene.add.container(0,0).setDepth(.7),indicators=scene.add.graphics().setDepth(175);root.once('destroy',()=>indicators.destroy());const markers:{x:number;y:number;hits:number}[]=[];root.setData('indicators',indicators);root.setData('markers',markers);
  for(const site of junkSites){const p=junkPoint(clearing,site.id),progress=junkProgress(clearing,site.id,day),g=scene.add.graphics(),scale=junkVisualScale(site.id);root.add(g);g.save().translateCanvas(p.x,p.y).scaleCanvas(scale,scale).translateCanvas(-p.x,-p.y);
@@ -59,8 +59,8 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
    line(0,-6,5,3,0xd4d2aa,.6);oval(1,-10,4,2,0x455a4c);line(13,-6,17,2,0xd1ad71,.7);
   }
   // Loose boards, fittings and brick ballast are removed part by part; the ruin remains.
-  for(let part=0;part<6;part++){
-   if(part<4&&part<progress.part)continue;
+  for(let part=0;part<junkParts.length;part++){
+   if(part<progress.part)continue;
    const offsets=[[-34,6],[0,8],[32,8],[-30,-12],[3,-10],[35,-10]], [x,y]=offsets[part];
    if(part===2||part===5){
     for(let i=0;i<4;i++){const xx=x+(i%2)*10-7,yy=y+Math.floor(i/2)*5,k=(part+i)%3;
@@ -78,7 +78,7 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
     poly([x+7,y-2,x+13,y-3,x+14,y+2,x+8,y+3],0x687966);line(x+8,y-2,x+12,y-3,0xb8bca0,.7);bolt(x+10,y);line(x+5,y,x+8,y-4,0xa4ad91,1.2);
    }
   }
-  if(progress.part<4){const target=junkWorkPoint(clearing,site.id,day),x=(target.x-p.x)/scale,y=(target.y-p.y)/scale;g.lineStyle(1.3,0xf3d88b,.8).strokeRoundedRect(p.x+x-20,p.y+y-9,40,20,4);g.fillStyle(0xf1d78b,.09).fillRoundedRect(p.x+x-20,p.y+y-9,40,20,4);markers.push({x:target.x,y:target.y,hits:progress.hits});}g.restore();bakeStaticWorldArt(g,{left:p.x-130,right:p.x+145,top:p.y-90,bottom:p.y+70},4);
+  if(progress.part<junkParts.length){const target=junkWorkPoint(clearing,site.id,day),x=(target.x-p.x)/scale,y=(target.y-p.y)/scale;g.lineStyle(1.3,0xf3d88b,.8).strokeRoundedRect(p.x+x-20,p.y+y-9,40,20,4);g.fillStyle(0xf1d78b,.09).fillRoundedRect(p.x+x-20,p.y+y-9,40,20,4);markers.push({x:target.x,y:target.y,hits:progress.hits});}g.restore();bakeStaticWorldArt(g,{left:p.x-130,right:p.x+145,top:p.y-90,bottom:p.y+70},4);
  }
  return root;
 }

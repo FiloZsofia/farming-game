@@ -2184,3 +2184,18 @@ A járműroncs bordázott gumikat, kerékcsavarokat, ajtóhézagokat, kilincset,
 ### Roncsok térbelisége és változatosabb törmeléke — 2026-12-05
 
 A kabin és motorburkolat világos hajtott peremet, árnyékos oldalfelületet, a plató vastag deszkaélt kap. Az utánfutón különválik a keret és a kopott pallók, hasadt deszka látszik. A munkapad lapja és lábai oldalfelülettel rendelkeznek, ferde nyitott fiókja belül árnyékos. A leszedhető deszkák eltérő szögűek, hasadt végűek, látható oldallappal és szöggel; a kövek szabálytalan alakúak, külön felső és árnyékos felülettel. Minden bontási fázis és az egyszeri nagy felbontású gyorsítótárazás megmarad.
+
+
+### Hat bontható pont roncsonként — 2026-12-05
+
+Mindhárom roncs mind a hat törmelékpontja bontható, pontonként három bontóvasas művelettel. Az eredeti négy pont jutalma változatlan. Az ötödik/hatodik pont jutalma:
+
+| Roncs | 5. pont | 6. pont |
+| --- | --- | --- |
+| Régi kerti járgány | 2 ócskavas + 1 fogaskerék | 2 ócskavas + 1 rézcső |
+| Felborult utánfutó | 4 fa + 1 rézcső | 2 ócskavas + 1 fogaskerék |
+| Összeroskadt munkapad | 4 kő + 1 fogaskerék | 2 ócskavas + 1 rézcső |
+
+A három roncs teljes körének összes jutalma: 40 fa, 22 kő, 26 ócskavas, 5 fogaskerék, 4 rézcső. A jutalomjelzés minden pont tényleges anyagait mutatja. A különálló háromnapos újratermelődés az adott roncs hatodik pontjának befejezésekor indul. A számláló 1–6, a jelölés a két új pontot is követi, azok törmeléke eltűnik bontáskor.
+
+Mentett bontási állapot revíziója 3. A korábbi négypontos, részben bontott állapot és ütésszám megmarad; a már befejezett roncs a régi befejezési naptól számított várakozását megtartja, és a következő kör hatpontos. A legkorábbi, revízió nélküli hatpontos mentés a korábbi négypontos migráción át kerül az új rendszerbe, már megszerzett jutalmak újraadása nélkül.
