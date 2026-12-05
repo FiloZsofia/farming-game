@@ -25,7 +25,7 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
   }
   // Loose boards, fittings and brick ballast are removed part by part; the ruin remains.
   for(let part=0;part<6;part++){if(part<4&&part<progress.part)continue;const offsets=[[-34,6],[0,8],[32,8],[-30,-12],[3,-10],[35,-10]], [x,y]=offsets[part];if(part===2||part===5){for(let i=0;i<4;i++){const xx=x+(i%2)*10-7,yy=y+Math.floor(i/2)*5;poly([xx-5,yy-3,xx+5,yy-2,xx+6,yy+3,xx-5,yy+3],i%2?0xb09d7b:0x9d8768);line(xx-4,yy-2,xx+3,yy-1,0xd5c4a0);}}else{for(let i=0;i<2;i++){line(x-15,y+i*4,x+13,y-3+i*4,0x987044,4);line(x-13,y-1+i*4,x+11,y-4+i*4,0xd0a66e);oval(x-8,y+i*4,1.5,1.5,0x525a49);}rect(x+7,y-1,7,4,0x7f8a78);line(x+6,y,x+11,y-4,0xb8b495,2);}}
-  if(progress.part<4){const target=junkWorkPoint(clearing,site.id,day),x=(target.x-p.x)/scale,y=(target.y-p.y)/scale;g.lineStyle(1.3,0xf3d88b,.8).strokeRoundedRect(p.x+x-20,p.y+y-9,40,20,4);g.fillStyle(0xf1d78b,.09).fillRoundedRect(p.x+x-20,p.y+y-9,40,20,4);markers.push({x:target.x,y:target.y,hits:progress.hits});}g.restore();bakeStaticWorldArt(g,{left:p.x-130,right:p.x+145,top:p.y-90,bottom:p.y+70});
+  if(progress.part<4){const target=junkWorkPoint(clearing,site.id,day),x=(target.x-p.x)/scale,y=(target.y-p.y)/scale;g.lineStyle(1.3,0xf3d88b,.8).strokeRoundedRect(p.x+x-20,p.y+y-9,40,20,4);g.fillStyle(0xf1d78b,.09).fillRoundedRect(p.x+x-20,p.y+y-9,40,20,4);markers.push({x:target.x,y:target.y,hits:progress.hits});}g.restore();bakeStaticWorldArt(g,{left:p.x-130,right:p.x+145,top:p.y-90,bottom:p.y+70},4);
  }
  return root;
 }

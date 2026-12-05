@@ -2169,3 +2169,8 @@ Lehelyezve tele a tartályuk, hét napra biztosítanak friss vizet. A hetedik na
 Az istállók, tyúkólak, berendezések, kiszállított takarmányok és a kész kerítésszakaszok nagy felbontású, egyszer elkészített képet használnak. A készülő kapunyitás és feltöltés idejére visszatér a mozgó rajz; befejezés után újra gyorsítótárazott kép lesz. A piszok, víz, eleség és tárgyáthelyezés a mentett állapot változásakor frissül. Az állatok mozgása, legelése, gyapja és termelése változatlan. A képek a szülő tárggyal együtt felszabadulnak. A korábbi világrajzok alapértelmezett gyorsítótár-felbontása változatlan.
 
 A jártasság, etetés, takarítás, termelési ütem és mentésverzió változatlan; régi mentés új automata mezők nélkül is betölthető. A teakeverék/szárított fűszer és bemutatókert eközben felmerült ötletei nem részei ennek a megvalósításnak.
+
+
+### Roncsok élessége és rövidebb itatóleírás — 2026-12-05
+
+A járműroncs, utánfutó és munkapad négyszeres felbontású gyorsítótárazott képet használ. Világméretük, bontási állapotaik, ütközésük és jelzőik megmaradnak; nagyításkor a finom rajzrészletek nem az eredeti kis felbontásból nagyítódnak fel. Az automata tyúkitató bolti leírásából a külön „Tyúkoknak.” mondat kikerül.

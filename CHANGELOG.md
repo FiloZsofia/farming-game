@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A roncsok négyszeres felbontású gyorsítótárazott rajzot kapnak, hogy nagyításkor is megmaradjanak a részleteik. Az automata tyúkitató bolti leírásából kikerült a „Tyúkoknak.” mondat.
+
 - A Gazdaudvarban automata tyúkitató (180 gold) és automata nagy itató (280 gold) vásárolható, külön megjelenéssel és ikonnal. Hétnaponta feltöltendő tartályuk vízszintje a jelzőcsíkon és az állatgondozó panelen is látható; a normál itatót helyettesítik, Bontóvassal áthelyezhetők.
 - Az állattartó épületek, berendezések és kész kerítések gyorsítótárazott képet használnak; a kapu és a feltöltés animációja megmarad. Az állatok közelében elmarad a változatlan alakok képkockánkénti sokszög-feldolgozása.
 
