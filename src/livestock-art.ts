@@ -1,8 +1,12 @@
+import {automaticWaterDaysLeft} from './livestock';
+import {drawAutomaticWater} from './automatic-water-art';
+import {penHasFreshWater} from './livestock';
 import {drawGrazer,drawGrazerFurniture} from './grazer-art';
 import Phaser from 'phaser';
 import {COOP_CLEAN_INTERVAL,animalItemNames,type AnimalItem,type AnimalPen,type HenVariety} from './livestock';
 import {gatePoint} from './livestock-geometry';
 export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<AnimalItem,'paddock'>,x=0,y=0,day=1,pen?:AnimalPen,rotation=0,fillProgress=1,waterSource?:{x:number;y:number}){
+ if(item==='autoDrinker'||item==='autoTrough'||pen?.autoWater&&(item==='drinker'||item==='trough')){drawAutomaticWater(g,item==='autoTrough'||item==='trough'?'autoTrough':'autoDrinker',x,y,pen?automaticWaterDaysLeft(pen,day)/7:1);return;}
  if(['barn','hayrack','trough','climber','brush','scratch','shearing'].includes(item)||item==='shade'&&pen?.housing==='barn'){drawGrazerFurniture(g,item,x,y,day,pen,fillProgress);return;}
  const rect=(xx:number,yy:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRoundedRect(x+xx,y+yy,w,h,.8);
  const line=(xx:number,yy:number,xxx:number,yyy:number,c:number,w=1)=>g.lineStyle(w,c).lineBetween(x+xx,y+yy,x+xxx,y+yyy);
@@ -32,7 +36,7 @@ export function drawAnimalItem(g:Phaser.GameObjects.Graphics,item:Exclude<Animal
   g.lineStyle(1.1,0xe0c18c).strokeEllipse(x,y-5,31,11);for(const xx of [-14,14]){rect(xx-1,-3,2,7,0x68776b);oval(xx,-1,1,1,0xd3d1b2);}
   if(filled&&fillProgress<1)for(let i=0;i<8;i++){const t=(fillProgress*3+i/8)%1;oval(-9+i*2.5,-24+t*18,2,2.7,0xe7c362);}
  }else if(item==='drinker'){
-  const wet=pen?.wateredDay===day,level=wet?fillProgress:0;
+  const wet=!!pen&&penHasFreshWater(pen,day),level=wet?fillProgress:0;
   oval(0,7,29,11,0x5d776b);oval(0,5,25,8,0x687c68);if(level>0){oval(0,5,24*level,7*level,0x81b7b4);g.lineStyle(.8,0xd5e4cc,.8).strokeEllipse(x-1,y+4,17*level,4*level);}
   rect(-7,-17,14,21,0xa7b5a2);oval(0,-17,14,5,0xd3d8bd);line(-4,-14,-4,-3,0xe0e3ca,1.5);line(6,-14,6,1,0x6f8a7a,.6);
   if(wet&&fillProgress<1&&waterSource){const sx=waterSource.x,sy=waterSource.y;for(let i=0;i<10;i++){const t=i/10,u=(i+1)/10;line(sx*(1-t),sy*(1-t)+5*t-6*Math.sin(t*Math.PI),sx*(1-u),sy*(1-u)+5*u-6*Math.sin(u*Math.PI),i%2?0xc9e7df:0x81bdbd,1.3);}for(let i=0;i<4;i++)oval(-9+i*5,3-Math.sin(fillProgress*15+i)*2,1.4,1,0xe0ebd5);}

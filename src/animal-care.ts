@@ -1,16 +1,17 @@
+import {penHasFreshWater,hasAutomaticWater,automaticWaterDaysLeft} from './livestock';
 import {COOP_CLEAN_INTERVAL,HEN_CAPACITY,penResidents,type AnimalPen,type Livestock,type AnimalFixture,type AnimalPoint as P} from './livestock';
 import {animalApproach,movedAnimalBox} from './livestock-geometry';
 import type {IconName} from './item-icons';
 import type {HenMotion} from './hen-behavior';
 export const careActions=['feed','water','clean','eggs','milk','shear'] as const;
 export type CareAction=typeof careActions[number];
-export const penCareActions=(pen:AnimalPen):CareAction[]=>pen.housing==='barn'?['feed','water','clean','milk','shear']:['feed','water','clean','eggs'];
+export const penCareActions=(pen:AnimalPen):CareAction[]=>(pen.housing==='barn'?['feed','water','clean','milk','shear'] as CareAction[]:['feed','water','clean','eggs'] as CareAction[]);
 export const careLabels:Record<CareAction,string>={feed:'Etetés',water:'Friss víz',clean:'Takarítás',eggs:'Tojásgyűjtés',milk:'Fejés',shear:'Nyírás'};
 export const careIcons:Record<CareAction,IconName>={feed:'animalFeed',water:'water',clean:'animalBroom',eggs:'henEgg',milk:'goatMilk',shear:'shears'};
 export const careFixture=(pen:AnimalPen,action:CareAction):AnimalFixture|'coop'=>action==='feed'?(pen.housing?'hayrack':'feeder'):action==='water'?(pen.housing?'trough':'drinker'):action==='shear'?'shearing':'coop';
 export function careActionState(s:Livestock,pen:AnimalPen,day:number,action:CareAction){
  const kind=careFixture(pen,action),fixture=kind==='coop'?pen.coop:pen.fixtures[kind],animals=penResidents(s,pen.id);
- const reason=!fixture?'Előbb helyezd le a berendezést.':action==='feed'?pen.feed>=HEN_CAPACITY*3?'Az etető tele van.':!(pen.housing?s.hay:s.feed)?'Nincs nálad takarmány.':null:action==='water'?pen.wateredDay===day?'Az itatóban ma már friss víz van.':null:action==='clean'?day-pen.cleanedDay<COOP_CLEAN_INTERVAL?'Az otthon még tiszta.':null:action==='milk'||action==='shear'?!animals.some(h=>action==='milk'?h.variety==='goat'&&h.milkReady:h.variety==='sheep'&&(h.woolDays??0)>=4)?action==='milk'?'Még nincs fejhető kecske.':'A gyapjú még növekszik.':null:!pen.eggs?'Még nincs begyűjthető tojás.':null;
+ const reason=!fixture?'Előbb helyezd le a berendezést.':action==='feed'?pen.feed>=HEN_CAPACITY*3?'Az etető tele van.':!(pen.housing?s.hay:s.feed)?'Nincs nálad takarmány.':null:action==='water'?hasAutomaticWater(pen)?automaticWaterDaysLeft(pen,day)===7?'Az automata itató tartálya tele van.':null:penHasFreshWater(pen,day)?'Az itatóban ma már friss víz van.':null:action==='clean'?day-pen.cleanedDay<COOP_CLEAN_INTERVAL?'Az otthon még tiszta.':null:action==='milk'||action==='shear'?!animals.some(h=>action==='milk'?h.variety==='goat'&&h.milkReady:h.variety==='sheep'&&(h.woolDays??0)>=4)?action==='milk'?'Még nincs fejhető kecske.':'A gyapjú még növekszik.':null:!pen.eggs?'Még nincs begyűjthető tojás.':null;
  const readyCount=action==='milk'?animals.filter(h=>h.variety==='goat'&&h.milkReady).length:action==='shear'?animals.filter(h=>h.variety==='sheep'&&(h.woolDays??0)>=4).length:0;
  return {readyCount,kind,fixture,target:fixture?animalApproach(kind==='coop'?(pen.housing??'coop'):kind,fixture,kind==='coop'?0:pen.rotations?.[kind],pen.housing):null,reason};
 }

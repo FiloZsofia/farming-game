@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A Gazdaudvarban automata tyúkitató (180 gold) és automata nagy itató (280 gold) vásárolható, külön megjelenéssel és ikonnal. Hétnaponta feltöltendő tartályuk vízszintje a jelzőcsíkon és az állatgondozó panelen is látható; a normál itatót helyettesítik, Bontóvassal áthelyezhetők.
+- Az állattartó épületek, berendezések és kész kerítések gyorsítótárazott képet használnak; a kapu és a feltöltés animációja megmarad. Az állatok közelében elmarad a változatlan alakok képkockánkénti sokszög-feldolgozása.
+
 - Az ágyások részletes talaj- és növényrajza állapotváltozásig gyorsítótárazott képet használ: mozgás közben elmarad a sokszögek újrafeldolgozása. Nagyítás, rétegzés és ágyásműveletek frissülése megmarad, távoli ágyások textúrái felszabadulnak.
 - Felismerhetőbb bársonyvirág: telt, pamacsszerű virágfej fodros szirmokkal és keskeny, hosszúkás levélkékkel.
 

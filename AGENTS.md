@@ -98,3 +98,5 @@
 - A földben fejlődő termést a növényen a talaj takarja: sárgarépából, retekből és minden későbbi hasonló növényből csak a valóságban is kilátszó felső rész jelenjen meg. Ne rajzolj teljes gyökeret/gumót a föld tetejére; a teljes termés külön tárgyikonon látható.
 
 - A részletes, álló növényrajzot ne dolgozza fel újra a renderer képkockánként. Az ágyások külön talaj- és növényrétegét a `CachedBedArt` gyorsítótárazza; vizuális állapotváltozáskor frissüljön, kameramozgástól ne rajzolódjon újra. Nagyításkor őrizd meg a részleteket, távoli területen engedd el a textúrákat. Új növényrészleteknél normál sétával/futással és ágyásművelet utáni frissüléssel is ellenőrizd a teljesítményt.
+
+- Az állattartó épületek/berendezések és álló kerítések rajzát gyorsítótárazd; a dinamikus kapu- és feltöltési rajz befejezéskor térjen vissza a képrétegre. A piszkos udvar, tető és magas alkatrészek ne vágódjanak le. Az automata és kézi itató minden napi/gondozási/felületi vizsgálata a közös `penHasFreshWater()` feltételt használja; az automata berendezés Bontóvasas felvétele az automata terméket adja vissza.

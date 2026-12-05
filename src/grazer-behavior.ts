@@ -1,3 +1,4 @@
+import {penHasFreshWater} from './livestock';
 import {animalItemScale} from './livestock-layout';
 import {SHELTER_WALK_SECONDS,shelterEntryDelay} from './grazer-shelter';
 import {animalApproach,penWalkRoute,animalFixtureRoute} from './livestock-geometry';
@@ -19,7 +20,7 @@ export function updateGrazerBehavior(pen:AnimalPen,animal:Hen,m:HenMotion,dt:num
   if(night){target={...target,x:target.x+(animal.id%4-1.5)*7};}
   if(!night){const slot=choice;
    const patch=pen.pasture?.filter(p=>p.height>0)[(animal.id+period)%Math.max(1,pen.pasture?.filter(p=>p.height>0).length??0)];
-   if(slot===0&&pen.fixtures.trough){target=animalApproach('trough',pen.fixtures.trough,0,pen.housing);m.activity=pen.wateredDay===day?'drink':'stand';}
+   if(slot===0&&pen.fixtures.trough){target=animalApproach('trough',pen.fixtures.trough,0,pen.housing);m.activity=penHasFreshWater(pen,day)?'drink':'stand';}
    else if(slot===1&&pen.fixtures.hayrack){target=animalApproach('hayrack',pen.fixtures.hayrack,0,pen.housing);m.activity=pen.feed>0?'eat':'stand';}
    else if(slot===2&&pen.fixtures.shade){target={x:pen.fixtures.shade.x+(animal.id%2? -24:24),y:pen.fixtures.shade.y+(animal.id%4<2?-4:12)};m.activity='rest';}
    else if(slot===3&&animal.variety==='goat'&&pen.fixtures.climber){target=animalApproach('climber',pen.fixtures.climber);m.activity='climb';}

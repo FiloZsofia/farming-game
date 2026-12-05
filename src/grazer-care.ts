@@ -1,3 +1,4 @@
+import {penHasFreshWater} from './livestock';
 import type {AnimalPen,Hen,Livestock} from './livestock';
 /** Daily accounting is saved; the daytime grazing animation uses these same patches. */
 export function advanceGrazers(s:Livestock,pen:AnimalPen,animals:Hen[],day:number,watered:boolean,clean:boolean){
@@ -22,7 +23,7 @@ export function grazePasture(source:import('./storage').Snapshot,animalId:number
 
 /** Missing daily care is visible instead of silently stalling production. */
 export function grazerCareNeeds(pen:AnimalPen,animal:Hen,day:number){
- const needs:string[]=[];if(animal.grazedDay!==day&&pen.feed===0)needs.push('eleség vagy legelés');if(pen.wateredDay!==day)needs.push('friss víz');if(day-pen.cleanedDay>=2)needs.push('takarítás');
+ const needs:string[]=[];if(animal.grazedDay!==day&&pen.feed===0)needs.push('eleség vagy legelés');if(!penHasFreshWater(pen,day))needs.push('friss víz');if(day-pen.cleanedDay>=2)needs.push('takarítás');
  const required=animal.variety==='goat'?['hayrack','trough','shade','climber','brush'] as const:['hayrack','trough','shade','scratch'] as const;
  const names={hayrack:'szénarács',trough:'nagy itató',shade:'árnyékoló',climber:'mászóemelvény',brush:'dörgölőző kefe',scratch:'dörgölőző oszlop'};for(const k of required)if(!pen.fixtures[k])needs.push(names[k]);return needs;
 }
