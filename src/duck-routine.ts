@@ -1,5 +1,5 @@
 import {farmLayout} from './layout';
-import {duckPose} from './duck-roaming';
+import {duckPose,duckView} from './duck-roaming';
 import {pondWaterAt} from './pond-shape';
 import {worldBlocked} from './village-layout';
 import type {Estate} from './estate';
@@ -16,8 +16,8 @@ export function duckLandRoute(start:P,end:P,free:(p:P)=>boolean):P[]|null{
 }
 function routePose(route:P[],t:number,index:number,activity:DuckPose['activity']):DuckPose{
  const lengths=route.slice(1).map((p,i)=>Math.hypot(p.x-route[i].x,p.y-route[i].y)),total=lengths.reduce((a,b)=>a+b,0);let distance=Math.max(0,Math.min(1,t))*total;
- for(let i=0;i<lengths.length;i++){if(distance<=lengths[i]||i===lengths.length-1){const a=route[i],b=route[i+1],f=distance/(lengths[i]||1);return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,ground:true,walking:t>0&&t<1&&total>1,facing:b.x<a.x?-1:1,stride:t*total*.45+index*2,phase:'foraging',activity};}distance-=lengths[i];}
- return{...route[0],ground:true,walking:false,facing:1,stride:0,phase:'resting',activity};
+ for(let i=0;i<lengths.length;i++){if(distance<=lengths[i]||i===lengths.length-1){const a=route[i],b=route[i+1],f=distance/(lengths[i]||1);return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,view:duckView(b.x-a.x,b.y-a.y),ground:true,walking:t>0&&t<1&&total>1,facing:b.x<a.x?-1:1,stride:t*total*.45+index*2,phase:'foraging',activity};}distance-=lengths[i];}
+ return{...route[0],view:'front',ground:true,walking:false,facing:1,stride:0,phase:'resting',activity};
 }
 export class DuckRoutine{
  private nest:P;private shelter:P|undefined;private out:(P[]|null)[]=[];private join:(P[]|null)[]=[];private home:(P[]|null)[]=[];private snails:(P[]|null)[]=[];private shade:(P[]|null)[]=[];private hasNest=false;

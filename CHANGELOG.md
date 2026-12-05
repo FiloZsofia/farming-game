@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Elöl- és hátulnézet a kacsák haladási irányához; felső parti közlekedés a déli kerítés helyett. Alacsony, széles, nyitott nádfedeles kacsabúvó: lejtős nádtető kötésekkel, szabálytalan eresz, deszkafalak, nádfüggönyös bejárat és szalmás küszöb.
+
 - A fészek és a kacsabúvó Bontóvasas felvétele azonnal frissíti a világ rajzát a kertkezelő útvonalán is. Az elérés a tárgy talapzatához igazodik; a búvó teteje is kattintható. A boltban a búvó közvetlenül a fészek alatt szerepel.
 
 - Javítva a régi farmok napzárási hibája: az új tárgyakhoz még hiányzó készletmezők nulla darabnak számítanak, így a hátizsák helyellenőrzése nem tiltja le tévesen a mentést.

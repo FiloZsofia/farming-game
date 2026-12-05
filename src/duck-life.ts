@@ -24,11 +24,11 @@ export class DuckLife{
    const evading=running&&close&&pose.ground;if(pose.walking||evading)walkers++;const rest=(phase==='resting'||phase==='nesting')&&!evading,dipping=!pose.ground&&Math.sin(elapsed*.62+i*2)>.78&&!close;
    const bob=pose.walking||evading?Math.sin((evading?elapsed*10:pose.stride)*2)*.55:rest?1:Math.sin(elapsed*3+i)*.35;
    if(dipping){g.fillStyle(i?0xa78a61:0xaeb5a3).fillEllipse(x,y-5,17,17);g.fillStyle(i?0x806c50:0x5c7168).fillTriangle(x-6,y-9,x+5,y-10,x,y-21);for(const dx of [-4,4])g.lineStyle(1.7,0xc69e64).lineBetween(x+dx,y-6,x+dx+Math.sin(elapsed*8)*2,y-13);this.water.lineStyle(.8,0xe0e8c8,.6).strokeEllipse(x,y+3,30+Math.sin(elapsed*5)*3,9);activities[activities.length-1]='dabbling';continue;}
-   drawDuck(g,x,y+bob,i===0,0,{ground:pose.ground&&!rest,stride:evading?elapsed*10:pose.stride,facing:pose.facing});
+   drawDuck(g,x,y+bob,i===0,0,{ground:pose.ground&&!rest,stride:evading?elapsed*10:pose.stride,facing:pose.facing,view:pose.view});
    g.save().translateCanvas(x,y).scaleCanvas(pose.facing,1);
-   if(rest){g.fillStyle(i?0x9b8059:0xb6b29b).fillEllipse(9,-10+bob,8,7);g.lineStyle(.8,0x484a35).lineBetween(8,-11+bob,11,-11+bob);if(pose.ground&&phase==='resting')g.lineStyle(1.4,0xba945c).lineBetween(1,2,1,8);}
-   if(phase==='preening'&&!close){g.lineStyle(2,i?0xb09265:0x8f9d8a).lineBetween(-1,-6,7,-10+Math.sin(elapsed*3)*2);if(Math.sin(elapsed*4+i)>.7)for(let j=0;j<3;j++)g.fillStyle(0xc5e0d0,.7).fillCircle(-10+j*5,-14-j%2*4, .7);}
-   if((phase==='foraging'||phase==='snail-search')&&!close){const peck=Math.max(0,Math.sin(elapsed*3+i));g.lineStyle(2,i?0xa58b63:0x547762).lineBetween(9,-7,14,-4+peck*6);g.lineStyle(1,0xc4a36a).lineBetween(14,-4+peck*6,18,-2+peck*6);}
+   if(rest&&pose.view==='side'){g.fillStyle(i?0x9b8059:0xb6b29b).fillEllipse(9,-10+bob,8,7);g.lineStyle(.8,0x484a35).lineBetween(8,-11+bob,11,-11+bob);if(pose.ground&&phase==='resting')g.lineStyle(1.4,0xba945c).lineBetween(1,2,1,8);}
+   if(phase==='preening'&&!close&&pose.view==='side'){g.lineStyle(2,i?0xb09265:0x8f9d8a).lineBetween(-1,-6,7,-10+Math.sin(elapsed*3)*2);if(Math.sin(elapsed*4+i)>.7)for(let j=0;j<3;j++)g.fillStyle(0xc5e0d0,.7).fillCircle(-10+j*5,-14-j%2*4, .7);}
+   if((phase==='foraging'||phase==='snail-search')&&!close&&pose.view==='side'){const peck=Math.max(0,Math.sin(elapsed*3+i));g.lineStyle(2,i?0xa58b63:0x547762).lineBetween(9,-7,14,-4+peck*6);g.lineStyle(1,0xc4a36a).lineBetween(14,-4+peck*6,18,-2+peck*6);}
    g.restore();
   }
   surface.dataset.duckActivity=activities.join(',');surface.dataset.duckWalking=String(walkers);surface.dataset.duckLegs=String(landBirds);surface.dataset.ducksInside=String(inside);

@@ -2227,3 +2227,10 @@ A közös készletkönyvelés az új tárgyakhoz még hiányzó mezőket nulla d
 ### Fészek és búvó felvételének játékbeli javítása — 2026-12-05
 
 A közös tárgymentés a tavi berendezések listájának változásakor is újrarajzolja a világot. Így a kertkezelőn keresztül felvett fészek vagy búvó nem marad látható szellemtárgyként a régi helyén. Az elérési távolság a talapzat téglalapjához mérődik, a kattintási felület továbbra is a teljes látható rajz, beleértve a tetőt. A Kertitó Szaküzletben a búvó közvetlenül a fészek után következik. A böngészős egérpróbában mindkettő eltűnt a világból és egy-egy példány bekerült a Készletbe.
+
+
+### Kacsabúvó rajzának finomítása — 2026-12-05
+
+A búvó széles, alacsony, nyitott vízparti menedék, lejtős nádtetővel, kötésekkel és szabálytalan ereszvégekkel. A deszkafalakat nádfüggönyös bejárat és szalmás küszöb egészíti ki. Az eredeti talapzat, lehelyezés, elérési felület és ár változatlan; a nagy felbontású álló gyorsítótárazás megmarad.
+
+A kacsák elölről és hátulról is láthatók a haladás iránya szerint, a búvóba sem oldalazva mennek. A felső partot részesítik előnyben a déli kerítés helyett. A búvó alacsony, széles, nyitott nádfedeles menedék, házformájú oromzat nélkül.
