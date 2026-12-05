@@ -41,8 +41,8 @@ export class DuckRoutine{
   if(this.shelter&&out&&join&&elapsed<18)return routePose(out,elapsed/18,index,'emerging');
   if(this.shelter&&out&&join&&elapsed<35){const p=routePose(out,1,index,index&&this.hasNest?'nesting':undefined);return{...p,walking:false};}
   if(this.shelter&&out&&join&&elapsed<55)return routePose(join,(elapsed-35)/20,index,undefined);
-  if(elapsed>=205&&elapsed<218){const route=this.shade[index];if(route)return routePose(route,elapsed<209?(elapsed-205)/4:elapsed>214?(218-elapsed)/4:1,index,'resting');const p=duckPose(this.nest,210,index,this.blocked);return{...p,walking:false,activity:'resting'};}
-  if(elapsed>=218&&elapsed<230){const route=this.snails[index];if(route)return routePose(route,elapsed<222?(elapsed-218)/4:elapsed>226?(230-elapsed)/4:1,index,'snail-search');}
+  if(elapsed>=205&&elapsed<218){const route=this.shade[index];if(route)return routePose(elapsed>214?[...route].reverse():route,elapsed<209?(elapsed-205)/4:elapsed>214?(elapsed-214)/4:1,index,'resting');const p=duckPose(this.nest,210,index,this.blocked);return{...p,walking:false,activity:'resting'};}
+  if(elapsed>=218&&elapsed<230){const route=this.snails[index];if(route)return routePose(elapsed>226?[...route].reverse():route,elapsed<222?(elapsed-218)/4:elapsed>226?(elapsed-226)/4:1,index,'snail-search');}
 
   if(this.shelter&&home&&elapsed>=360&&elapsed<380)return routePose(home,(elapsed-360)/20,index,'going-home');
   if(this.shelter&&home&&elapsed>=380)return{...base,...this.shelter,hidden:true,walking:false,activity:'resting'};

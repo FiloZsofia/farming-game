@@ -2,6 +2,10 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A kacsák vízbe és partra tartáskor, illetve a pihenőből és keresgélésből visszatérve is a tényleges haladás irányába fordulnak.
+
+- A hímkacsa elöl- és hátulnézetén javítva a fej alatti nyak–mellkas illesztése; hátul nem látszik át a barna mellfolt.
+
 - Elöl- és hátulnézet a kacsák haladási irányához; felső parti közlekedés a déli kerítés helyett. Alacsony, széles, nyitott nádfedeles kacsabúvó: lejtős nádtető kötésekkel, szabálytalan eresz, deszkafalak, nádfüggönyös bejárat és szalmás küszöb.
 
 - A fészek és a kacsabúvó Bontóvasas felvétele azonnal frissíti a világ rajzát a kertkezelő útvonalán is. Az elérés a tárgy talapzatához igazodik; a búvó teteje is kattintható. A boltban a búvó közvetlenül a fészek alatt szerepel.

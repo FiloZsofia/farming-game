@@ -2234,3 +2234,7 @@ A közös tárgymentés a tavi berendezések listájának változásakor is újr
 A búvó széles, alacsony, nyitott vízparti menedék, lejtős nádtetővel, kötésekkel és szabálytalan ereszvégekkel. A deszkafalakat nádfüggönyös bejárat és szalmás küszöb egészíti ki. Az eredeti talapzat, lehelyezés, elérési felület és ár változatlan; a nagy felbontású álló gyorsítótárazás megmarad.
 
 A kacsák elölről és hátulról is láthatók a haladás iránya szerint, a búvóba sem oldalazva mennek. A felső partot részesítik előnyben a déli kerítés helyett. A búvó alacsony, széles, nyitott nádfedeles menedék, házformájú oromzat nélkül.
+
+A hímkacsa hátulnézetében a szürkés hát takarja a barna mellfoltot; elöl rövidebb nyak és finom fehér nyakgyűrű kapcsolja össze a fejet a testtel.
+
+A haladási nézet a víz–szárazföld átmenet tényleges pozícióváltozásából számolódik. A pihenő- és keresgélő útvonalak visszafelé bejárásakor a kacsa megfordul.

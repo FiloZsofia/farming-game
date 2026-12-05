@@ -66,10 +66,11 @@ export function drawDuck(g:Phaser.GameObjects.Graphics,x:number,y:number,male:bo
   const back=pose.view==='back',body=male?0xb9baaa:0xb49b74,shade=male?0x6f8077:0x8b7353;
   g.fillStyle(shade).fillEllipse(0,-3,19,17);g.fillStyle(body).fillEllipse(0,-5,15,13);
   for(const side of [-1,1]){g.fillStyle(shade).fillEllipse(side*7,-3,5,11);for(let j=0;j<3;j++)g.lineStyle(.65,male?0xc2c5b2:0xc0a87e).lineBetween(side*5,-5+j*2,side*8,-3+j*2);}
-  g.fillStyle(male?0x715a43:0x9b7e57).fillEllipse(0,-8,9,10);
+  g.fillStyle(back?shade:male?0x715a43:0x9b7e57).fillEllipse(0,-7,8,7);
+  if(back){g.lineStyle(.7,body).lineBetween(-2,-6,0,-2).lineBetween(2,-6,0,-2);}
   g.fillStyle(male?0x365c49:0x88704f).fillEllipse(0,-14,11,12);g.fillStyle(male?0x547762:0xa58b63).fillEllipse(-2,-16,6,5);
   if(back){g.fillStyle(male?0x354e41:0x776044).fillTriangle(-4,1,0,5,4,1);g.lineStyle(.7,body).lineBetween(0,1,0,4);}
-  else{if(male)g.lineStyle(1,0xd3cdb1).lineBetween(-4,-9,4,-9);g.fillStyle(0xc29d5e).fillRoundedRect(-4,-13,8,4,1.3);g.lineStyle(.6,0xe0c184).lineBetween(-3,-12,3,-12);for(const side of [-1,1]){g.fillStyle(0x253c31).fillCircle(side*3.5,-15,1);g.fillStyle(0xf4e8cc).fillCircle(side*3.5-.2,-15.3,.3);}}
+  else{if(male)g.lineStyle(.7,0xd3cdb1).lineBetween(-3,-8,3,-8);g.fillStyle(0xc29d5e).fillRoundedRect(-4,-13,8,4,1.3);g.lineStyle(.6,0xe0c184).lineBetween(-3,-12,3,-12);for(const side of [-1,1]){g.fillStyle(0x253c31).fillCircle(side*3.5,-15,1);g.fillStyle(0xf4e8cc).fillCircle(side*3.5-.2,-15.3,.3);}}
   g.restore();return;
  }
  // Layered body and overlapping flight feathers keep the familiar silhouette.
