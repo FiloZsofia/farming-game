@@ -2222,3 +2222,8 @@ Fészek és búvó Bontóvassal visszavehető és újra lehelyezhető. A fészek
 ### Régi készletmezők és a napzárás mentése — 2026-12-05
 
 A közös készletkönyvelés az új tárgyakhoz még hiányzó mezőket nulla darabként olvassa. Így a régi, kacsabúvó-mező nélküli mentés is véges rekeszszámot ad, és a napzárás, Annie ajándéka és a ládából kivétel nem áll meg téves hátizsákteltség miatt. A valódi kapacitáskorlát és az érvénytelen mentések szigorú ellenőrzése változatlan.
+
+
+### Fészek és búvó felvételének játékbeli javítása — 2026-12-05
+
+A közös tárgymentés a tavi berendezések listájának változásakor is újrarajzolja a világot. Így a kertkezelőn keresztül felvett fészek vagy búvó nem marad látható szellemtárgyként a régi helyén. Az elérési távolság a talapzat téglalapjához mérődik, a kattintási felület továbbra is a teljes látható rajz, beleértve a tetőt. A Kertitó Szaküzletben a búvó közvetlenül a fészek után következik. A böngészős egérpróbában mindkettő eltűnt a világból és egy-egy példány bekerült a Készletbe.

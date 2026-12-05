@@ -847,7 +847,7 @@ class Farm extends Phaser.Scene {
  }
  private async commitChest(next:Snapshot,after:()=>void){
   if(this.transitioning)return false;this.transitioning=true;this.saveRevision++;
-  try{await this.saveChecked(next);const weedsChanged=JSON.stringify(this.clearing.removed)!==JSON.stringify(next.clearing.removed),relocationsChanged=JSON.stringify(this.travel.relocations)!==JSON.stringify(next.travel.relocations);this.skill=next.skill;this.clearing=next.clearing;this.travel=next.travel;this.garden.seeds=next.seeds;this.garden.produce=next.produce;this.garden.plots=new Map(next.plots);this.economy=next.economy;this.orders=next.orders;this.story=next.story;if(weedsChanged||relocationsChanged)this.redrawScenery();this.redrawForest();this.drawChests();this.redrawCrafting();this.redrawJunk();this.drawGarden();this.gardenController?.refresh(next);this.farmMarket?.refresh();this.transitioning=false;after();return true;}
+  try{await this.saveChecked(next);const weedsChanged=JSON.stringify(this.clearing.removed)!==JSON.stringify(next.clearing.removed),relocationsChanged=JSON.stringify(this.travel.relocations)!==JSON.stringify(next.travel.relocations),pondItemsChanged=JSON.stringify(this.travel.estate.pond)!==JSON.stringify(next.travel.estate.pond);this.skill=next.skill;this.clearing=next.clearing;this.travel=next.travel;this.garden.seeds=next.seeds;this.garden.produce=next.produce;this.garden.plots=new Map(next.plots);this.economy=next.economy;this.orders=next.orders;this.story=next.story;if(weedsChanged||relocationsChanged||pondItemsChanged)this.redrawScenery();this.redrawForest();this.drawChests();this.redrawCrafting();this.redrawJunk();this.drawGarden();this.gardenController?.refresh(next);this.farmMarket?.refresh();this.transitioning=false;after();return true;}
   catch{this.notice('Nem sikerült menteni. A tárgyaid megmaradtak.');return false;}
   finally{this.transitioning=false;this.lastTick=performance.now();}
  }
@@ -1079,7 +1079,7 @@ class Farm extends Phaser.Scene {
   this.showSpeaker(shop);this.merchantBack(shop);
   const panel=document.querySelector<HTMLElement>('#shop-panel')!;panel.replaceChildren();panel.hidden=false;
   const balance=document.createElement('p');balance.textContent=`Nálad: ${this.economy.gold} gold`;balance.setAttribute('role','status');panel.append(balance);
-  for(const good of goods.filter(k=>shop==='nursery'?treeKinds.includes(k as typeof treeKinds[number]):!treeKinds.includes(k as typeof treeKinds[number]))){
+  for(const good of (shop==='nursery'?treeKinds:['lily','reed','duckNest','duckShelter','goldfish','carp'] as const)){
    const card=document.createElement('article');card.className='shop-card';const text=document.createElement('div'),name=document.createElement('strong'),info=document.createElement('p');name.textContent=goodNames[good];
    const spec=treeKinds.includes(good as typeof treeKinds[number])?trees[good as typeof treeKinds[number]]:null;
    info.textContent=spec?`15 napos növekedés · ${spec.yield} db / ${spec.repeat} nap · ${spec.sale} gold/db`:good==='duckShelter'?'Éjszakai menedék a kacsapárnak. A száraz tópartra helyezd. A kacsák érkezéséhez fészek és búvó is szükséges.':good==='duckNest'?'A lehelyezett fészek és kacsabúvó mellé 3 nap után két kacsa költözik; utána 4 naponta 2–4 tojás · 13 gold/db':good==='goldfish'||good==='carp'?'A tó 3 naponta közös ikraadagot ad.':good==='reed'?'1 vágott nád / 3 nap':'Dekoráció a tó vizén.';

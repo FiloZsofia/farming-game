@@ -11,7 +11,7 @@ function placedItems(s:Snapshot,p:{x:number;y:number},runtime?:RuntimePlacedItem
  const items:PlacedItem[]=[...(runtime?.items??[]),...(s.travel.crafting?.machines??[]).map((m,index)=>({kind:'machine' as const,index,x:m.x,y:m.y,name:m.kind==='basket'?'Nádkosár':blueprintNames[m.kind]})),...(s.skill.chests?.placed??[]).map((c,index)=>({kind:'chest' as const,index,x:c.x,y:c.y,name:'Tárolóláda'}))];
  for(const b of s.travel.homestead?.garden.beds??[])items.push({kind:'bed',index:b.id,x:Math.max(b.area.x,Math.min(b.area.x+b.area.w,p.x)),y:Math.max(b.area.y,Math.min(b.area.y+b.area.h,p.y)),name:bedName(b)});
  s.travel.estate.trees.forEach((t,index)=>items.push({kind:'orchardTree',index,x:t.x,y:t.y,name:orchardNames[t.kind]}));
- s.travel.estate.pond.forEach((p,index)=>{if(p.kind==='duckShelter'||p.kind==='duckNest')items.push({kind:p.kind,index,x:p.x,y:p.y,name:p.kind==='duckNest'?'Vadkacsafészek':'Kacsabúvó',hitBounds:{left:p.x-(p.kind==='duckNest'?18:30),right:p.x+(p.kind==='duckNest'?18:30),top:p.y-(p.kind==='duckNest'?12:42),bottom:p.y+12}});});
+ s.travel.estate.pond.forEach((p,index)=>{if(p.kind==='duckShelter'||p.kind==='duckNest')items.push({kind:p.kind,index,x:p.x,y:p.y,name:p.kind==='duckNest'?'Vadkacsafészek':'Kacsabúvó',hitBounds:{left:p.x-(p.kind==='duckNest'?18:30),right:p.x+(p.kind==='duckNest'?18:30),top:p.y-(p.kind==='duckNest'?12:42),bottom:p.y+12},reachBounds:{left:p.x-(p.kind==='duckNest'?18:24),right:p.x+(p.kind==='duckNest'?18:24),top:p.y-10,bottom:p.y+12}});});
  if(s.story.birdhouse)items.push({kind:'birdhouse',index:0,...s.story.birdhouse,name:'Madárodú'});
  return items;
 }

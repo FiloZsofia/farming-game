@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- A fészek és a kacsabúvó Bontóvasas felvétele azonnal frissíti a világ rajzát a kertkezelő útvonalán is. Az elérés a tárgy talapzatához igazodik; a búvó teteje is kattintható. A boltban a búvó közvetlenül a fészek alatt szerepel.
+
 - Javítva a régi farmok napzárási hibája: az új tárgyakhoz még hiányzó készletmezők nulla darabnak számítanak, így a hátizsák helyellenőrzése nem tiltja le tévesen a mentést.
 
 - Kacsabúvó a Kertitó Szaküzletben 170 goldért, egyszeri példánnyal; új kacsapárnak fészek és búvó szükséges. A meglévő párokhoz Annie gyors reggeli látogatással ajándékot hoz, majd a kapuig sétál.
