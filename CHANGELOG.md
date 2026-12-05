@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Mara a postaláda mellé, szorosabb csoportba teszi a szénát és takarmányt, távoli sorok helyett. A gyümölcsfák takarását is kerüli, a korábbi rossz lerakásokat tartalmuk megőrzésével rendezi vissza, ha van elég közeli hely.
+
 - Mindhárom roncs hat ponton bontható; az új pontok a jóváhagyott fogaskerék-, rézcső-, ócskavas-, fa- és kőjutalmakat adják. A külön háromnapos újratermelődés a hatodik pont után indul, a régi mentések állapota és megszerzett jutalmai megmaradnak.
 
 - Újabb roncsfinomítás: térbeli lemez- és deszkaperemek, árnyékos oldalak, nyitott munkapadfiók, változatosabb hasadt deszkák és szabálytalan kövek.

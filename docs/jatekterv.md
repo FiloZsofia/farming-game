@@ -2199,3 +2199,8 @@ Mindhárom roncs mind a hat törmelékpontja bontható, pontonként három bont�
 A három roncs teljes körének összes jutalma: 40 fa, 22 kő, 26 ócskavas, 5 fogaskerék, 4 rézcső. A jutalomjelzés minden pont tényleges anyagait mutatja. A különálló háromnapos újratermelődés az adott roncs hatodik pontjának befejezésekor indul. A számláló 1–6, a jelölés a két új pontot is követi, azok törmeléke eltűnik bontáskor.
 
 Mentett bontási állapot revíziója 3. A korábbi négypontos, részben bontott állapot és ütésszám megmarad; a már befejezett roncs a régi befejezési naptól számított várakozását megtartja, és a következő kör hatpontos. A legkorábbi, revízió nélküli hatpontos mentés a korábbi négypontos migráción át kerül az új rendszerbe, már megszerzett jutalmak újraadása nélkül.
+
+
+### Mara közeli, szorosabb csomaglerakása — 2026-12-05
+
+A széna és takarmány a postaláda melletti közeli helyekre kerül, a legközelebbi megfelelő helyeket előnyben részesítve, kisebb tárgyközzel. A régi, felfelé egyre távolabb vezető lerakósor megszűnik; a keresés legfeljebb 100 világegység sugarú körre korlátozott. Teljes csomagra ellenőrzött szabad hely szükséges az átadó, ösvény, ágyás, tárgy és a gyümölcsfa látható része mellett. Ha nincs elérhető közeli hely, Mara megtartja a még kiszállítatlan rendelést a következő fuvarig. A már távoli vagy akadályra helyezett csomagok betöltéskor együtt visszarendeződnek a közeli szabad helyekre, ha valamennyi elfér; tartalom, azonosító és érkezési nap megmarad. Helyhiánynál nem tűnhet el rendelés.
