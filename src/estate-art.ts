@@ -1,3 +1,5 @@
+import {bakeStaticWorldArt} from './static-world-art';
+import {drawDuckShelter} from './duck-shelter-art';
 import {groundDepth} from './world-depth';
 import {drawLily,drawDuckNest} from './pond-place-art';
 import {drawLeafCrown} from './tree-foliage';
@@ -7,7 +9,7 @@ import {drawRipeMarker} from './crop-art';
 import Phaser from 'phaser';
 import {reedReady,type Estate} from './estate';
 export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
- const g=scene.add.graphics().setDepth(2),ground=g,layers:Phaser.GameObjects.Graphics[]=[];g.once('destroy',()=>{for(const layer of layers)layer.destroy();});
+ const g=scene.add.graphics().setDepth(2),ground=g,layers:(Phaser.GameObjects.Graphics|Phaser.GameObjects.RenderTexture)[]=[];g.once('destroy',()=>{for(const layer of layers)layer.destroy();});
  for(const t of estate.trees){const g=scene.add.graphics().setDepth(groundDepth(t.y));layers.push(g);const growth=orchardGrowth(t.planted,day),grown=growth.mature,s=growth.scale*ORCHARD_TREE_SCALE,x=t.x,y=t.y;
   ground.fillStyle(0x345737,.25).fillEllipse(x+7,y+5,61*s,22*s);g.lineStyle(7*s,0x785738).lineBetween(x,y,x,y-49*s);g.lineStyle(3*s,0x96714b).lineBetween(x-1,y,x-1,y-48*s);
   if(growth.progress>=1/3){g.lineStyle(3*s,0x785738).lineBetween(x,y-25*s,x-13*s,y-43*s).lineBetween(x,y-32*s,x+12*s,y-49*s);}
@@ -39,6 +41,7 @@ export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
    g.fillStyle(0x416f53,.4).fillEllipse(p.x,p.y+2,25,8);for(let i=0;i<shoots;i++){const offset=i<7?(i-3)*3:(i%2?-1:1)*(12+(i-7)*2),x=p.x+offset,s=i<7?.32+growth*.68:.3+growth*.36,h=(21+i%3*7)*s,lean=offset*.55;g.lineStyle(i<7?2:1.4,i<7?0x6e8d43:0x91ac60).lineBetween(x,p.y,x+lean,p.y-h);g.lineStyle(1,0xa4b877).lineBetween(x,p.y-3,x+lean-4,p.y-h*.7);if(i<7&&growth>=.8)g.lineStyle(3,0x816440).lineBetween(x+lean,p.y-h,x+lean,p.y-h-8);}
    if(reedReady(p,day))drawRipeMarker(g,p.x+16,p.y-40);
   }
+  else if(p.kind==='duckShelter'){const hut=scene.add.graphics().setDepth(groundDepth(p.y));drawDuckShelter(hut,p.x,p.y);layers.push(bakeStaticWorldArt(hut,{left:p.x-34,right:p.x+34,top:p.y-46,bottom:p.y+14},3));}
   else{drawDuckNest(g,p.x,p.y);}
  }
  // Spawn clings to submerged vegetation in the shallows, rather than a marker on land.
@@ -51,8 +54,6 @@ export function drawEstate(scene:Phaser.Scene,estate:Estate,day:number){
   }
   g.lineStyle(.7,0xafd4c5,.65).lineBetween(x-15,y+8,x-7,y+8).lineBetween(x+10,y+6,x+17,y+6);
  }
- const nest=estate.pond.find(p=>p.kind==='duckNest');
- if(estate.eggs&&nest)for(let i=0;i<Math.min(4,estate.eggs);i++){const x=nest.x-6+(i%2)*9,y=nest.y-5+Math.floor(i/2)*4;g.fillStyle(0x665c40,.35).fillEllipse(x+1,y+2,7,4);g.fillStyle(0xe6dfb9).fillEllipse(x,y,6,8);g.fillStyle(0xfff0d1).fillEllipse(x-1,y-1.5,2,3);}
 
  return g;
 }

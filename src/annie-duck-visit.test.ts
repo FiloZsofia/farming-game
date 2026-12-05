@@ -1,0 +1,10 @@
+import {expect,it,vi} from 'vitest';
+import type Phaser from 'phaser';
+const actors=vi.hoisted(()=>({roots:[] as {x:number;y:number;destroyed?:{x:number;y:number}}[]}));
+vi.mock('./mara-art',()=>({MaraArt:class{root={x:0,y:0,setPosition(x:number,y:number){this.x=x;this.y=y;return this;},setDepth(){return this;},destroy(){Object.assign(this,{destroyed:{x:this.x,y:this.y}});}};constructor(){actors.roots.push(this.root);}paint(){}}}));
+import {AnnieDuckVisit} from './annie-duck-visit';
+import {snapshot} from './storage';
+import {createClock} from './clock';
+import {createGarden} from './gardening';
+import {enableHomestead} from './homestead-migration';
+it('arrives in two steps, then reaches the gate before disappearing even as the actor moves',async()=>{const durations:number[]=[];const scene={tweens:{add(o:{targets:{distance:number};distance:number;duration:number;onUpdate:()=>void;onComplete:()=>void}){durations.push(o.duration);for(const t of [0,.2,.4,.6,.8,1]){o.targets.distance=o.distance*t;o.onUpdate();}o.onComplete();}}};const s=enableHomestead(snapshot({x:250,y:250},createClock(20),createGarden()),true),v=new AnnieDuckVisit(scene as unknown as Phaser.Scene);expect(await v.arrive(s,s.player)).toBe(true);expect(durations[0]).toBeLessThan(300);const root=actors.roots.at(-1)!;expect(Math.hypot(root.x-s.player.x,root.y-s.player.y)).toBeLessThan(60);v.depart(s);await Promise.resolve();expect(root.destroyed!.x).toBeCloseTo(170);expect(root.destroyed!.y).toBeCloseTo(590);});

@@ -16,7 +16,7 @@ export function pondExpansionError(s:Snapshot,after:readonly number[],reshaping=
  for(const bed of s.travel.homestead?.garden.beds??[]){boxes.push({x:bed.area.x-10,y:bed.area.y-10,w:bed.area.w+20,h:bed.area.h+20});if(bed.marker)boxes.push({x:bed.marker.x-36,y:bed.marker.y-34,w:72,h:46});if(bed.irrigation)circles.push({...bed.irrigation,r:20});}
  for(const p of s.travel.homestead?.garden.paths??[])circles.push({...p,r:18});
  for(const t of s.travel.estate.trees)boxes.push({x:t.x-30,y:t.y-85,w:60,h:96});
- for(const p of s.travel.estate.pond)if(p.kind==='duckNest')circles.push({...p,r:23});
+ for(const p of s.travel.estate.pond)if((p.kind==='duckNest'||p.kind==='duckShelter'))circles.push({...p,r:23});
  for(const m of s.travel.crafting?.machines??[])circles.push({...m,r:25});
  for(const c of s.skill.chests?.placed??[])boxes.push({x:c.x-25,y:c.y-22,w:50,h:44});
  if(s.story.birdhouse)circles.push({...s.story.birdhouse,r:25});
@@ -47,7 +47,7 @@ export function settlePondShore(s:Snapshot){
   let lo=0,hi=2;for(let k=0;k<50;k++){const scale=(lo+hi)/2;if(pondArea(shape.map(n=>Math.min(100,n*scale)))<target)lo=scale;else hi=scale;}
   const candidate=shape.map(n=>Math.min(100,n*(lo+hi)/2));
   if(pondExpansionError(s,candidate,true))continue;
-  if(estate.pond.some(p=>p.kind==='duckNest'?!pondShoreAt(p.x,p.y,candidate):pondWaterAt(p.x,p.y,before)&&!pondWaterAt(p.x,p.y,candidate)))continue;
+  if(estate.pond.some(p=>(p.kind==='duckNest'||p.kind==='duckShelter')?!pondShoreAt(p.x,p.y,candidate):pondWaterAt(p.x,p.y,before)&&!pondWaterAt(p.x,p.y,candidate)))continue;
   const next=structuredClone(s);next.travel.estate.pondExpansion=candidate;next.travel.estate.pondSmoothed=true;return next;
  }
  // Keep a valid crowded save intact; retry when its surroundings change.
@@ -58,7 +58,7 @@ export function settlePondShore(s:Snapshot){
 export function pondRefund(s:Snapshot){const paid=s.travel.estate.pondPaid;if(paid)return {...paid};const area=Math.max(0,pondArea(s.travel.estate.pondExpansion??[])-pondArea(foundationOffsets(s.travel.estate))),ratio=area/ORIGINAL_POND_AREA;return {gold:Math.ceil(ratio*1800-1e-8),stone:Math.ceil(ratio*250-1e-8)};}
 export function pondRemovalError(s:Snapshot){
  if(pondArea(s.travel.estate.pondExpansion??[])-pondArea(foundationOffsets(s.travel.estate))<1)return 'Nincs visszabontható tóbővítés.';
- if(s.travel.estate.pond.some(p=>p.kind==='duckNest'?!pondShoreAt(p.x,p.y,foundationOffsets(s.travel.estate)):!pondWaterAt(p.x,p.y,foundationOffsets(s.travel.estate))))return 'Előbb vedd vissza Bontóvassal a bővített részen lévő vízinövényeket és fészket.';
+ if(s.travel.estate.pond.some(p=>(p.kind==='duckNest'||p.kind==='duckShelter')?!pondShoreAt(p.x,p.y,foundationOffsets(s.travel.estate)):!pondWaterAt(p.x,p.y,foundationOffsets(s.travel.estate))))return 'Előbb vedd vissza Bontóvassal a bővített részen lévő vízinövényeket és fészket.';
  const refund=pondRefund(s);if(s.economy.gold+refund.gold>999999||s.clearing.stone+refund.stone>999999)return 'Előbb szabadíts fel helyet a visszajáró goldnak vagy kőnek.';
  return null;
 }

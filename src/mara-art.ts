@@ -4,7 +4,7 @@ import {drawModernVillager,VILLAGER_SCALE} from './modern-npc-art';
 export class MaraArt{
  readonly root:Phaser.GameObjects.Container;deliveryLowering=0;private figure:Phaser.GameObjects.Container;
  private parts:ReturnType<typeof drawModernVillager>;private shears:Phaser.GameObjects.Graphics;
- constructor(scene:Phaser.Scene){this.root=scene.add.container(0,0).setScale(VILLAGER_SCALE);this.figure=scene.add.container(0,0);this.root.add(this.figure);this.parts=drawModernVillager(scene,this.figure,'mara');this.shears=scene.add.graphics();this.parts.leftArm.add(this.shears);this.paint(0,false,false);}
+ constructor(scene:Phaser.Scene,who:'mara'|'annie'='mara'){this.root=scene.add.container(0,0).setScale(VILLAGER_SCALE);this.figure=scene.add.container(0,0);this.root.add(this.figure);this.parts=drawModernVillager(scene,this.figure,who);this.shears=scene.add.graphics();this.parts.leftArm.add(this.shears);this.paint(0,false,false);}
  paint(time:number,walking:boolean,carrying:boolean,pruning=false){
   const p=this.parts,stride=walking?Math.sin(time*11)*2.3:0;
   this.figure.y=this.deliveryLowering*9;p.leftLeg.y=-16+stride-this.deliveryLowering*9;p.rightLeg.y=-16-stride-this.deliveryLowering*9;p.leftLeg.angle=-this.deliveryLowering*25;p.rightLeg.angle=this.deliveryLowering*25;

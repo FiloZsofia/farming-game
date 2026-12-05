@@ -2,6 +2,9 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Kacsabúvó a Kertitó Szaküzletben 170 goldért, egyszeri példánnyal; új kacsapárnak fészek és búvó szükséges. A meglévő párokhoz Annie gyors reggeli látogatással ajándékot hoz, majd a kapuig sétál.
+- A vadkacsák változatos nappali mozdulatokat, tényleges fészek- és menedékhasználatot, esti bevonulást és Samre adott reakciókat kaptak. A fészek és a búvó Bontóvassal áthelyezhető, a pár és a tojások megőrzésével.
+
 - Mara a postaláda mellé, szorosabb csoportba teszi a szénát és takarmányt, távoli sorok helyett. A gyümölcsfák takarását is kerüli, a korábbi rossz lerakásokat tartalmuk megőrzésével rendezi vissza, ha van elég közeli hely.
 
 - Mindhárom roncs hat ponton bontható; az új pontok a jóváhagyott fogaskerék-, rézcső-, ócskavas-, fa- és kőjutalmakat adják. A külön háromnapos újratermelődés a hatodik pont után indul, a régi mentések állapota és megszerzett jutalmai megmaradnak.

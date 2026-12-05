@@ -1,3 +1,6 @@
+import {boundsOffPaths} from './path-clearance';
+import {AnnieDuckVisit} from './annie-duck-visit';
+import {drawDuckShelter} from './duck-shelter-art';
 import {repairStandFeedDrops} from './feed-drop-placement';
 import {RelocationController} from './relocation-controller';
 import {relocationName} from './relocation';
@@ -96,7 +99,7 @@ import {drawResearch,drawWorkshop} from './research-art';
 import {FLOWER_DAYS,WORKSHOP_ORIGIN,inWorkshop,salvageSites,researchMaterials,researchNames,repairNeeds,machineParts,machineInspected,examinedMachineParts,workshopObjects,inspectWorkshop,entranceShutterOpen,workshopLit,remainingWebs,clearCobweb,microscopeReady,workshopEntered,workshopText,shouldDeliverMicroscope,startResearch,plantFlower,flowerAt,advanceResearch,beeAvailable,beeAnchor,observeBee,grantKey,collectSalvage,supplyMaterial,repairMachine,type Research} from './research';
 import {PondLife} from './pond-life';
 import {drawEstate,drawDuck} from './estate-art';
-import {goods,treeKinds,trees,goodNames,goodPrices,extraNames,extraPrices,extras,extraValue,emptyExtras,hasDuckNest,goodReachable,buyGood,placeGood,collectEstate,canCollectEstate,advanceEstate,cutReed,seasons,seasonIndex,seasonDay,type Good,type Extra,type Estate} from './estate';
+import {goods,treeKinds,trees,goodNames,goodPrices,extraNames,extraPrices,extras,extraValue,emptyExtras,hasDuckNest,hasDuckShelter,duckShelterGiftDue,giftDuckShelter,goodReachable,buyGood,placeGood,collectEstate,canCollectEstate,advanceEstate,cutReed,seasons,seasonIndex,seasonDay,type Good,type Extra,type Estate} from './estate';
 import {LeoArt,leoPortrait} from './leo-art';
 import {morningSale,saleRows,displayedBalance,type MorningSale} from './morning-report';
 import {drawShop} from './shop-art';
@@ -194,6 +197,7 @@ class Farm extends Phaser.Scene {
  private leoVisitor:Phaser.GameObjects.Container|null=null;
  private leoStep=0;
  private beeArt:Phaser.GameObjects.Graphics|null=null;
+ private annieDuckVisit:AnnieDuckVisit|null=null;
  private duckLife:DuckLife|null=null;
  private weatherEffects:WeatherEffects|null=null;
  private rainSound=new RainSound();
@@ -422,7 +426,7 @@ class Farm extends Phaser.Scene {
   if(!this.farmName){this.openFarmNaming();return;}
   if(storyEndPending(this.travel)){this.showPreviewEnd();return;}
   if(this.loadRecovered){this.loadRecovered=false;showDialogue('Az előző mentésből folytatjuk.','A legutóbbi mentés hibás volt. Az előző érvényes állapotot sikerült visszaállítani.','MENTÉS HELYREÁLLÍTVA');}
-  else if(this.travel.morning||this.travel.sale||this.travel.estate.duckArrivalPending||standOfferDue(this.travel.homestead?.stand,this.clock.day)){dialogue.close();void this.presentMorning();}
+  else if(this.travel.morning||this.travel.sale||this.travel.estate.duckArrivalPending||this.duckShelterVisitDue()||standOfferDue(this.travel.homestead?.stand,this.clock.day)){dialogue.close();void this.presentMorning();}
   else dialogue.close();
  }
  private showSeedRecall(){const receipt=this.travel.homestead?.seedRecall;if(!receipt)return;showDialogue('Nem használható magok visszaváltása','A jelenlegi játékban nem ültethető magokat kivettük a Készletedből és a tárolóidból. Az árukat goldban jóváírtuk.','FRISSÍTÉS');const panel=document.querySelector<HTMLElement>('#research-panel')!;panel.replaceChildren();panel.hidden=false;for(const item of receipt.items){const row=document.createElement('p');row.textContent=`${(bedKinds as Record<string,{name:string}>)[item.kind]?.name??cropNames[item.kind as Crop]} · ${item.count} db · ${item.gold} gold`;panel.append(row);}const total=document.createElement('strong');total.textContent=`Összesen jóváírva: ${receipt.total} gold`;panel.append(total);dialogue.addEventListener('close',()=>{const next=this.currentSnapshot();if(next.travel.homestead?.seedRecall)next.travel.homestead.seedRecall.seen=true;void this.commitChest(next,()=>this.resumeCurrentFarm());},{once:true});}
@@ -580,14 +584,14 @@ class Farm extends Phaser.Scene {
   if(this.transitioning)return;
   if(this.noahChapter){const next=this.currentSnapshot();next.travel.noah!.endSeen=true;await this.commitChest(next,()=>{this.noahChapter!.state.endSeen=true;dialogue.close();release();});return;}
   const next=this.currentSnapshot();next.travel.storyEndSeen=true;
-  await this.commitChest(next,()=>{dialogue.close();if(this.travel.morning||this.travel.sale||this.travel.estate.duckArrivalPending)void this.presentMorning();});
+  await this.commitChest(next,()=>{dialogue.close();if(this.travel.morning||this.travel.sale||this.travel.estate.duckArrivalPending||this.duckShelterVisitDue())void this.presentMorning();});
  }
  private async saveMorningState(){
   try{await this.saveChecked(this.currentSnapshot());document.querySelector('#save-state')!.textContent='Mentve ebben a böngészőben';}
   catch{this.notice('Az értesítés állapotát nem sikerült menteni. Az aranyad és a reggeli elszámolás megmaradt.');}
  }
  private async presentMorning(){
-  if(this.morningPlaying||(!this.travel.morning&&!this.travel.sale&&!this.travel.estate.duckArrivalPending&&!standOfferDue(this.travel.homestead?.stand,this.clock.day)))return;
+  if(this.morningPlaying||(!this.travel.morning&&!this.travel.sale&&!this.travel.estate.duckArrivalPending&&!this.duckShelterVisitDue()&&!standOfferDue(this.travel.homestead?.stand,this.clock.day)))return;
   this.morningPlaying=true;this.transitioning=true;release();document.querySelector('#app')!.classList.add('morning-playing');
   this.shownGold=this.travel.sale?.beforeGold??this.economy.gold;
   try{
@@ -605,11 +609,21 @@ class Farm extends Phaser.Scene {
     await new Promise<void>(resolve=>dialogue.addEventListener('close',()=>resolve(),{once:true}));
     this.travel.morning=null;await this.saveMorningState();
    }
+   if(this.duckShelterVisitDue())await this.presentDuckShelterGift();
    if(this.travel.estate.duckArrivalPending)await this.presentDuckArrival();
    if(this.travel.sale){await this.presentIncome(this.travel.sale);this.travel.sale=null;await this.saveMorningState();}
    if(standOfferDue(this.travel.homestead?.stand,this.clock.day)){this.transitioning=false;await this.farmMarket?.presentUpgradeOffer();}
    if(quantityTotal(this.orders.mailbox)>0)this.notice('Csomag vár a kapu melletti postaládában.');
   }finally{this.shownGold=null;this.morningStage='none';this.morningPlaying=false;this.transitioning=false;document.querySelector('#app')!.classList.remove('morning-playing');this.lastTick=performance.now();}
+ }
+ private duckShelterVisitDue(){return this.clock.elapsed<60&&duckShelterGiftDue(this.travel.estate);}
+ private async presentDuckShelterGift(){
+  this.morningStage='ducks';this.annieDuckVisit??=new AnnieDuckVisit(this);if(!await this.annieDuckVisit.arrive(this.currentSnapshot(),this.actor))return;
+  const next=this.currentSnapshot(),estate=giftDuckShelter(next.travel.estate);if(!estate){this.annieDuckVisit.depart(next);return;}next.travel.estate=estate;
+  this.transitioning=false;
+  if(!await this.commitChest(next,()=>{})){this.annieDuckVisit.depart(this.currentSnapshot());return;}
+  this.transitioning=true;this.showArrival('fishShop','MENEDÉK A KACSÁKNAK','Hoztam egy kacsabúvót a kis lakóidnak. A száraz tóparton jó helyük lesz benne éjszakára.','A kacsabúvó a Készletedbe került.',{icon:'duckShelter',name:'Kacsabúvó'});
+  await new Promise<void>(resolve=>dialogue.addEventListener('close',()=>resolve(),{once:true}));this.annieDuckVisit.depart(this.currentSnapshot());
  }
  private async presentDuckArrival(){
   const nest=this.travel.estate.pond.find(p=>p.kind==='duckNest');if(!nest)return;
@@ -944,7 +958,7 @@ class Farm extends Phaser.Scene {
  private openTestMap(){
   if(!this.ready||!this.hasFarm||this.choosingFarm||this.naming)return;
   if(dialogue.open&&dialogue.dataset.presentation==='test-map'){dialogue.close();return;}if(dialogue.open||this.choosingFarm||this.naming)return;
-  showDialogue('Térkép','','');dialogue.dataset.presentation='test-map';const panel=document.querySelector<HTMLElement>('#research-panel')!;panel.replaceChildren(createTestMap(this.actor,!!this.noahChapter?.state.upgraded,this.farmName??'Farm',this.travel.homestead?.garden.beds.map(b=>b.area),this.travel.livestock?.pens,this.clearing.expansions));panel.hidden=false;
+  showDialogue('Térkép','','');dialogue.dataset.presentation='test-map';const panel=document.querySelector<HTMLElement>('#research-panel')!;panel.replaceChildren(createTestMap(this.actor,!!this.noahChapter?.state.upgraded,this.farmName??'Farm',this.travel.homestead?.garden.beds.map(b=>b.area),this.travel.livestock?.pens,this.clearing.expansions,this.travel.estate.pond));panel.hidden=false;
  }
  private openStoryArchive(){
   showDialogue('Történet','','');dialogue.dataset.presentation='story';
@@ -1068,8 +1082,8 @@ class Farm extends Phaser.Scene {
   for(const good of goods.filter(k=>shop==='nursery'?treeKinds.includes(k as typeof treeKinds[number]):!treeKinds.includes(k as typeof treeKinds[number]))){
    const card=document.createElement('article');card.className='shop-card';const text=document.createElement('div'),name=document.createElement('strong'),info=document.createElement('p');name.textContent=goodNames[good];
    const spec=treeKinds.includes(good as typeof treeKinds[number])?trees[good as typeof treeKinds[number]]:null;
-   info.textContent=spec?`15 napos növekedés · ${spec.yield} db / ${spec.repeat} nap · ${spec.sale} gold/db`:good==='duckNest'?'A kihelyezéstől 3 nap után két kacsa költözik ide; utána 4 naponta 2–4 tojás · 13 gold/db':good==='goldfish'||good==='carp'?'A tó 3 naponta közös ikraadagot ad.':good==='reed'?'1 vágott nád / 3 nap':'Dekoráció a tó vizén.';
-   text.append(name,info);const buy=document.createElement('button');buy.type='button';buy.dataset.buyGood=good;buy.textContent=`${goodPrices[good]} gold · Megveszem`;buy.disabled=this.economy.gold<goodPrices[good]||this.transitioning||good==='duckNest'&&hasDuckNest(this.travel.estate);buy.addEventListener('click',()=>void this.purchaseGood(shop,good));card.append(goodIcon(good),text,buy);panel.append(card);
+   info.textContent=spec?`15 napos növekedés · ${spec.yield} db / ${spec.repeat} nap · ${spec.sale} gold/db`:good==='duckShelter'?'Éjszakai menedék a kacsapárnak. A száraz tópartra helyezd. A kacsák érkezéséhez fészek és búvó is szükséges.':good==='duckNest'?'A lehelyezett fészek és kacsabúvó mellé 3 nap után két kacsa költözik; utána 4 naponta 2–4 tojás · 13 gold/db':good==='goldfish'||good==='carp'?'A tó 3 naponta közös ikraadagot ad.':good==='reed'?'1 vágott nád / 3 nap':'Dekoráció a tó vizén.';
+   text.append(name,info);const buy=document.createElement('button');buy.type='button';buy.dataset.buyGood=good;buy.textContent=`${goodPrices[good]} gold · Megveszem`;buy.disabled=this.economy.gold<goodPrices[good]||this.transitioning||(good==='duckNest'&&hasDuckNest(this.travel.estate)||good==='duckShelter'&&hasDuckShelter(this.travel.estate));buy.addEventListener('click',()=>void this.purchaseGood(shop,good));card.append(goodIcon(good),text,buy);panel.append(card);
   }
  }
  private async purchaseGood(shop:Shop,good:Good){
@@ -1094,10 +1108,11 @@ class Farm extends Phaser.Scene {
   catch{this.notice('Nem sikerült menteni. A készleted változatlan maradt.');return false;}
   finally{this.transitioning=false;this.lastTick=performance.now();}
  }
+ private estateGoodLand(good:Good,x:number,y:number){return this.estateLand(x,y)&&(good!=='duckShelter'||(x+32<=farmLayout.dock.x||x-32>=farmLayout.dock.x+farmLayout.dock.w||y+12<=farmLayout.dock.y||y-12>=farmLayout.dock.y+farmLayout.dock.h)&&boundsOffPaths({left:x-32,right:x+32,top:y-42,bottom:y+12},farmLayout.paths,3));}
  private async placeEstateGood(){
   if(!this.target||!this.placing||!this.canInteract())return;const x=this.target.x+TILE/2,y=this.target.y+TILE/2,good=this.placing;
   if(!goodReachable(good,this.actor,x,y)||this.actor.y>=600){this.notice(treeKinds.includes(good as typeof treeKinds[number])&&Math.hypot(x-this.actor.x,y-this.actor.y)<18?'Lépj egy kicsit arrébb az ültetés helyétől.':'Sétálj közelebb a kiválasztott farmbeli helyhez.');return;}
-  const next=placeGood(this.travel.estate,good,x,y,this.clock.day,this.estateLand(x,y),this.farmName);
+  const next=placeGood(this.travel.estate,good,x,y,this.clock.day,this.estateGoodLand(good,x,y),this.farmName);
   if(!next){this.notice(treeKinds.includes(good as typeof treeKinds[number])&&seasonIndex(calendarDay(this.clock.day,this.farmName))!==0?'Facsemetét tavasszal ültethetsz.':'Itt nincs megfelelő szabad hely. A halak és tavi növények a vízbe, a fészek a száraz tópartra kerül.');return;}
   if(good==='goldfish'||good==='carp'){
    this.fishThrowPlaying=true;
@@ -1451,7 +1466,7 @@ class Farm extends Phaser.Scene {
 
  private async deliverMicroscope(){
   if(this.microscopeDeliveryPlaying||this.transitioning)return;
-  this.microscopeDeliveryPlaying=true;this.transitioning=true;this.saveRevision++;release();this.bubble.setVisible(false);this.selection.clear();
+  this.microscopeDeliveryPlaying=true;this.transitioning=true;this.saveRevision++;release();this.bubble.setVisible(false);this.selection.clear().setAlpha(1);
   const surface=document.querySelector<HTMLElement>('#game')!;surface.dataset.microscopeDelivery='playing';
   try{
    const pending=this.currentSnapshot();pending.player={x:293,y:HOME_ORIGIN+480};pending.travel.homeVisited=true;
@@ -1476,7 +1491,7 @@ class Farm extends Phaser.Scene {
  }
  private updateResearchLife(dt:number){
   const r=this.travel.research;
-  if(!this.duckLife)this.duckLife=new DuckLife(this);this.duckLife.update(this.travel.estate,this.clock.elapsed,p=>this.travel.estate.trees.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<24)||this.travel.crafting?.machines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<25)||this.skill.chests?.placed.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<26)||[...this.garden.plots.keys()].some(key=>{const [x,y]=key.split(',').map(Number);return Math.abs(x+TILE/2-p.x)<TILE/2+8&&Math.abs(y+TILE/2-p.y)<TILE/2+8;}));
+  if(!this.duckLife)this.duckLife=new DuckLife(this);this.duckLife.update(this.travel.estate,this.clock.elapsed,p=>this.travel.estate.trees.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<24)||this.travel.crafting?.machines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<25)||this.skill.chests?.placed.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<26)||this.travel.homestead?.garden.beds.some(b=>p.x>b.area.x-6&&p.x<b.area.x+b.area.w+6&&p.y>b.area.y-6&&p.y<b.area.y+b.area.h+6)||[...this.garden.plots.keys()].some(key=>{const [x,y]=key.split(',').map(Number);return Math.abs(x+TILE/2-p.x)<TILE/2+8&&Math.abs(y+TILE/2-p.y)<TILE/2+8;}),this.actor,movementInput.running,this.clock.day,this.duckForageSpot(),this.travel.homestead?.garden.beds,this.canInteract());
   if(this.clock.day>=1&&!r.gifted&&this.story.giftReceived&&this.clock.elapsed<360){
    if(!this.leoVisitor){this.leoVisitor=this.add.container(170,510).setDepth(96);this.leoVisitor.add(this.add.ellipse(0,0,23,7,0x35442e,.25));this.leoVisitor.add(new LeoArt(this).root);this.leoStep=0;const zone=this.add.zone(0,-22,30,54).setInteractive({useHandCursor:true});zone.on('pointerdown',()=>void this.receiveFlowers());this.leoVisitor.add(zone);}
    const route=[[168,500],[207,404],[249,328],[296,275]],point=route[this.leoStep];if(point){const dx=point[0]-this.leoVisitor.x,dy=point[1]-this.leoVisitor.y,d=Math.hypot(dx,dy);if(d<2)this.leoStep++;else{this.leoVisitor.x+=dx/d*Math.min(d,dt*56);this.leoVisitor.y+=dy/d*Math.min(d,dt*56);}}else if(this.researchNearby()==='leo-visit')void this.receiveFlowers();
@@ -1485,6 +1500,7 @@ class Farm extends Phaser.Scene {
   if(anchor&&beeAvailable(r,this.clock.day,this.clock.elapsed)){const t=this.clock.elapsed,x=anchor.x+Math.sin(t*2)*5,y=anchor.y-12+Math.cos(t*3)*2,g=this.beeArt;g.fillStyle(0xcbdede,.7).fillEllipse(x-2,y-3,5,3).fillEllipse(x+2,y-3,5,3);g.fillStyle(0xa26939).fillEllipse(x,y,7,5);g.fillStyle(0x3c3b30).fillCircle(x+3,y-1,2);g.lineStyle(.7,0x443c31).lineBetween(x-1,y-2,x-1,y+2);}
  }
 
+ private duckForageSpot(){const nest=this.travel.estate.pond.find(p=>p.kind==='duckNest');if(!nest)return undefined;let best:{x:number;y:number}|undefined,distance=150;for(const b of this.travel.homestead?.garden.beds??[]){const x=Math.max(b.area.x-18,Math.min(b.area.x+b.area.w+18,nest.x)),y=Math.max(b.area.y-18,Math.min(b.area.y+b.area.h+18,nest.y)),d=Math.hypot(x-nest.x,y-nest.y);if(d<distance){distance=d;best={x,y};}}return best;}
  private redrawScenery(){this.villageScenery?.clipFarm(this.clearing.expansions);if(this.actor){const cleaned=this.currentSnapshot();if(clearWeedsUnderPlacedObjects(cleaned))this.clearing=cleaned.clearing;}const pondKey=JSON.stringify([this.travel.estate.pondExpansion??[],this.clearing.expansions??[],this.travel.homestead?marketFenceGapFor(this.travel.homestead.stand):null]);if(this.scenery&&pondKey!==this.sceneryPondKey){this.scenery.destroy();this.scenery=null;}this.sceneryPondKey=pondKey;this.redrawCrafting();this.redrawJunk();this.redrawForest();this.drawChests();this.homeLight?.destroy();this.homeLight=new HomeLight(this);this.homeArt?.destroy();this.homeArt=drawHome(this,this.travel.research.microscopeDelivered===true);this.houseExterior?.destroy();this.houseExterior=new HouseExterior(this,false);this.workshopExterior?.destroy();this.workshopExterior=new WorkshopExterior(this,false);this.redrawResearch();this.estateArt?.destroy();this.estateArt=drawEstate(this,this.travel.estate,this.clock.day);if(this.scenery)this.scenery.redraw(this.clearing,this.garden,this.story.birdhouse);else this.scenery=drawFarm(this,this.clearing,this.garden,this.story.birdhouse,false,!this.travel.homestead,this.travel.homestead?marketFenceGapFor(this.travel.homestead.stand):undefined,!this.travel.homestead);this.villageForage?.destroy();this.villageForage=drawForage(this,this.travel.picked,this.clock.day,this.travel.weatherSeed??0);}
  private salvageRewardPop(x:number,y:number,materials:JunkReward){
   const camera=this.cameras.main,z=camera.zoom,pop=document.createElement('div');pop.className='harvest-pop salvage-reward';pop.setAttribute('role','status');
@@ -1555,7 +1571,7 @@ class Farm extends Phaser.Scene {
   if(flowerAt(this.travel.research,this.target)&&this.tool!=='water'){this.notice('Így marad meg a vadméhek virágos kertje. Öntözd a virágokat.');return;}
   const salvage=salvageSites.find(s=>s.kind==='copper'&&!this.travel.research.picked.includes(s.id)&&Math.hypot(s.x-this.target!.x-TILE/2,s.y-this.target!.y-TILE/2)<23);if(salvage){void this.gatherSalvage(salvage.id);return;}
   if((this.tool==='hand'||this.tool==='harvest')&&canCollectEstate(this.travel.estate,this.actor.x,this.actor.y)){void this.gatherEstate();return;}
-  if(this.travel.estate.trees.some(t=>Math.hypot(this.target!.x+TILE/2-t.x,this.target!.y+TILE/2-t.y)<24)||this.travel.estate.pond.some(p=>p.kind==='duckNest'&&Math.hypot(this.target!.x+TILE/2-p.x,this.target!.y+TILE/2-p.y)<24)){this.notice('Itt már egy fa vagy fészek áll.');return;}
+  if(this.travel.estate.trees.some(t=>Math.hypot(this.target!.x+TILE/2-t.x,this.target!.y+TILE/2-t.y)<24)||this.travel.estate.pond.some(p=>(p.kind==='duckNest'||p.kind==='duckShelter')&&Math.hypot(this.target!.x+TILE/2-p.x,this.target!.y+TILE/2-p.y)<24)){this.notice('Itt már egy fa vagy fészek áll.');return;}
   if(this.tool==='birdhouse'){void this.placeBirdhouse();return;}
   if(this.story.birdhouse&&Math.hypot(this.target.x+TILE/2-this.story.birdhouse.x,this.target.y+TILE/2-this.story.birdhouse.y)<25){this.notice('A madárodút Bontóvassal helyezheted át.');return;}
   const item=debrisAt(this.clearing,this.garden,this.target.x+TILE/2,this.target.y+TILE/2);
@@ -1826,7 +1842,7 @@ class Farm extends Phaser.Scene {
   if(this.noahChapter){const t=this.noahChapter;t.forest.update(Math.min(seconds,.05),this.actor,t.state,this.jumpRemaining>0,()=>{this.hurtNoah();},point=>this.sinkNoah(point),this.clock.day,nightOpacity(this.clock),this.currentWeather()==='sunny');if(inNoahSouth(this.actor.x,this.actor.y)){this.avatar.equip('stick');const health=this.travel.forest?.health??5;const hud=document.querySelector<HTMLElement>('#forest-health')!;hud.hidden=false;hud.textContent='♥'.repeat(health)+'♡'.repeat(5-health);}}
   if(this.transitioning||this.actor.x!==before.x||this.actor.y!==before.y)return;
   const logPose=this.noahChapter?.forest.logPose??{sway:0,sink:0};this.body.setX(logPose.sway).setY(-height+logPose.sink);surface.dataset.noahLogSway=String(logPose.sway);surface.dataset.noahLogSink=String(logPose.sink);
-  const next=move(before.x,before.y,dx,dy,seconds,movementSpeed(this.jumpRemaining>0,movementInput.running),(x,y)=>expansionBlocksMove({x,y},before,this.clearing.expansions)||(this.gardenController?.blocks(x,y,before)??false)||(this.livestock?.blocks(x,y,before)??false)||(this.farmMarket?.blocks(x,y)??false)||(!this.noahChapter?.state.upgraded&&closedSouthEntry(x,y,before))||this.skill.chests?.placed.some(c=>{const d=((x-c.x)/23)**2+((y-c.y)/15)**2,old=((before.x-c.x)/23)**2+((before.y-c.y)/15)**2;return d<1&&(old>=1||d<=old);})||this.forestCombat?.blocks(x,y,this.travel.forest??createForest())||(!junkBlocks(this.clearing,before.x,before.y)&&junkBlocks(this.clearing,x,y))||this.travel.crafting?.machines.some(m=>Math.hypot(m.x-x,m.y-y)<11&&Math.hypot(m.x-before.x,m.y-before.y)>=11)||rockBlocked(x,y)||this.travel.estate.trees.some(t=>circleBlocksMove({x,y},before,t,12))||this.travel.estate.pond.some(p=>p.kind==='duckNest'&&circleBlocksMove({x,y},before,p,12)),(x,y)=>this.noahChapter?(southBlocked(x,y,this.noahChapter.state)??worldBlocked(x,y,this.travel.estate.pondExpansion,this.farmArea,false)):worldBlocked(x,y,this.travel.estate.pondExpansion,this.farmArea,false));this.actor.setPosition(next.x,next.y);
+  const next=move(before.x,before.y,dx,dy,seconds,movementSpeed(this.jumpRemaining>0,movementInput.running),(x,y)=>expansionBlocksMove({x,y},before,this.clearing.expansions)||(this.gardenController?.blocks(x,y,before)??false)||(this.livestock?.blocks(x,y,before)??false)||(this.farmMarket?.blocks(x,y)??false)||(!this.noahChapter?.state.upgraded&&closedSouthEntry(x,y,before))||this.skill.chests?.placed.some(c=>{const d=((x-c.x)/23)**2+((y-c.y)/15)**2,old=((before.x-c.x)/23)**2+((before.y-c.y)/15)**2;return d<1&&(old>=1||d<=old);})||this.forestCombat?.blocks(x,y,this.travel.forest??createForest())||(!junkBlocks(this.clearing,before.x,before.y)&&junkBlocks(this.clearing,x,y))||this.travel.crafting?.machines.some(m=>Math.hypot(m.x-x,m.y-y)<11&&Math.hypot(m.x-before.x,m.y-before.y)>=11)||rockBlocked(x,y)||this.travel.estate.trees.some(t=>circleBlocksMove({x,y},before,t,12))||this.travel.estate.pond.some(p=>(p.kind==='duckNest'||p.kind==='duckShelter')&&circleBlocksMove({x,y},before,p,p.kind==='duckShelter'?25:12)),(x,y)=>this.noahChapter?(southBlocked(x,y,this.noahChapter.state)??worldBlocked(x,y,this.travel.estate.pondExpansion,this.farmArea,false)):worldBlocked(x,y,this.travel.estate.pondExpansion,this.farmArea,false));this.actor.setPosition(next.x,next.y);
   surface.dataset.cleared=String(Object.keys(this.clearing.removed).length);surface.dataset.wood=String(this.clearing.wood);surface.dataset.stone=String(this.clearing.stone);surface.dataset.running=String(movementInput.running);surface.dataset.jumpHeight=String(height);
   const insideShop=shopAt(next.y);
   this.actor.setAlpha(inWorkshop(this.actor.y)&&!this.travel.research.shutter&&!entranceShutterOpen(this.travel.research)?.3:1);this.updateLocation();
@@ -1834,18 +1850,19 @@ class Farm extends Phaser.Scene {
   if(dx)this.facing=dx>0?1:-1;
   if(dx||dy){this.direction={x:dx,y:dy};this.aimAhead();}
   if(!this.target)this.aimAhead();
-  this.selection.clear();
+  this.selection.clear().setAlpha(1);
   if(this.target&&!this.gardenController?.ownsPreview){
     const debris=debrisAt(this.clearing,this.garden,this.target.x+TILE/2,this.target.y+TILE/2);
-    const valid=this.placing?goodReachable(this.placing,this.actor,this.target.x+TILE/2,this.target.y+TILE/2)&&Boolean(placeGood(this.travel.estate,this.placing,this.target.x+TILE/2,this.target.y+TILE/2,this.clock.day,this.estateLand(this.target.x+TILE/2,this.target.y+TILE/2),this.farmName)):this.tool==='birdhouse'?this.canPlaceBirdhouse(this.target.x+TILE/2,this.target.y+TILE/2):debris?Math.hypot(this.actor.x-debris.x,this.actor.y-debris.y)<=44:cultivable(this.target)&&reachable(this.target,this.actor);
+    const valid=this.placing?goodReachable(this.placing,this.actor,this.target.x+TILE/2,this.target.y+TILE/2)&&Boolean(placeGood(this.travel.estate,this.placing,this.target.x+TILE/2,this.target.y+TILE/2,this.clock.day,this.estateGoodLand(this.placing,this.target.x+TILE/2,this.target.y+TILE/2),this.farmName)):this.tool==='birdhouse'?this.canPlaceBirdhouse(this.target.x+TILE/2,this.target.y+TILE/2):debris?Math.hypot(this.actor.x-debris.x,this.actor.y-debris.y)<=44:cultivable(this.target)&&reachable(this.target,this.actor);
     const plot=this.garden.plots.get(`${this.target.x},${this.target.y}`);
     const fallen=this.travel.fallenFruit?.some(p=>Math.hypot(p.x-this.target!.x-TILE/2,p.y-this.target!.y-TILE/2)<20);
-    const hint=document.querySelector<HTMLElement>('#crop-hint')!;hint.textContent=this.placing?`${goodNames[this.placing]} · válassz közeli ${treeKinds.includes(this.placing as typeof treeKinds[number])?'szabad földet':this.placing==='duckNest'?'tópartot':'vizet'} · kattintás / F`:this.tool==='birdhouse'?'Madárodú · kattints egy közeli, szabad helyre':fallen?'Hullott gyümölcs · Gyűjtés':debris?`${debrisNames[debris.kind]} · ${'Gyűjtés (3)'} · F / kattintás`:plot?.crop?`${cropNames[plot.crop]} · ${plot.fruitSet===false?'Nem kötődött termés':plot.fruitAftermath==='fallen'?'Lehullott termés':isRipe(plot)?(plot.ripeDays===2?'Túlérett · Betakarítható':'Betakarítható'):`${plot.growth}/${growthTarget(plot)} nap`}${isRipe(plot)?'':` · ${plot.watered?'öntözve':'öntözést kér'}`}`:'';
+    const hint=document.querySelector<HTMLElement>('#crop-hint')!;hint.textContent=this.placing?`${goodNames[this.placing]} · válassz közeli ${treeKinds.includes(this.placing as typeof treeKinds[number])?'szabad földet':(this.placing==='duckNest'||this.placing==='duckShelter')?'száraz tópartot':'vizet'} · kattintás / F`:this.tool==='birdhouse'?'Madárodú · kattints egy közeli, szabad helyre':fallen?'Hullott gyümölcs · Gyűjtés':debris?`${debrisNames[debris.kind]} · ${'Gyűjtés (3)'} · F / kattintás`:plot?.crop?`${cropNames[plot.crop]} · ${plot.fruitSet===false?'Nem kötődött termés':plot.fruitAftermath==='fallen'?'Lehullott termés':isRipe(plot)?(plot.ripeDays===2?'Túlérett · Betakarítható':'Betakarítható'):`${plot.growth}/${growthTarget(plot)} nap`}${isRipe(plot)?'':` · ${plot.watered?'öntözve':'öntözést kér'}`}`:'';
+    if(this.placing==='duckShelter'){this.selection.setAlpha(.75);drawDuckShelter(this.selection,this.target.x+TILE/2,this.target.y+TILE/2);}else this.selection.setAlpha(1);
     this.selection.lineStyle(1,valid?0xf1df9e:0xd69077,1).strokeRect(this.target.x,this.target.y,TILE,TILE);
     this.selection.fillStyle(valid?0xf1df9e:0xd69077,.12).fillRect(this.target.x,this.target.y,TILE,TILE);
   }
   if(this.tool==='chest'&&this.target&&!this.gardenController?.ownsPreview){const p={x:this.target.x+TILE/2,y:this.target.y+TILE/2},valid=this.canPlaceChest(p);this.selection.clear().lineStyle(2,valid?0xe7d28b:0xc97660).strokeRoundedRect(p.x-17,p.y-20,34,27,3);}
-  if(this.tool!=='chest'&&(outsideFarm(next.y)||inWorkshop(next.y)||inHome(next.y))){this.selection.clear();document.querySelector('#crop-hint')!.textContent='';}
+  if(this.tool!=='chest'&&(outsideFarm(next.y)||inWorkshop(next.y)||inHome(next.y))){this.selection.clear().setAlpha(1);document.querySelector('#crop-hint')!.textContent='';}
   if(this.time.now>this.feedbackUntil){const feedback=document.querySelector<HTMLElement>('#feedback')!;feedback.textContent=inHome(next.y)?'Otthon':inWorkshop(next.y)?'Lépj közel a tárgyakhoz · E / F / buborék':insideShop?'Kijárat az ajtónál · E / koppintás':outsideFarm(next.y)?'Északra: a farm · Space: ugrás · Shift: futás':'Kattints közeli földre · F: művelet · Space: ugrás · Shift: futás';delete feedback.dataset.result;feedback.classList.remove('notice');}
 
   const walking=next.x!==before.x||next.y!==before.y;

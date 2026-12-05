@@ -135,7 +135,7 @@ export function farmAnimalWalk(s:Snapshot,start:P,end:P,blockedWorld:(x:number,y
   if(p.x<minX||p.x>maxX||p.y<minY||p.y>maxY||blockedWorld(p.x,p.y)||solid.some(b=>p.x+5>b.x&&p.x-5<b.x+b.w&&p.y+5>b.y&&p.y-5<b.y+b.h))return false;
   if(pens.some(pen=>{const b=movedAnimalBox(pen.housing??'coop',pen.coop);return p.x>b.x-3&&p.x<b.x+b.w+3&&p.y>b.y-3&&p.y<b.y+b.h+3;}))return false;
   if(p.x>marketStand.left-8&&p.x<marketStand.right+8&&p.y>marketStand.top-5&&p.y<marketStand.bottom+5)return false;
-  if(s.travel.estate.trees.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<14)||s.travel.crafting?.machines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<18)||s.skill.chests?.placed.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<22))return false;
+  if(s.travel.estate.pond.some(q=>(q.kind==='duckShelter'||q.kind==='duckNest')&&Math.hypot(q.x-p.x,q.y-p.y)<(q.kind==='duckShelter'?28:18))||s.travel.estate.trees.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<14)||s.travel.crafting?.machines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<18)||s.skill.chests?.placed.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<22))return false;
   if(s.travel.homestead?.garden.beds.some(b=>b.state.prepared&&p.x>b.area.x-3&&p.x<b.area.x+b.area.w+3&&p.y>b.area.y-3&&p.y<b.area.y+b.area.h+3))return false;
   return !pens.some(old=>{const pen=targetPen?.id===old.id?targetPen:old;if(!pen.boundary.length)return false;const gate=gatePoint(pen);if(gate&&Math.hypot(p.x-gate.x,p.y-gate.y)<20&&pen.id===targetPen?.id)return false;return inAnimalPolygon(p,pen.boundary);});
  };
