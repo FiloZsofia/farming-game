@@ -16,6 +16,11 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
    poly([-16,-45,9,-49,27,-35,26,1,-17,0],0x826348);poly([-14,-43,8,-46,21,-34,20,-2,-13,-3],0xa08257);poly([-10,-41,6,-43,17,-33,-10,-30],0x3c514a);poly([-8,-39,2,-40,-8,-32],0x8fa69b);line(7,-42,15,-34,0xc6b98f);line(-15,-45,10,-49,0xc2a070,3);line(11,-45,26,-33,0x6b5640,3);rect(-8,-23,21,18,0x91634b);line(-5,-21,10,-22,0xc3946a);rect(8,-15,4,2,0xd8c391);
    poly([-58,-21,-27,-28,-15,-18,-18,1,-57,-1],0x657a55);poly([-55,-19,-29,-25,-21,-18,-28,-11,-54,-10],0x8e9a68);poly([-49,-11,-30,-13,-24,-3,-51,-3],0x3e4c3d);for(let i=0;i<4;i++)line(-48+i*5,-10,-46+i*5,-2,0x979d81,2);line(-26,-21,-20,-7,0x74654d,3);oval(-52,-16,7,6,0xc4b58d);line(-56,1,-61,7,0x8e7957,4);
    rect(27,-8,38,8,0x73543b);for(let i=0;i<4;i++){line(28,-8+i*2,62,-7+i*2,0xae8a57);rect(31+i*8,-9,2,8,0x5c604b);}line(24,-16,62,-12,0x7b6346,3);line(24,-18,24,0,0x8d7853,3);line(62,-13,63,1,0x8d7853,3);
+   // Sunlit folded metal and a darker return face give the cab actual thickness.
+   poly([-16,-45,9,-49,12,-46,-13,-42],0xd0b47d);poly([21,-34,27,-35,26,1,20,-2],0x69543e);poly([-13,-29,16,-30,15,-26,-12,-25],0xb29b69);poly([-7,-22,11,-22,10,-8,-6,-8],0x9e7756);line(-6,-19,-6,-10,0xc0a074,.7);line(-5,-6,12,-6,0x514b38,.9);
+   poly([-55,-19,-29,-25,-25,-23,-51,-17],0xb4b582);poly([-58,-21,-55,-19,-54,-2,-58,-3],0x52654b);line(-53,-14,-47,-15,0xd1c79a,.8);line(-33,-23,-29,-22,0xd1c79a,.7);
+   oval(-52,-16,5.3,4.2,0xe4d2a3);oval(-53,-16.5,2,2.4,0xf2e5bc);line(-56,0,-52,1,0xc2ac7e,1);
+   poly([28,-8,64,-6,64,-2,28,-4],0xbe985f);poly([28,-4,64,-2,64,1,28,-1],0x5c4934);line(30,-7,43,-6,0xe1bb80,.65);line(47,-6,60,-5,0xe1bb80,.65);
    // Door seams, chipped enamel, exposed engine and bed hardware.
    line(-12,-27,-12,-5,0x594e39,.8);line(-12,-5,16,-4,0x594e39,.8);line(16,-28,16,-8,0xc1a478,.8);rect(6,-18,6,2,0x4b5143);line(7,-18,11,-18,0xd8c49b,.7);bolt(-10,-25);bolt(15,-6);
    poly([-9,-40,4,-42,10,-36,-3,-34],0x6a8a7f);line(-7,-38,-2,-39,0xb7cbb2,.8);line(5,-41,2,-37,0x3c514a,.6);line(2,-37,6,-34,0x3c514a,.6);
@@ -28,6 +33,10 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
    wheel(-35,8,14);wheel(43,-22,14);poly([-60,-27,48,-18,59,17,-50,11],0x78573d);poly([-55,-23,44,-15,52,11,-47,6],0xa08052);
    for(let i=0;i<6;i++){const x=-46+i*15;line(x,-21,x+8,8,0x674e37,2);line(x+3,-19,x+9,5,0xc3a174);}
    line(-60,-27,48,-18,0x58614f,5);line(-50,11,59,17,0x58614f,5);line(-60,-27,-50,11,0x8b9277,3);line(48,-18,59,17,0x8b9277,3);line(-40,-24,45,14,0x615842,4);line(-38,-24,47,12,0xa79b70);line(56,9,76,21,0x777960,4);oval(77,22,10,7,0x4a5244);oval(77,22,5,3,0x9c9b7c);rect(-53,-16,11,3,0x5c5340);rect(25,2,17,4,0x6d4e3a);
+   // Thick lower frame, separated planks and a splintered edge.
+   poly([-50,11,59,17,58,21,-50,15],0x3c4d40);line(-49,11,56,17,0xa0aa80,.85);poly([-60,-27,-55,-23,-47,6,-50,11],0x60715a);
+   for(let i=0;i<6;i++){const x=-46+i*15;poly([x,-20,x+9,-19,x+16,8,x+9,7],i%2?0xb4915d:0x9a784e);line(x+1,-19,x+8,5,0xd8b37b,.75);line(x+9,-18,x+15,7,0x614d34,.7);}
+   poly([-13,-12,-7,-13,-4,-7,-7,-8,-4,-2,-9,-3],0x4a4b33);line(-12,-11,-10,-6,0xd4ac70,.6);
    // Weathered boards, steel corner plates and an articulated tow coupling.
    for(let i=0;i<6;i++){const x=-46+i*15;line(x+5,-15,x+8,-2,0x6e5739,.65);line(x+7,1,x+8,5,0xe0bd83,.65);oval(x+5,-8,2,4,0x7c603e);line(x+5,-9,x+5,-7,0xd0ac72,.5);}
    for(const [x,y]of [[-57,-24],[45,-16],[-48,8],[54,13]]){poly([x-3,y-3,x+4,y-2,x+4,y+3,x-2,y+2],0x6e7c68);bolt(x,y);}
@@ -36,6 +45,10 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
   }else{
    // A sloping tabletop, snapped leg, rusty vice and collapsed tool drawer.
    line(-43,-20,-47,20,0x73543a,9);line(43,-15,36,17,0x73543a,9);line(-44,10,36,8,0x92744d,5);line(-43,-15,34,10,0x756342,4);poly([-62,-32,54,-24,61,-11,-58,-18],0x604d36);poly([-59,-33,54,-25,58,-17,-55,-23],0xb08a55);for(let i=0;i<4;i++)line(-51,-30+i*2,50,-23+i*2,0xd0aa71);poly([-14,-28,-5,-27,-10,-20,-20,-21],0x725337);rect(22,-36,19,12,0x687368);rect(28,-41,8,8,0x8f9780);line(19,-32,45,-30,0xb4b493,3);line(33,-35,35,-20,0x4c584b,3);oval(46,-30,5,5,0x8f8969);poly([-34,-12,-6,-8,-10,14,-39,9],0x8d6d46);line(-35,-9,-11,-5,0xc4a171);rect(-29,-3,8,3,0x4c5746);line(-1,-12,7,7,0x7b8270,3);oval(1,-10,9,6,0xa6a68a);line(10,-8,18,6,0x98794e,3);rect(15,-12,7,5,0xa0aa95);
+   // Thick table edge and shaded side faces, with an open, skewed drawer.
+   poly([-58,-18,61,-11,60,-7,-56,-14],0x493d2d);line(-56,-18,57,-11,0xd3ab72,.85);poly([-47,-16,-43,-15,-47,20,-51,18],0x59462f);poly([39,-12,45,-11,39,16,35,17],0x4e432f);
+   poly([-34,-12,-6,-8,-10,-4,-35,-8],0xd0a36b);poly([-35,-8,-10,-4,-12,7,-37,3],0x4e4431);poly([-35,1,-11,5,-10,14,-39,9],0x96734a);line(-35,3,-14,7,0xb99863,.7);
+   poly([23,-36,40,-35,42,-30,25,-31],0xc1c5a5);poly([39,-34,42,-33,41,-24,38,-25],0x46584b);line(25,-35,37,-34,0xe0dcba,.7);
    // End grain, mortise joints, a screw vice and worn drawer fittings.
    for(let i=0;i<3;i++){line(-56,-28+i*2,-26,-26+i*2,0x6f5336,.55);line(-21,-26+i*2,10,-24+i*2,0x8a663f,.55);line(14,-24+i*2,48,-22+i*2,0xe0ba7e,.6);}
    oval(-39,-27,6,2,0x7d5c39);oval(-39,-27,3,1,0xd1a66b);line(-40,-26,-32,-25,0x775332,.5);
@@ -46,7 +59,25 @@ export function drawJunkSites(scene:Phaser.Scene,clearing:Clearing,day:number){
    line(0,-6,5,3,0xd4d2aa,.6);oval(1,-10,4,2,0x455a4c);line(13,-6,17,2,0xd1ad71,.7);
   }
   // Loose boards, fittings and brick ballast are removed part by part; the ruin remains.
-  for(let part=0;part<6;part++){if(part<4&&part<progress.part)continue;const offsets=[[-34,6],[0,8],[32,8],[-30,-12],[3,-10],[35,-10]], [x,y]=offsets[part];if(part===2||part===5){for(let i=0;i<4;i++){const xx=x+(i%2)*10-7,yy=y+Math.floor(i/2)*5;poly([xx-5,yy-3,xx+5,yy-2,xx+6,yy+3,xx-5,yy+3],i%2?0xb09d7b:0x9d8768);line(xx-4,yy-2,xx+3,yy-1,0xd5c4a0);poly([xx-4,yy,xx+3,yy+1,xx+5,yy+3,xx-4,yy+3],0x8c795e);line(xx+1,yy-1,xx+2,yy+1,0xbfb08c,.6);}}else{for(let i=0;i<2;i++){line(x-15,y+i*4,x+13,y-3+i*4,0x987044,4);line(x-13,y-1+i*4,x+11,y-4+i*4,0xd0a66e);line(x-11,y+1+i*4,x-2,y+i*4,0x6a5135,.55);line(x+2,y-1+i*4,x+8,y-2+i*4,0xe0b57c,.55);oval(x-8,y+i*4,1.5,1.5,0x525a49);oval(x+9,y-2+i*4,1,1,0x525a49);}rect(x+7,y-1,7,4,0x7f8a78);line(x+6,y,x+11,y-4,0xb8b495,2);}}
+  for(let part=0;part<6;part++){
+   if(part<4&&part<progress.part)continue;
+   const offsets=[[-34,6],[0,8],[32,8],[-30,-12],[3,-10],[35,-10]], [x,y]=offsets[part];
+   if(part===2||part===5){
+    for(let i=0;i<4;i++){const xx=x+(i%2)*10-7,yy=y+Math.floor(i/2)*5,k=(part+i)%3;
+     poly([xx-5,yy-2,xx+2,yy-4,xx+5,yy-1,xx+6,yy+3,xx-3,yy+4,xx-6,yy+1],k===0?0xb6a17b:k===1?0x9b8c70:0xc2af8c);
+     poly([xx-6,yy+1,xx+2,yy+1,xx+5,yy-1,xx+6,yy+3,xx-3,yy+4],0x88785e);line(xx-4,yy-2,xx+1,yy-3,0xe0cba3,.65);line(xx+1,yy-1,xx+2,yy+1,0x71674f,.5);
+    }
+   }else{
+    const tilt=part%2?-1:1;
+    for(let i=0;i<2;i++){const xx=x+(i?2:-2),yy=y+i*5,dy=tilt*(i?3:-2),wood=(part+i)%2?0xa17a4c:0xb38a55;
+     poly([xx-16,yy-1,xx+13,yy+dy-2,xx+12,yy+dy+3,xx-15,yy+4],0x594831);
+     poly([xx-16,yy-3,xx+13,yy+dy-4,xx+10,yy+dy-1,xx+13,yy+dy+1,xx-15,yy+2],wood);
+     line(xx-14,yy-3,xx+10,yy+dy-4,0xe0b57c,.8);line(xx-11,yy,xx-2,yy+dy*.4-1,0x775533,.6);line(xx+2,yy+dy*.5-1,xx+7,yy+dy-2,0xc99e68,.6);
+     oval(xx-8,yy-1,2.8,1.3,0x785735);line(xx-9,yy-1,xx-7,yy-1,0xc8a16c,.45);bolt(xx-12,yy-1);line(xx+5,yy-2,xx+5,yy-5,0x5b6250,.65);
+    }
+    poly([x+7,y-2,x+13,y-3,x+14,y+2,x+8,y+3],0x687966);line(x+8,y-2,x+12,y-3,0xb8bca0,.7);bolt(x+10,y);line(x+5,y,x+8,y-4,0xa4ad91,1.2);
+   }
+  }
   if(progress.part<4){const target=junkWorkPoint(clearing,site.id,day),x=(target.x-p.x)/scale,y=(target.y-p.y)/scale;g.lineStyle(1.3,0xf3d88b,.8).strokeRoundedRect(p.x+x-20,p.y+y-9,40,20,4);g.fillStyle(0xf1d78b,.09).fillRoundedRect(p.x+x-20,p.y+y-9,40,20,4);markers.push({x:target.x,y:target.y,hits:progress.hits});}g.restore();bakeStaticWorldArt(g,{left:p.x-130,right:p.x+145,top:p.y-90,bottom:p.y+70},4);
  }
  return root;

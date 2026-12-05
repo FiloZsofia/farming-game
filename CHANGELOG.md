@@ -2,6 +2,8 @@
 
 ## Javítások a 0.3.0 után — verzióemelés nélkül
 
+- Újabb roncsfinomítás: térbeli lemez- és deszkaperemek, árnyékos oldalak, nyitott munkapadfiók, változatosabb hasadt deszkák és szabálytalan kövek.
+
 - Részletesebb roncsrajzok: bordázott gumik és kerékcsavarok, ajtóillesztések, motoralkatrészek, kopott festék, faerezet, sarokvasak, vonófej, munkapadsatu és fiókszerelvények.
 
 - A roncsok négyszeres felbontású gyorsítótárazott rajzot kapnak, hogy nagyításkor is megmaradjanak a részleteik. Az automata tyúkitató bolti leírásából kikerült a „Tyúkoknak.” mondat.

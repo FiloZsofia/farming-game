@@ -2179,3 +2179,8 @@ A járműroncs, utánfutó és munkapad négyszeres felbontású gyorsítótára
 ### Roncsok anyagai és szerkezeti részletei — 2026-12-05
 
 A járműroncs bordázott gumikat, kerékcsavarokat, ajtóhézagokat, kilincset, sérült ablakot, kipufogót és látható motoralkatrészeket kap. Az utánfutó deszkáin faerezet és göcsök, a sarkokon csavarozott vasalat, a vonófejen kapcsolószerkezet látszik. A munkapadon a faanyag, lábillesztések, sérült lábvég, fiók és csavarorsós satu részletesebb. A kopás és rozsdafoltok az anyagokat különítik el. Minden részlet a meglévő egyszeri gyorsítótárazásba kerül; méret, bontás, jutalom és akadályterület változatlan.
+
+
+### Roncsok térbelisége és változatosabb törmeléke — 2026-12-05
+
+A kabin és motorburkolat világos hajtott peremet, árnyékos oldalfelületet, a plató vastag deszkaélt kap. Az utánfutón különválik a keret és a kopott pallók, hasadt deszka látszik. A munkapad lapja és lábai oldalfelülettel rendelkeznek, ferde nyitott fiókja belül árnyékos. A leszedhető deszkák eltérő szögűek, hasadt végűek, látható oldallappal és szöggel; a kövek szabálytalan alakúak, külön felső és árnyékos felülettel. Minden bontási fázis és az egyszeri nagy felbontású gyorsítótárazás megmarad.
