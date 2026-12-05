@@ -2174,3 +2174,8 @@ A jártasság, etetés, takarítás, termelési ütem és mentésverzió változ
 ### Roncsok élessége és rövidebb itatóleírás — 2026-12-05
 
 A járműroncs, utánfutó és munkapad négyszeres felbontású gyorsítótárazott képet használ. Világméretük, bontási állapotaik, ütközésük és jelzőik megmaradnak; nagyításkor a finom rajzrészletek nem az eredeti kis felbontásból nagyítódnak fel. Az automata tyúkitató bolti leírásából a külön „Tyúkoknak.” mondat kikerül.
+
+
+### Roncsok anyagai és szerkezeti részletei — 2026-12-05
+
+A járműroncs bordázott gumikat, kerékcsavarokat, ajtóhézagokat, kilincset, sérült ablakot, kipufogót és látható motoralkatrészeket kap. Az utánfutó deszkáin faerezet és göcsök, a sarkokon csavarozott vasalat, a vonófejen kapcsolószerkezet látszik. A munkapadon a faanyag, lábillesztések, sérült lábvég, fiók és csavarorsós satu részletesebb. A kopás és rozsdafoltok az anyagokat különítik el. Minden részlet a meglévő egyszeri gyorsítótárazásba kerül; méret, bontás, jutalom és akadályterület változatlan.
